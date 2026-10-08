@@ -1,0 +1,2 @@
+# Keep shell scripts runnable after checkout on Windows.
+*.sh text eol=lf

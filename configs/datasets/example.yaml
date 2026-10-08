@@ -1,0 +1,12 @@
+data:
+  root: /path/to/dataset
+  manifest: /path/to/samples.csv
+  input_convention: uint8     # ordinary 8-bit images, never inferred from pixel values
+  scale: 255.0
+  offset: 0.0
+# For unit-range float arrays: input_convention: unit_float, scale: 1.0, offset: 0.0.
+# Other already preprocessed arrays: preprocessed_float with explicit scale/offset.
+image_channels: 1
+task:
+  kind: binary
+  num_classes: 1

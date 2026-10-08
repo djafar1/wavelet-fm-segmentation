@@ -1,0 +1,11 @@
+checkpoint: /path/to/local/encoder.pth
+data:
+  root: /path/to/dataset
+  manifest: /path/to/samples.csv
+  # Required declaration: uint8 (255/0), unit_float (1/0), or
+  # preprocessed_float with a fixed, dataset-appropriate scale/offset.
+  input_convention: null
+  scale: null
+  offset: null
+output:
+  root: /path/to/runs/experiment-seed0

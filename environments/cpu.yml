@@ -1,0 +1,20 @@
+name: wavelet-seg-cpu
+dependencies:
+  - python=3.12
+  - pip=25.2
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cpu
+      - torch==2.8.0+cpu
+      - torchvision==0.23.0+cpu
+      - timm==1.0.20
+      - peft==0.17.1
+      - transformers==4.55.4
+      - accelerate==1.10.1
+      - huggingface-hub==0.34.4
+      - safetensors==0.6.2
+      - numpy==2.2.6
+      - Pillow==11.3.0
+      - PyYAML==6.0.2
+      - matplotlib==3.10.6
+      - pytest==8.4.2
+      - ruff==0.13.1
