@@ -39,6 +39,12 @@ def test_shipped_configs_parse(name):
     {"training": {"selection_metric": "dice_include_empty"}},
     {"benchmark": {"scope": "end_to_end_evaluate"}},
     {"benchmark": {"scope": "unknown"}},
+    {"hf_gain": -1}, {"hf_gain": True}, {"gate_bias": False}, {"gate_bias": float("nan")},
+    {"fusion_placement": "both"}, {"training": {"component_lrs": {"all": 1e-4}}},
+    {"training": {"component_lrs": {"decoder": 0}}}, {"training": {"warmup_epochs": 50}},
+    {"training": {"warmup_epochs": True}}, {"training": {"validation_every": 0}},
+    {"training": {"validation_every": False}},
+    {"task": {"kind": "multiclass", "num_classes": 3}, "training": {"selection_metric": "dice_gt_positive"}},
 ])
 def test_invalid_unknown_and_conflicting_options(override):
     with pytest.raises(ValueError):
@@ -75,6 +81,9 @@ def test_help_validate_and_real_run_missing_inputs(tmp_path):
         assert cli(command, "--help").returncode == 0
     validation = cli("validate", "--config", "configs/wavelet.yaml", "--adapter", "lora", "--seed", "4")
     assert validation.returncode == 0 and '"seed": 4' in validation.stdout
+    ablation = cli("validate", "--config", "configs/wavelet.yaml", "--fusion-placement", "fine",
+                   "--hf-gain", "2", "--gate-bias", "0")
+    assert ablation.returncode == 0 and '"fusion_placement": "fine"' in ablation.stdout and '"hf_gain": 2.0' in ablation.stdout
     for command in ("train", "benchmark"):
         failure = cli(command, "--config", "configs/baseline.yaml")
         assert failure.returncode == 2 and "Required local input checkpoint" in failure.stderr

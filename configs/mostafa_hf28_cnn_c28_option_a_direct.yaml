@@ -1,0 +1,3 @@
+base: mostafa_hf28_common.yaml
+architecture_id: cnn_c28_option_a_direct
+detail_encoder: cnn_c28

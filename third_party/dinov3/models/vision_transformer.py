@@ -271,11 +271,13 @@ class DinoVisionTransformer(nn.Module):
         # If n is an int, take the n last blocks. If it's a list, take them
         output, total_block_len = [], len(self.blocks)
         blocks_to_take = range(total_block_len - n, total_block_len) if isinstance(n, int) else n
+        # Local execution change: eval-mode RoPE is deterministic for this forward's
+        # H/W, buffers, device and dtype. Training-mode coordinate draws stay per block.
+        reuse_rope = self.rope_embed is not None and not self.rope_embed.training
+        rope_sincos = self.rope_embed(H=H, W=W) if reuse_rope else None
         for i, blk in enumerate(self.blocks):
-            if self.rope_embed is not None:
+            if self.rope_embed is not None and not reuse_rope:
                 rope_sincos = self.rope_embed(H=H, W=W)
-            else:
-                rope_sincos = None
             x = blk(x, rope_sincos)
             if i in blocks_to_take:
                 output.append(x)

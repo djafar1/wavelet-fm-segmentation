@@ -1,4 +1,15 @@
 method: baseline
+study_version: legacy         # legacy | mostafa_ab_v1 (separate, normalization-bound study)
+architecture_id: null         # exact finite Mostafa route; null preserves historical models
+normalization_policy: legacy  # legacy | mostafa_allbands01_v1 | rgb01_dino_once_v1
+hf_input_policy: mostafa_01_v1 # canonical default; centered_raw_over4_v1 is explicit new-study only
+fixed_hf_reference: null       # fixed_bilinear_hf_seed0_v1: exact original CNN reference
+gate_design: null              # explicit fixed-HF FGRF reference only
+ungated_reference_architecture_id: null
+head: legacy                  # legacy | segdino_v2 (separate fresh feature-synthesis study)
+synthesis_family: none        # none | pixelshuffle | transpose | idwt | attention_pixelshuffle
+hf_readout: separate          # separate | shared | direct (wavelet transpose amendment)
+reduction_stage: early        # early | late_grouped (256 channels per upsampling group)
 backbone: dinov3
 adapter: none
 checkpoint: null
@@ -9,9 +20,23 @@ image_channels: 1
 detail_encoder: resnet18
 detail_size: null
 detail_level: -1
+detail_execution: full         # full legacy hierarchy | prefix through detail_level
+detail_readout: none           # none | fine_context (TinyViT-5M levels0+1, native fine/context)
+wavelet_lf: ll                 # ll | rgb (explicit full-RGB FM wavelet control)
+refinement:
+  kind: none                  # none preserves legacy fusion; local | add | concat | hf_query | lf_query
+  width: 64
+  heads: 4
+  gain: 1.0                   # scales the signed residual after normalization
+  gated: true
+  gate_bias: -2.0
 fusion: gated_cross_attention
+hf_gain: 1.0
+gate_bias: -2.0
+fusion_placement: coarse
 fusion_dim: 256
 decoder_dim: 128
+decoder_grid_policy: backbone_relative # backbone_relative | working_relative (working/4, /8, /16, /32)
 attention_heads: 4
 max_hf_grid: [28, 28]
 preprocessing:
@@ -32,6 +57,20 @@ task:
   bce_weight: 1.0             # CE weight in multiclass mode
   dice_weight: 1.0
   empty_policy: exclude_both_empty # also report include_both_empty as a named alternate
+boundary_aux:
+  coefficient: 0.0           # training-only contour BCE: OFF 0 | ON 0.1
+  pos_weight: null           # ON requires frozen TRAIN-only clip(nonboundary/boundary, 1, 20)
+  target_convention: null    # ON: original_image_domain_v1; OFF/legacy: null
+distillation:
+  enabled: false             # training-only high-resolution teacher feature pilot
+  loss: cosine               # cosine | cosine_hf; no inference-path change
+  coefficient: 0.1
+  epsilon: 0.000001
+  hf_coefficient: 0.05        # fixed additional HF term, active only for cosine_hf
+  hf_energy_floor: 0.01       # squared channel-vector energy after normalization
+  teacher_channels: 768
+  cache_manifest: null       # immutable transformed TRAIN targets outside source
+  cache_binding: null        # exact teacher/source/split/geometry/normalization identity
 data:
   root: null
   manifest: null
@@ -52,12 +91,20 @@ training:
   precision: bf16
   device: auto
   lr: 0.0001
+  component_lrs:             # null inherits lr; backbone group contains only LoRA
+    backbone: null
+    lf_projection: null
+    detail_encoder: null
+    fusion: null
+    decoder: null
+  warmup_epochs: 0           # optional linear warmup; group LR ratios are retained
+  validation_every: 1        # also validate at epoch 1 and the full horizon's last epoch
   weight_decay: 0.01
   min_lr: 0.000001
   grad_clip: 1.0
   deterministic: true
   cpu_threads: 2
-  selection_metric: dice_nonempty # fixed before fitting; follows declared empty policy
+  selection_metric: dice_nonempty # or binary dice_gt_positive, fixed before fitting
 benchmark:
   scope: model_step          # model_step | end_to_end_train | end_to_end_evaluate
   batch_size: 1

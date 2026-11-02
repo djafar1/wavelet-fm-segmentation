@@ -1,2 +1,3 @@
-# Keep shell scripts runnable after checkout on Windows.
+# Preserve audited scientific bytes across platforms.
+* -text
 *.sh text eol=lf

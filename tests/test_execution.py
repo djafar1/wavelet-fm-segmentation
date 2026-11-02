@@ -1,17 +1,22 @@
 """Synthetic CSV fixtures exercise the real upstream, detail and run lifecycle."""
 import csv
 import json
+import math
 import shutil
 from copy import deepcopy
+from pathlib import Path
 
 import numpy as np
 import pytest
 import torch
 
 from config import load_config
-from engine import benchmark, evaluate, load_run, predict, train
+from engine import benchmark, evaluate, load_run, optimizer_for, predict, scheduler_for, train, validation_due
 from models.backbone import Backbone
 from models.segmenter import Segmenter
+
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def fixture_config(tmp_path, method="wavelet", adapter="lora", classes=1):
@@ -33,7 +38,7 @@ def fixture_config(tmp_path, method="wavelet", adapter="lora", classes=1):
         writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
         writer.writeheader()
         writer.writerows(rows)
-    config = load_config("configs/base.yaml", overrides={
+    config = load_config(ROOT / "configs/base.yaml", overrides={
         "method": method, "adapter": adapter, "feature_layers": [0, 1, 2, 3],
         "working_size": [128, 128], "backbone_size": [32, 32], "fusion_dim": 16, "decoder_dim": 8,
         "detail_size": [64, 64] if method in {"wavelet", "rgb_detail"} else None,
@@ -309,3 +314,108 @@ def test_training_benchmark_rejects_loader_only_ignored_activity(tmp_path):
     with pytest.raises(ValueError, match="no supervised optimizer steps"):
         benchmark(config, make_model(config))
     assert not (tmp_path / "run/benchmark.json").exists()
+
+
+def test_legacy_optimizer_membership_and_five_epoch_cosine_are_unchanged(tmp_path):
+    config = fixture_config(tmp_path)
+    config["training"]["epochs"] = 5
+    model = make_model(config)
+    optimizer = optimizer_for(model, config)
+    scheduler = scheduler_for(optimizer, config)
+    assert isinstance(scheduler, torch.optim.lr_scheduler.CosineAnnealingLR)
+    included = [id(parameter) for group in optimizer.param_groups for parameter in group["params"]]
+    assert len(included) == len(set(included))
+    assert set(included) == {id(parameter) for parameter in model.parameters() if parameter.requires_grad}
+    assert all("lora_" in name for name, parameter in model.backbone.named_parameters() if id(parameter) in included)
+    for epoch in range(6):
+        expected = 1e-6 + (1e-4 - 1e-6) * (1 + math.cos(math.pi * epoch / 5)) / 2
+        assert all(group["lr"] == pytest.approx(expected) for group in optimizer.param_groups)
+        optimizer.step()
+        scheduler.step()
+
+
+def test_warmup_common_factor_retains_component_lr_ratios_and_floors(tmp_path):
+    config = fixture_config(tmp_path)
+    settings = config["training"]
+    settings.update(epochs=10, lr=3e-4, warmup_epochs=2)
+    settings["component_lrs"]["backbone"] = 1e-4
+    optimizer = optimizer_for(make_model(config), config)
+    scheduler = scheduler_for(optimizer, config)
+    assert isinstance(scheduler, torch.optim.lr_scheduler.LambdaLR)
+    floor = settings["min_lr"] / settings["lr"]
+    for epoch in range(10):
+        factor = (epoch + 1) / 2 if epoch < 2 else floor + (1 - floor) * (
+            1 + math.cos(math.pi * (epoch - 1) / 8)) / 2
+        rates = {group["name"]: group["lr"] for group in optimizer.param_groups}
+        assert rates["backbone"] == pytest.approx(1e-4 * factor)
+        assert rates["decoder"] == pytest.approx(3e-4 * factor)
+        assert rates["decoder"] / rates["backbone"] == pytest.approx(3)
+        optimizer.step()
+        scheduler.step()
+    assert rates["backbone"] == pytest.approx(1e-4 * floor)
+
+
+def test_group_schedule_cadence_fixed_positive_selection_and_exact_resume(tmp_path):
+    config = fixture_config(tmp_path, method="baseline")
+    config["training"].update(epochs=6, lr=3e-4, warmup_epochs=2, validation_every=5,
+                              selection_metric="dice_gt_positive")
+    config["training"]["component_lrs"]["backbone"] = 1e-4
+    assert [epoch for epoch in range(6) if validation_due(epoch, config)] == [0, 4, 5]
+    train(config, make_model(config), stop_after_epochs=3)
+    train(config, make_model(config), resume=tmp_path / "run/last.pt")
+    full_config = deepcopy(config)
+    full_config["output"]["root"] = str(tmp_path / "full")
+    train(full_config, make_model(full_config))
+    resumed = torch.load(tmp_path / "run/last.pt", weights_only=True)
+    full = torch.load(tmp_path / "full/last.pt", weights_only=True)
+    assert resumed["format_version"] == 3 and resumed["step"] == full["step"] == 6
+    assert resumed["image_presentations"] == full["image_presentations"] == 12
+    assert resumed["scheduler"] == full["scheduler"]
+    assert resumed["optimizer"]["param_groups"] == full["optimizer"]["param_groups"]
+    for key, value in resumed["model"].items():
+        torch.testing.assert_close(value, full["model"][key], rtol=0, atol=0)
+    for parameter, values in resumed["optimizer"]["state"].items():
+        for name, value in values.items():
+            torch.testing.assert_close(value, full["optimizer"]["state"][parameter][name], rtol=0, atol=0)
+    assert resumed["rng"]["python"] == full["rng"]["python"]
+    assert resumed["rng"]["numpy"] == full["rng"]["numpy"]
+    torch.testing.assert_close(resumed["rng"]["torch"], full["rng"]["torch"], rtol=0, atol=0)
+    with (tmp_path / "run/metrics.csv").open() as stream:
+        rows = list(csv.DictReader(stream))
+    assert len(rows) == 6
+    for epoch, row in enumerate(rows):
+        assert float(row["lr_decoder"]) / float(row["lr_backbone"]) == pytest.approx(3)
+        assert int(row["optimizer_steps"]) == 1 and int(row["image_presentations"]) == 2 * (epoch + 1)
+        assert float(row["complete_epoch_seconds"]) >= float(row["seconds"]) + float(row["checkpoint_seconds"])
+        if epoch in (0, 4, 5):
+            assert int(row["gt_positive_cases"]) == 1 and float(row["validation_seconds"]) > 0
+        else:
+            assert row["val_loss"] == row["dice_gt_positive"] == row["validation_seconds"] == ""
+    best = torch.load(tmp_path / "run/best.pt", weights_only=True)
+    assert best["epoch"] in (0, 4, 5)
+    assert best["best"] == max(float(row["dice_gt_positive"]) for row in rows if row["dice_gt_positive"])
+
+
+def test_format_two_defaults_and_new_resume_source_guard(tmp_path, monkeypatch):
+    import engine
+    config = fixture_config(tmp_path, method="baseline", adapter="none")
+    train(config, make_model(config), stop_after_epochs=1)
+    path = tmp_path / "run/last.pt"
+    state = torch.load(path, weights_only=True)
+    with monkeypatch.context() as patch:
+        patch.setattr(engine, "runtime_source_sha256", lambda: "different-source")
+        with pytest.raises(ValueError, match="runtime source identity"):
+            train(config, make_model(config), resume=path)
+    state["format_version"] = 2
+    for key in ("runtime_source_sha256", "image_presentations"):
+        del state[key]
+    for key in ("hf_gain", "gate_bias", "fusion_placement"):
+        del state["config"][key]
+    for key in ("component_lrs", "warmup_epochs", "validation_every"):
+        del state["config"]["training"][key]
+    torch.save(state, path)
+    _, restored, _ = load_run(tmp_path / "run", "last")
+    assert restored["hf_gain"] == 1 and restored["gate_bias"] == -2 and restored["fusion_placement"] == "coarse"
+    assert restored["training"]["warmup_epochs"] == 0 and restored["training"]["validation_every"] == 1
+    train(restored, resume=path)
+    assert torch.load(path, weights_only=True)["image_presentations"] is None

@@ -1,0 +1,88 @@
+# Fixed finite HF28 Direct28 study; exactly three seed-0 routes.
+# Checkpoint, manifest, dataset root and output root are supplied by the release.
+study_version: mostafa_hf28_v1
+architecture_id: cnn_a28_option_a_direct
+normalization_policy: mostafa_allbands01_v1
+head: segdino_v2
+method: wavelet
+synthesis_family: transpose
+hf_readout: direct
+reduction_stage: direct28
+backbone: dinov3
+adapter: lora
+image_channels: 3
+working_size: [448, 448]
+backbone_size: [224, 224]
+feature_layers: [2, 5, 8, 11]
+decoder_dim: 256
+fusion_dim: 256
+decoder_grid_policy: backbone_relative
+detail_encoder: cnn_a28
+detail_execution: full
+detail_level: -1
+detail_size: [224, 224]
+detail_readout: none
+wavelet_lf: ll
+fusion: concat
+fusion_placement: coarse
+hf_gain: 1.0
+max_hf_grid: [28, 28]
+refinement:
+  kind: none
+  gated: false
+preprocessing:
+  mean: [0.485, 0.456, 0.406]
+  std: [0.229, 0.224, 0.225]
+lora:
+  rank: 8
+  alpha: 16
+  dropout: 0.0
+  blocks: null
+boundary_aux:
+  coefficient: 0.0
+  pos_weight: null
+  target_convention: null
+distillation:
+  enabled: false
+task:
+  kind: binary
+  num_classes: 1
+  ignore_index: -1
+  include_background: false
+  threshold: 0.5
+  boundary_tolerance: 2
+  bce_weight: 1.0
+  dice_weight: 1.0
+  empty_policy: exclude_both_empty
+data:
+  input_convention: uint8
+  scale: 255
+  offset: 0
+  train_split: train
+  val_split: validation
+  workers: 2
+  augment:
+    horizontal_flip: 0.5
+    vertical_flip: 0.0
+    rotate90: 0.0
+training:
+  batch_size: 8
+  epochs: 200
+  seed: 0
+  precision: bf16
+  device: cuda
+  lr: 0.0003
+  component_lrs:
+    backbone: 0.0001
+    lf_projection: 0.0003
+    detail_encoder: 0.0003
+    fusion: 0.0003
+    decoder: 0.0003
+  warmup_epochs: 5
+  validation_every: 5
+  weight_decay: 0.05
+  min_lr: 0.000001
+  grad_clip: 1.0
+  deterministic: true
+  cpu_threads: 2
+  selection_metric: dice_gt_positive

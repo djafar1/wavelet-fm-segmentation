@@ -1,0 +1,6 @@
+base: mostafa_centered_common.yaml
+architecture_id: b_cnn_c_idwt
+detail_encoder: cnn_c
+synthesis_family: idwt
+hf_readout: separate
+reduction_stage: early

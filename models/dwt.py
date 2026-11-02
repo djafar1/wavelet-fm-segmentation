@@ -23,7 +23,7 @@ def haar_dwt(image: torch.Tensor) -> tuple[torch.Tensor, ...]:
 
 
 def haar_idwt(bands: tuple[torch.Tensor, ...]) -> torch.Tensor:
-    """Inverse for numerical checks; segmentation does not use this operation."""
+    """One-level orthonormal inverse in the matching LL/LH/HL/HH convention."""
     if len(bands) != 4 or any(x.ndim != 4 or x.shape != bands[0].shape for x in bands):
         raise ValueError("Inverse Haar requires four equal BCHW tensors")
     ll, lh, hl, hh = bands

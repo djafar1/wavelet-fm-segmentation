@@ -1,0 +1,5 @@
+base: mostafa_hf28_common.yaml
+study_version: fixed_bilinear_hf_seed0_v1
+architecture_id: fixed_bilinear_direct28
+fixed_hf_reference: cnn_c28_option_a_direct
+detail_encoder: fixed_bilinear

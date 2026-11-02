@@ -1,0 +1,8 @@
+base: base.yaml
+method: wavelet
+image_channels: 3
+detail_encoder: resnet18
+detail_execution: prefix
+detail_level: 1
+refinement:
+  kind: local

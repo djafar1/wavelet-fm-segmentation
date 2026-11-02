@@ -1,0 +1,6 @@
+base: mostafa_centered_common.yaml
+architecture_id: a_cnn_c_early
+detail_encoder: cnn_c
+synthesis_family: transpose
+hf_readout: separate
+reduction_stage: early

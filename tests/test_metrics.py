@@ -2,7 +2,8 @@ import pytest
 import torch
 from torch.nn import functional as F
 
-from metrics import aggregate_case_metrics, boundary_f1, logits_to_labels, per_case_metrics, segmentation_loss
+from metrics import (METRIC_CONVENTIONS, METRIC_SCHEMA_VERSION, aggregate_case_metrics, boundary_f1,
+                     logits_to_labels, per_case_metrics, segmentation_loss)
 
 
 TASK = {"kind": "binary", "num_classes": 1, "ignore_index": -1, "include_background": False, "threshold": 0.5, "boundary_tolerance": 0, "empty_policy": "include_both_empty"}
@@ -157,6 +158,33 @@ def test_false_positive_negative_case_is_eligible_and_boundary_failure_not_hidde
     assert result["negative_case_fp_rate"] == 1
 
 
+@pytest.mark.parametrize("policy", ["exclude_both_empty", "include_both_empty"])
+def test_nonempty_regions_without_observable_boundaries_are_unscored(policy):
+    task = {**TASK, "empty_policy": policy}
+    target = torch.full((5, 5), -1, dtype=torch.long)
+    target[1, 1], target[3, 3] = 1, 0
+    prediction = torch.zeros_like(target)
+    prediction[3, 3] = 1
+    case = per_case_metrics(prediction, target, task)
+    assert case["dice"] == case["iou"] == 0
+    assert case["boundary_f1"] is None
+    assert case["boundary_f1_nonempty"] is None and case["boundary_f1_include_empty"] is None
+    assert case["eligible_pairs"] == 1 and case["excluded_both_empty_pairs"] == 0
+    assert case["boundary_eligible_pairs"] == 0 and case["boundary_unobservable_pairs"] == 1
+    assert case["by_class"]["1"]["boundary_unobservable_pairs"] == 1
+    valid = target != -1
+    assert boundary_f1(prediction == 1, target == 1, valid, 0) is None
+
+    empty = torch.zeros(2, 2, dtype=torch.long)
+    negative = per_case_metrics(empty, empty, task)
+    failed = per_case_metrics(empty, torch.ones_like(empty), task)
+    aggregate = aggregate_case_metrics([case, negative, failed], task)
+    assert aggregate["boundary_f1_nonempty"] == 0
+    assert aggregate["boundary_f1_include_empty"] == .5
+    assert aggregate["boundary_eligible_pairs"] == 1 and aggregate["boundary_unobservable_pairs"] == 1
+    assert aggregate["excluded_both_empty_pairs"] == 1
+
+
 def test_correct_negative_cases_have_null_nonempty_overlap_and_zero_fp_rate():
     task = {**TASK, "kind": "multiclass", "num_classes": 4, "empty_policy": "exclude_both_empty"}
     empty = torch.zeros(2, 3, dtype=torch.long)
@@ -196,8 +224,95 @@ def test_primary_empty_policy_is_explicit_and_cannot_mix_in_aggregation():
     included = per_case_metrics(empty, empty, TASK)
     assert excluded["dice"] is None and included["dice"] == 1
     assert excluded["dice_include_empty"] == included["dice_include_empty"] == 1
-    assert excluded["metric_schema_version"] == 2
+    assert excluded["metric_schema_version"] == METRIC_SCHEMA_VERSION
     with pytest.raises(ValueError, match="different schemas or empty policies"):
         aggregate_case_metrics([excluded, included], TASK)
     with pytest.raises(ValueError, match="empty_policy"):
         per_case_metrics(empty, empty, {**TASK, "empty_policy": "gt_empty_only"})
+
+
+@pytest.mark.parametrize("prediction,target,score,positive", [
+    ([[0, 1], [0, 1]], [[0, 1], [0, 1]], 1., 1),
+    ([[1, 0], [1, 0]], [[0, 1], [0, 1]], 0., 1),
+    ([[0, 0], [0, 0]], [[0, 1], [0, 0]], 0., 1),
+    ([[0, 0], [0, 0]], [[0, 0], [0, 0]], None, 0),
+    ([[0, 1], [0, 0]], [[0, 0], [0, 0]], None, 0),
+    ([[0, 1], [0, 0]], [[-1, -1], [-1, -1]], None, 0),
+])
+def test_fixed_gt_positive_perfect_failed_empty_and_ignored(prediction, target, score, positive):
+    result = per_case_metrics(torch.tensor(prediction), torch.tensor(target), TASK)
+    for key in ("dice_gt_positive", "iou_gt_positive", "boundary_f1_gt_positive"):
+        assert result[key] == score
+    assert result["gt_positive_cases"] == positive
+    assert result["metric_conventions"] == METRIC_CONVENTIONS
+
+
+def test_fixed_gt_membership_98_is_unchanged_by_negative_predictions_and_ignored_padding():
+    task = {**TASK, "empty_policy": "exclude_both_empty"}
+    target = torch.tensor([[1, 0, -1], [0, 0, -1]])
+    empty = torch.zeros_like(target)
+    perfect = torch.tensor([[1, 0, 1], [0, 0, 1]])
+    negatives = torch.tensor([[0, 0, -1], [0, 0, -1]])
+    negative_fp = torch.tensor([[0, 1, 1], [0, 0, 1]])
+    positive_cases = [per_case_metrics(perfect, target, task)] * 97 + [per_case_metrics(empty, target, task)]
+    ignored = per_case_metrics(perfect, torch.full_like(target, -1), task)
+    before = aggregate_case_metrics(positive_cases + [per_case_metrics(empty, negatives, task)] * 20 + [ignored], task)
+    after = aggregate_case_metrics(positive_cases + [per_case_metrics(negative_fp, negatives, task)] * 20 + [ignored], task)
+    for result in (before, after):
+        assert result["gt_positive_cases"] == result["gt_positive_boundary_scored_cases"] == 98
+        assert result["gt_negative_cases"] == 20 and result["valid_cases"] == 118 and result["ignored_cases"] == 1
+        assert result["dice_gt_positive"] == result["iou_gt_positive"] == result["boundary_f1_gt_positive"] == pytest.approx(97 / 98)
+    assert before["eligible_pairs"] == 98 and after["eligible_pairs"] == 118
+    assert before["gt_negative_case_fp_rate"] == before["negative_case_foreground_fraction"] == 0
+    assert after["gt_negative_case_fp_rate"] == 1 and after["negative_case_foreground_fraction"] == .25
+
+
+def test_foreground_precision_recall_macro_and_pooled_pixel_conventions():
+    # A missed larger lesion affects the pooled-pixel recall more than the case mean.
+    positive = per_case_metrics(torch.tensor([[1, 0], [0, 0]]), torch.tensor([[1, 0], [0, 0]]), TASK)
+    missed = per_case_metrics(torch.zeros(2, 2, dtype=torch.long), torch.ones(2, 2, dtype=torch.long), TASK)
+    negative = per_case_metrics(torch.zeros(2, 2, dtype=torch.long), torch.zeros(2, 2, dtype=torch.long), TASK)
+    result = aggregate_case_metrics([positive, missed, negative], TASK)
+    assert result["foreground_precision_macro"] == result["foreground_recall_macro"] == pytest.approx(1 / 3)
+    assert result["foreground_precision_pixel"] == 1
+    assert result["foreground_recall_pixel"] == .2
+    assert result["foreground_true_positive_pixels"] == 1 and result["foreground_false_negative_pixels"] == 4
+    zero = aggregate_case_metrics([negative], TASK)
+    assert zero["foreground_precision_pixel"] == zero["foreground_recall_pixel"] == 0
+    ignored = per_case_metrics(torch.zeros(2, 2, dtype=torch.long), torch.full((2, 2), -1, dtype=torch.long), TASK)
+    assert aggregate_case_metrics([ignored], TASK)["foreground_precision_pixel"] is None
+
+
+def test_negative_foreground_fraction_is_a_case_mean_not_a_pixel_pool():
+    small = per_case_metrics(torch.tensor([[1, 0]]), torch.zeros(1, 2, dtype=torch.long), TASK)
+    large = per_case_metrics(torch.zeros(2, 4, dtype=torch.long), torch.zeros(2, 4, dtype=torch.long), TASK)
+    result = aggregate_case_metrics([small, large], TASK)
+    assert result["negative_case_foreground_fraction"] == .25  # Mean of 1/2 and 0/8, not 1/10.
+    assert result["gt_negative_case_fp_rate"] == .5
+
+
+def test_binary_foreground_membership_does_not_include_background_and_multiclass_is_unavailable():
+    target = torch.tensor([[1, 0], [0, 0]])
+    missed = torch.zeros_like(target)
+    case = per_case_metrics(missed, target, {**TASK, "include_background": True})
+    assert case["dice_gt_positive"] == 0 and case["gt_positive_cases"] == 1
+    empty = per_case_metrics(missed, missed, {**TASK, "include_background": True})
+    assert empty["dice_gt_positive"] is None and empty["gt_positive_cases"] == 0
+    multiclass = per_case_metrics(missed, target, {**TASK, "kind": "multiclass", "num_classes": 3})
+    assert multiclass["dice_gt_positive"] is None and multiclass["gt_positive_cases"] is None
+
+
+def test_gt_positive_boundary_unobservable_support_and_schema_mixing_are_explicit():
+    target = torch.full((5, 5), -1, dtype=torch.long)
+    target[1, 1], target[3, 3] = 1, 0
+    prediction = torch.zeros_like(target)
+    prediction[3, 3] = 1
+    case = per_case_metrics(prediction, target, TASK)
+    assert case["boundary_f1_gt_positive"] is None and case["gt_positive_boundary_unobservable_cases"] == 1
+    result = aggregate_case_metrics([case], TASK)
+    assert result["gt_positive_cases"] == 1 and result["gt_positive_boundary_scored_cases"] == 0
+    legacy = dict(case, metric_schema_version=2)
+    assert aggregate_case_metrics([legacy], TASK)["metric_schema_version"] == 2
+    assert aggregate_case_metrics([legacy], TASK)["dice_gt_positive"] is None
+    with pytest.raises(ValueError, match="different schemas"):
+        aggregate_case_metrics([case, legacy], TASK)

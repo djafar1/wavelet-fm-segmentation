@@ -1,13 +1,19 @@
 """Synthetic logs validate reporting only; these values are not research results."""
 import csv
+import hashlib
 import json
 from copy import deepcopy
+from pathlib import Path
 
 import pytest
 import yaml
 
 from config import load_config
+from metrics import METRIC_CONVENTIONS
 from report import aggregate, read_runs, summarize, write_csv
+
+
+CONFIGS = Path(__file__).resolve().parents[1] / "configs"
 
 
 def metric_fixture(dice=.8):
@@ -31,7 +37,7 @@ def recorded(root, name, seed, dataset="dataset-a", dice=.8, hardware="CPU-fixtu
     run.mkdir()
     overrides = deepcopy(overrides or {})
     overrides.setdefault("training", {})["seed"] = seed
-    config = load_config("configs/baseline.yaml", overrides=overrides)
+    config = load_config(CONFIGS / "baseline.yaml", overrides=overrides)
     if legacy:
         config["task"].pop("empty_policy")
         config["training"].pop("selection_metric")
@@ -122,7 +128,7 @@ def test_benchmark_timing_cannot_be_relabelled_with_evaluation_hardware(tmp_path
 def test_standalone_benchmark_preserves_recorded_measurements_without_segmentation(tmp_path):
     run = tmp_path / "benchmark-only"
     run.mkdir()
-    config = load_config("configs/wavelet.yaml")
+    config = load_config(CONFIGS / "wavelet.yaml")
     benchmark_record(run, config, seconds=.125)
     records = read_runs([tmp_path, run])
     assert len(records) == 1
@@ -208,6 +214,20 @@ def test_metric_policy_mismatch_is_rejected_and_missing_views_remain_null(tmp_pa
     assert row["dice_include_empty"] is not None
 
 
+def test_unobservable_boundary_support_is_preserved_in_reports(tmp_path):
+    metrics = metric_fixture()
+    support = {"boundary_eligible_pairs": 0, "boundary_unobservable_pairs": 3,
+               "negative_case_pairs": 1, "false_positive_negative_pairs": 0,
+               "negative_case_fp_rate": 0, "ground_truth_positive_pairs": 3}
+    metrics.update(support)
+    metrics["by_class"]["1"].update(support)
+    run = recorded(tmp_path, "boundary-unobservable", 0, metrics=metrics)
+    row = aggregate(read_runs([run]))[0]
+    assert row["boundary_f1_nonempty"] is None and row["boundary_f1_nonempty_n"] == 0
+    assert row["boundary_eligible_pairs"] == 0 and row["boundary_unobservable_pairs"] == 3
+    assert row["by_class"]["1"]["boundary_unobservable_pairs"] == 3
+
+
 def test_distinct_current_empty_policies_and_partial_support_are_preserved(tmp_path):
     recorded(tmp_path, "nonempty", 0)
     included = metric_fixture()
@@ -267,7 +287,7 @@ def test_timing_declaration_conflicting_with_saved_protocol_is_not_attached(tmp_
 def test_standalone_timing_scope_precision_and_dataset_identity_are_explicit(tmp_path, scope, backward):
     run = tmp_path / scope
     run.mkdir()
-    config = load_config("configs/baseline.yaml", overrides={"training": {"precision": "bf16"},
+    config = load_config(CONFIGS / "baseline.yaml", overrides={"training": {"precision": "bf16"},
                                                            "benchmark": {"scope": scope, "backward": backward}})
     value = benchmark_record(run, config)
     if scope != "model_step":
@@ -291,9 +311,15 @@ def test_distinct_timing_scopes_batch_sizes_and_effective_precision_are_not_aver
                                                     ("end_to_end_evaluate", False, 1), ("model_step", True, 2))):
         run = tmp_path / str(index)
         run.mkdir()
-        config = load_config("configs/baseline.yaml", overrides={"benchmark": {"scope": scope, "backward": backward,
+        config = load_config(CONFIGS / "baseline.yaml", overrides={"benchmark": {"scope": scope, "backward": backward,
                                                                               "batch_size": batch}})
-        benchmark_record(run, config, seconds=index + 1)
+        value = benchmark_record(run, config, seconds=index + 1)
+        if scope != "model_step":
+            value.update(split={"manifest_sha256": "dataset-real-fixture",
+                                "split": config["data"]["train_split" if backward else "val_split"]},
+                         loader_settings={"workers": 0, "augmentation": "fixture" if backward else None},
+                         synthetic_timing_input=False)
+            (run / "benchmark.json").write_text(json.dumps(value))
         records.extend(read_runs([run]))
     other_precision = deepcopy(records[0])
     other_precision["precision"] = "bf16"
@@ -318,6 +344,30 @@ def test_end_to_end_attachment_requires_matching_manifest_and_protocol(tmp_path)
     assert read_runs([run])[0]["seconds_per_step"] is None
 
 
+@pytest.mark.parametrize("split", [None, {}, {"split": "test"}, {"manifest_sha256": "dataset-a"},
+                                    {"manifest_sha256": "dataset-a", "split": " "}])
+def test_missing_end_to_end_dataset_provenance_keeps_timing_null(tmp_path, split):
+    run = recorded(tmp_path, "trained", 0,
+                   overrides={"benchmark": {"scope": "end_to_end_evaluate", "backward": False}})
+    value = benchmark_record(run, load_config(run / "resolved.yaml"))
+    value["split"] = split
+    (run / "benchmark.json").write_text(json.dumps(value))
+    record = read_runs([run])[0]
+    assert record["seconds_per_step"] is None and record["images_per_second"] is None
+    assert record["timing_scope"] is None and record["timing_protocol"] is None
+
+
+def test_standalone_end_to_end_timing_requires_dataset_provenance(tmp_path):
+    run = tmp_path / "benchmark-only"
+    run.mkdir()
+    config = load_config(CONFIGS / "baseline.yaml",
+                         overrides={"benchmark": {"scope": "end_to_end_evaluate", "backward": False}})
+    benchmark_record(run, config)
+    record = read_runs([run])[0]
+    assert record["record_kind"] == "benchmark" and record["dataset"] is None
+    assert record["seconds_per_step"] is None and record["measured_images"] is None
+
+
 def test_evaluation_precision_is_separate_from_attached_timing_precision(tmp_path):
     run = recorded(tmp_path, "precision", 0)
     config = load_config(run / "resolved.yaml")
@@ -326,3 +376,286 @@ def test_evaluation_precision_is_separate_from_attached_timing_precision(tmp_pat
     (run / "benchmark.json").write_text(json.dumps(value))
     record = read_runs([run])[0]
     assert record["precision"] == "bf16" and record["segmentation_precision"] == "fp32"
+
+
+def checkpoint_fixture(run, contents=b"synthetic checkpoint A"):
+    """Reporting hashes these bytes without loading a model or real weights."""
+    (run / "best.pt").write_bytes(contents)
+    path = run / "evaluations/test/best.json"
+    evaluation = json.loads(path.read_text())
+    digest = hashlib.sha256(contents).hexdigest()
+    evaluation["checkpoint_sha256"] = digest
+    path.write_text(json.dumps(evaluation))
+    return digest
+
+
+def attached_training_timing(run, config, dataset):
+    value = benchmark_record(run, config)
+    value.update(split={"manifest_sha256": dataset, "split": "train", "sample_ids": [dataset + "-sample"]},
+                 loader_settings={"workers": 0, "shuffle": True}, synthetic_timing_input=False)
+    (run / "benchmark.json").write_text(json.dumps(value))
+    return value
+
+
+def test_evaluated_trained_checkpoint_digest_is_retained_and_verified(tmp_path):
+    run = recorded(tmp_path, "matching", 0)
+    digest = checkpoint_fixture(run)
+    record = read_runs([run])[0]
+    assert record["checkpoint_sha256"] == digest
+    assert record["checkpoint_verification"] == "verified_current"
+
+
+def test_replaced_named_checkpoint_rejects_stale_evaluation_without_rewriting_it(tmp_path):
+    run = recorded(tmp_path, "resumed", 0, dice=.81)
+    checkpoint_fixture(run)
+    evaluation_path = run / "evaluations/test/best.json"
+    original = evaluation_path.read_bytes()
+    (run / "best.pt").write_bytes(b"synthetic checkpoint B after resume")
+    with pytest.raises(ValueError, match="Stale evaluation.*Re-run evaluate"):
+        read_runs([run])
+    assert evaluation_path.read_bytes() == original
+
+
+def test_checkpoint_hashes_do_not_fragment_valid_seed_aggregation(tmp_path):
+    digests = []
+    for seed, dice in enumerate((.6, .8, 1.)):
+        run = recorded(tmp_path, f"seed{seed}", seed, dice=dice)
+        digests.append(checkpoint_fixture(run, f"synthetic trained seed {seed}".encode()))
+    records = read_runs([tmp_path])
+    assert {row["checkpoint_sha256"] for row in records} == set(digests)
+    row = aggregate(records)[0]
+    assert row["n_seeds"] == row["dice_n"] == 3 and row["dice"] == pytest.approx(.8)
+    assert row["checkpoint_verification_counts"] == {"verified_current": 3}
+
+
+def test_equal_dataset_accuracy_pooling_is_unchanged_by_attached_timing(tmp_path):
+    runs = []
+    for dataset, dice in (("dataset-a", .8), ("dataset-b", .6)):
+        run = recorded(tmp_path, dataset, 0, dataset=dataset, dice=dice,
+                       overrides={"benchmark": {"scope": "end_to_end_train", "backward": True}})
+        runs.append((run, dataset))
+    before = next(row for row in aggregate(read_runs([tmp_path])) if row["aggregation"] == "pooled_equal_dataset")
+    for run, dataset in runs:
+        attached_training_timing(run, load_config(run / "resolved.yaml"), dataset)
+    rows = aggregate(read_runs([tmp_path]))
+    after = next(row for row in rows if row["aggregation"] == "pooled_equal_dataset")
+    assert before["dice"] == after["dice"] == pytest.approx(.7)
+    assert after["n_datasets"] == 2 and set(after["support_by_dataset"]) == {"dataset-a", "dataset-b"}
+    assert len([row for row in rows if row["aggregation"] == "benchmark"]) == 2
+
+
+@pytest.mark.parametrize("timed_seeds", [1, 2])
+def test_partial_timing_keeps_three_seed_accuracy_and_actual_timing_support(tmp_path, timed_seeds):
+    for seed, dice in enumerate((.4, .6, .8)):
+        run = recorded(tmp_path, f"seed{seed}", seed, dice=dice,
+                       overrides={"benchmark": {"scope": "end_to_end_train", "backward": True}})
+        if seed < timed_seeds:
+            attached_training_timing(run, load_config(run / "resolved.yaml"), "dataset-a")
+    rows = aggregate(read_runs([tmp_path]))
+    accuracy = next(row for row in rows if row["aggregation"] == "per_dataset")
+    timing = next(row for row in rows if row["aggregation"] == "benchmark")
+    assert accuracy["n_seeds"] == accuracy["dice_n"] == 3 and accuracy["dice"] == pytest.approx(.6)
+    assert timing["n_seeds"] == timing["seconds_per_step_n"] == timed_seeds
+    assert timing["dice"] is None
+
+
+@pytest.mark.parametrize("missing,status", [("file", "unverifiable_missing_checkpoint"),
+                                           ("digest", "unverifiable_missing_digest")])
+def test_summary_archives_and_legacy_digests_are_explicitly_unverifiable(tmp_path, missing, status):
+    run = recorded(tmp_path, "archive", 0)
+    digest = checkpoint_fixture(run)
+    path = run / "evaluations/test/best.json"
+    if missing == "file":
+        (run / "best.pt").unlink()
+    else:
+        evaluation = json.loads(path.read_text())
+        evaluation.pop("checkpoint_sha256")
+        path.write_text(json.dumps(evaluation))
+    record = read_runs([run])[0]
+    assert record["checkpoint_sha256"] == (digest if missing == "file" else None)
+    assert record["checkpoint_verification"] == status
+    row = aggregate([record])[0]
+    assert row["dice"] == .8 and row["checkpoint_verification_counts"] == {status: 1}
+
+
+def test_checkpoint_hash_is_cached_across_evaluation_splits_and_exported(tmp_path, monkeypatch):
+    run = recorded(tmp_path, "multi-split", 0)
+    digest = checkpoint_fixture(run)
+    evaluation = json.loads((run / "evaluations/test/best.json").read_text())
+    evaluation["split"]["split"] = "validation"
+    (run / "evaluations/validation").mkdir()
+    (run / "evaluations/validation/best.json").write_text(json.dumps(evaluation))
+    original, calls = hashlib.file_digest, []
+
+    def counted(stream, algorithm):
+        calls.append(stream.name)
+        return original(stream, algorithm)
+
+    monkeypatch.setattr(hashlib, "file_digest", counted)
+    output = summarize([run], tmp_path / "summary")
+    assert calls == [str(run / "best.pt")]
+    with (output / "runs.csv").open() as stream:
+        rows = list(csv.DictReader(stream))
+    assert len(rows) == 2 and all(row["checkpoint_sha256"] == digest for row in rows)
+    assert all(row["checkpoint_verification"] == "verified_current" for row in rows)
+    assert json.loads(rows[0]["experiment"])["base_checkpoint"] is None
+
+
+def test_timing_variants_of_one_evaluation_count_accuracy_once(tmp_path):
+    run = recorded(tmp_path, "two-benchmarks", 0)
+    config = load_config(run / "resolved.yaml")
+    benchmark_record(run, config)
+    first = read_runs([run])[0]
+    config["benchmark"].update(batch_size=2, warmup=3)
+    (run / "resolved.yaml").write_text(yaml.safe_dump(config))
+    benchmark_record(run, config, seconds=.5)
+    second = read_runs([run])[0]
+    rows = aggregate([first, second])
+    accuracy = next(row for row in rows if row["aggregation"] == "per_dataset")
+    assert accuracy["n_seeds"] == accuracy["dice_n"] == 1 and accuracy["eligible_pairs"] == 3
+    assert "benchmark" not in json.loads(accuracy["experiment"])
+    timings = [row for row in rows if row["aggregation"] == "benchmark"]
+    assert len(timings) == 2 and {row["batch_size"] for row in timings} == {1, 2}
+    with pytest.raises(ValueError, match="Duplicate seed"):
+        aggregate([first, second, deepcopy(first)])
+    changed_score = deepcopy(second)
+    changed_score["dice"] = .1
+    with pytest.raises(ValueError, match="Duplicate seed"):
+        aggregate([first, changed_score])
+
+
+def test_different_runs_with_same_seed_fail_despite_different_benchmark_settings(tmp_path):
+    recorded(tmp_path, "first", 0)
+    recorded(tmp_path, "second", 0, overrides={"benchmark": {"warmup": 3, "batch_size": 2}})
+    with pytest.raises(ValueError, match="Duplicate seed"):
+        aggregate(read_runs([tmp_path]))
+
+
+@pytest.mark.parametrize("change", ["training", "runtime", "precision"])
+def test_incompatible_scientific_evidence_still_separates_accuracy(tmp_path, change):
+    first = recorded(tmp_path, "first", 0)
+    second = recorded(tmp_path, "second", 0,
+                      overrides={"training": {"lr": .003}} if change == "training" else None)
+    if change != "training":
+        path = second / "evaluations/test/best.json"
+        evaluation = json.loads(path.read_text())
+        evaluation.update({"runtime_source_sha256": "other-runtime"} if change == "runtime" else {"precision": "bf16"})
+        path.write_text(json.dumps(evaluation))
+    rows = aggregate(read_runs([first, second]))
+    assert len(rows) == 2 and all(row["dice_n"] == row["n_seeds"] == 1 for row in rows)
+
+
+def test_one_attached_benchmark_is_not_recounted_for_best_last_and_other_splits(tmp_path):
+    run = recorded(tmp_path, "several-evaluations", 0)
+    config = load_config(run / "resolved.yaml")
+    benchmark_record(run, config)
+    evaluation = json.loads((run / "evaluations/test/best.json").read_text())
+    evaluation["checkpoint"] = "last"
+    (run / "evaluations/test/last.json").write_text(json.dumps(evaluation))
+    (run / "evaluations/validation").mkdir()
+    evaluation.update(checkpoint="best", split={"split": "validation"})
+    (run / "evaluations/validation/best.json").write_text(json.dumps(evaluation))
+    rows = aggregate(read_runs([run]))
+    assert len([row for row in rows if row["aggregation"] == "per_dataset"]) == 3
+    timing = [row for row in rows if row["aggregation"] == "benchmark"]
+    assert len(timing) == 1 and timing[0]["seconds_per_step_n"] == timing[0]["n_seeds"] == 1
+    assert timing[0]["measured_steps"] == 10 and timing[0]["dice"] is None
+
+
+@pytest.mark.parametrize("absent", ["split", "evaluation"])
+def test_timing_does_not_supply_a_missing_segmentation_split(tmp_path, absent):
+    run = recorded(tmp_path, "legacy-split", 0,
+                   overrides={"benchmark": {"scope": "end_to_end_train", "backward": True}})
+    path = run / "evaluations/test/best.json"
+    if absent == "evaluation":
+        path.unlink()
+    else:
+        evaluation = json.loads(path.read_text())
+        evaluation.pop("split")
+        path.write_text(json.dumps(evaluation))
+    before = aggregate(read_runs([run]))[0]
+    attached_training_timing(run, load_config(run / "resolved.yaml"), "dataset-a")
+    rows = aggregate(read_runs([run]))
+    after = next(row for row in rows if row["aggregation"] == "per_dataset")
+    assert before["split"] is after["split"] is None
+    assert before["dice"] == after["dice"]
+    timing = next(row for row in rows if row["aggregation"] == "benchmark")
+    assert timing["split"] == "train"
+
+
+def test_timing_hardware_and_loader_protocols_remain_separate(tmp_path):
+    run = tmp_path / "benchmark-only"
+    run.mkdir()
+    benchmark_record(run, load_config(CONFIGS / "baseline.yaml"))
+    original = read_runs([run])[0]
+    hardware = deepcopy(original)
+    hardware["hardware"] = json.dumps({"device": "Other-CPU-fixture"})
+    loader = deepcopy(original)
+    protocol = json.loads(loader["timing_protocol"])
+    protocol["loader_settings"] = {"workers": 1}
+    loader["timing_protocol"] = json.dumps(protocol, sort_keys=True)
+    rows = aggregate([original, hardware, loader])
+    assert len(rows) == 3 and all(row["seconds_per_step_n"] == 1 for row in rows)
+
+
+def fixed_positive_fixture(dice, fp_cases=0):
+    """Explicit reporting-only observations; no dataset/model result is implied."""
+    value = metric_fixture(dice)
+    value.update(metric_schema_version=3, metric_conventions=dict(METRIC_CONVENTIONS),
+                 dice_gt_positive=dice, iou_gt_positive=dice / 2, boundary_f1_gt_positive=dice / 3,
+                 gt_positive_cases=98, gt_negative_cases=20, gt_negative_fp_cases=fp_cases,
+                 gt_negative_case_fp_rate=fp_cases / 20, negative_case_foreground_fraction=fp_cases / 200,
+                 gt_positive_boundary_scored_cases=98, gt_positive_boundary_unobservable_cases=0,
+                 foreground_scored_cases=118, foreground_true_positive_pixels=100,
+                 foreground_false_positive_pixels=50, foreground_false_negative_pixels=100,
+                 foreground_precision_macro=.4, foreground_recall_macro=.5,
+                 foreground_precision_pixel=2 / 3, foreground_recall_pixel=.5,
+                 ground_truth_positive_pairs=98, negative_case_pairs=20, false_positive_negative_pairs=fp_cases,
+                 eligible_pairs=98 + fp_cases, excluded_both_empty_pairs=20 - fp_cases,
+                 cases=118, valid_cases=118, include_empty_scored_cases=118,
+                 nonempty_scored_cases=98 + fp_cases, negative_case_fp_rate=fp_cases / 20)
+    return value
+
+
+def test_fixed_positive_seed_mean_std_and_support_are_separate_from_case_support(tmp_path):
+    for seed, dice in enumerate((.4, .6, .8)):
+        recorded(tmp_path, f"fixed{seed}", seed, metrics=fixed_positive_fixture(dice, fp_cases=seed),
+                 overrides={"training": {"selection_metric": "dice_gt_positive"}})
+    row = aggregate(read_runs([tmp_path]))[0]
+    assert row["selection_metric"] == "dice_gt_positive" and row["metric_schema_version"] == 3
+    assert row["dice_gt_positive"] == pytest.approx(.6) and row["dice_gt_positive_std"] == pytest.approx(.2)
+    assert row["dice_gt_positive_n"] == row["n_seeds"] == 3
+    assert row["gt_positive_cases"] == 294  # Recorded observations across training seeds, not 294 unique cases.
+    assert set(row["support_by_seed"]) == {"0", "1", "2"}
+    assert all(support["gt_positive_cases"] == 98 and support["gt_negative_cases"] == 20
+               for support in row["support_by_seed"].values())
+    assert row["negative_case_foreground_fraction"] == pytest.approx(.005)
+    assert row["foreground_precision_pixel"] == pytest.approx(2 / 3)
+    assert json.loads(row["metric_conventions"]) == METRIC_CONVENTIONS
+    output = summarize([tmp_path], tmp_path / "fixed-summary")
+    saved = json.loads((output / "summary.json").read_text())[0]
+    assert saved["support_by_seed"]["0"]["gt_positive_cases"] == 98
+
+
+def test_fixed_metrics_do_not_invent_supplementary_legacy_scores_or_pool_semantic_versions(tmp_path):
+    recorded(tmp_path, "schema2", 0)
+    recorded(tmp_path, "schema3", 0, metrics=fixed_positive_fixture(.7))
+    records = read_runs([tmp_path])
+    legacy = next(row for row in records if row["metric_schema_version"] == 2)
+    assert legacy["dice"] == .8 and legacy["dice_gt_positive"] is None
+    assert legacy["foreground_precision_pixel"] is None and legacy["gt_positive_cases"] is None
+    rows = aggregate(records)
+    assert len(rows) == 2 and all(row["n_seeds"] == 1 for row in rows)
+    modern = next(row for row in rows if row["metric_schema_version"] == 3)
+    assert modern["dice_gt_positive"] == .7 and modern["gt_positive_cases"] == 98
+
+
+def test_metric_conventions_and_selection_semantics_separate_accuracy_groups(tmp_path):
+    recorded(tmp_path, "fixed-selection", 0, metrics=fixed_positive_fixture(.7),
+             overrides={"training": {"selection_metric": "dice_gt_positive"}})
+    recorded(tmp_path, "historical-selection", 0, metrics=fixed_positive_fixture(.7))
+    rows = aggregate(read_runs([tmp_path]))
+    assert len(rows) == 2 and {row["selection_metric"] for row in rows} == {"dice_nonempty", "dice_gt_positive"}
+    convention = deepcopy(read_runs([tmp_path / "fixed-selection"])[0])
+    convention["metric_conventions"] = json.dumps({**METRIC_CONVENTIONS, "foreground_macro": "different convention"})
+    assert len(aggregate([read_runs([tmp_path / "fixed-selection"])[0], convention])) == 2

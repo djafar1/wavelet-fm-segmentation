@@ -216,6 +216,124 @@ def test_same_decoder_across_routes_and_invalid_geometry():
         Segmenter(invalid, backbone=Backbone.for_test())
 
 
+@pytest.mark.parametrize("method", ["baseline", "wavelet", "rgb_detail"])
+@pytest.mark.parametrize("placement,index", [("coarse", 3), ("fine", 0)])
+def test_feature_placement_uses_common_decoder_contract(method, placement, index):
+    config = model_config(method)
+    config.update(fusion_placement=placement, working_size=[64, 128], backbone_size=[32, 48],
+                  detail_size=None if method == "baseline" else [32, 64], detail_level=2,
+                  hf_gain=2.0, gate_bias=0.0)
+    model = Segmenter(config, backbone=Backbone.for_test()).eval()
+    inputs = []
+    refinement_grids = []
+    hooks = [model.decoder.register_forward_pre_hook(
+        lambda module, args: inputs.append([list(x.shape[1:]) for x in args[0]]))]
+    for refinement in model.decoder.refinements:
+        hooks.append(refinement.register_forward_pre_hook(
+            lambda module, args: refinement_grids.append(list(args[0].shape[-2:]))))
+    try:
+        with torch.no_grad():
+            logits = model(torch.rand(1, 1, 64, 128))
+    finally:
+        for hook in hooks:
+            hook.remove()
+    assert logits.shape == (1, 1, 64, 128)
+    expected_channels = list(model.backbone.out_channels)
+    expected_channels[index] = config["fusion_dim"]
+    assert inputs == [[[channels, 4, 6] for channels in expected_channels]]
+    metadata = model.metadata()
+    assert metadata["projection_feature_index"] == index
+    assert metadata["fusion_placement"] == placement
+    assert metadata["grids"]["decoder_inputs"] == inputs[0]
+    assert metadata["grids"]["decoder_pyramid"] == [[16, 24], [8, 12], [4, 6], [2, 3]]
+    assert refinement_grids == list(reversed(metadata["grids"]["decoder_pyramid"]))
+    if model.fusion is not None:
+        assert metadata["fusion_feature_index"] == index
+        assert metadata["hf_gain"] == 2.0 and metadata["gate_bias_initial"] == 0.0
+        assert metadata["grids"]["detail_feature"] == [4, 8]
+        assert metadata["grids"]["detail_hierarchy"][2] == [128, 4, 8]
+        assert model.fusion.last_token_grids == {"lf": [4, 6], "hf": [3, 3]}
+
+
+@pytest.mark.parametrize("method", ["baseline", "wavelet", "rgb_detail"])
+def test_legacy_segmenter_defaults_strict_state_and_prediction_round_trip(method):
+    legacy_config = model_config(method)
+    old = Segmenter(legacy_config, backbone=Backbone.for_test()).eval()
+    explicit_config = dict(legacy_config, fusion_placement="coarse", hf_gain=1.0, gate_bias=-2.0)
+    restored = Segmenter(explicit_config, backbone=Backbone.for_test()).eval()
+    restored.load_state_dict(old.state_dict(), strict=True)
+    with torch.no_grad():
+        image = torch.rand(1, 1, 128, 128)
+        torch.testing.assert_close(restored(image), old(image), atol=0, rtol=0)
+    assert old.state_dict().keys() == restored.state_dict().keys()
+
+
+def test_unknown_feature_placement_is_rejected():
+    with pytest.raises(ValueError, match="fusion_placement"):
+        Segmenter(dict(model_config(), fusion_placement="middle"), backbone=Backbone.for_test())
+
+
+@pytest.mark.parametrize("detail,level", [("resnet18", 2), ("tiny_vit_5m_224", 1)])
+def test_fine_earlier_detail_lora_updates_keep_base_frozen(detail, level):
+    config = dict(model_config("wavelet", detail, "lora"), fusion_placement="fine",
+                  detail_level=level, hf_gain=2.0, gate_bias=0.0)
+    backbone = Backbone.for_test(adapter="lora", lora=config["lora"])
+    model = Segmenter(config, backbone=backbone).train()
+    assert not backbone.encoder.training and model.detail_encoder.training
+    before = {name: parameter.detach().clone() for name, parameter in backbone.named_parameters()}
+    image = torch.rand(2, 1, 128, 128)
+    valid = torch.ones(2, 128, 128, dtype=torch.bool)
+    valid[:, :16] = False
+    logits = model(image, valid)
+    target = torch.rand_like(logits)
+    F.binary_cross_entropy_with_logits(logits, target, reduction="none")[:, 0][valid].mean().backward()
+    for parameter in (model.fusion.hf_projection.weight, model.fusion.lf_projection.weight,
+                      model.fusion.gate.weight, model.fusion.gate.bias,
+                      model.decoder.classifier.weight):
+        assert torch.isfinite(parameter.grad).all() and parameter.grad.abs().sum() > 0
+    assert any(parameter.grad is not None and parameter.grad.abs().sum() > 0
+               for parameter in model.detail_encoder.parameters())
+    optimizer = torch.optim.SGD([parameter for parameter in model.parameters() if parameter.requires_grad], lr=0.01)
+    optimizer.step()
+    for name, parameter in backbone.named_parameters():
+        if not parameter.requires_grad:
+            assert parameter.grad is None and torch.equal(parameter, before[name])
+    # LoRA A can have zero gradient on the first step while zero-initialized B updates.
+    assert any(not torch.equal(parameter, before[name]) for name, parameter in backbone.named_parameters()
+               if parameter.requires_grad)
+
+
+@pytest.mark.parametrize("detail", ["resnet18", "tiny_vit_5m_224"])
+@pytest.mark.parametrize("placement", ["coarse", "fine"])
+def test_rectangular_padded_routes_ignore_invalid_pixels_and_restore_geometry(detail, placement):
+    config = model_config("wavelet", detail)
+    config.update(working_size=[64, 128], backbone_size=[32, 48], detail_size=[32, 64],
+                  fusion_placement=placement)
+    model = Segmenter(config, backbone=Backbone.for_test()).eval()
+    original = torch.rand(1, 13, 101)
+    sample = prepare_sample(original, None, config["working_size"])
+    image, valid = sample["image"][None], sample["valid"][None]
+    altered = image.masked_fill(~valid[:, None], 10000)
+    fusion_output = []
+    hook = model.fusion.register_forward_hook(
+        lambda module, inputs, output: fusion_output.append(output.detach()))
+    try:
+        with torch.no_grad():
+            logits = model(image, valid)
+            changed = model(altered, valid)
+    finally:
+        hook.remove()
+    torch.testing.assert_close(changed, logits, rtol=0, atol=0)
+    assert logits.shape == (1, 1, 64, 128) and torch.isfinite(logits).all()
+    assert model.metadata()["grids"]["foundation"] == [[4, 6]] * 4
+    assert model.fusion.last_token_grids == {"lf": [4, 6], "hf": [1, 2]}
+    query_valid = spatial_valid(valid, (4, 6), 1, image.device)
+    assert query_valid.any() and not query_valid.all()
+    assert all(torch.count_nonzero(value * ~query_valid[:, None]) == 0 for value in fusion_output)
+    restored = restore_logits(logits[0], sample["geometry"])
+    assert restored.shape == original.shape and torch.isfinite(restored).all()
+
+
 @pytest.mark.default_size
 @pytest.mark.parametrize("profile", ["dinov3", "meddinov3"])
 def test_default_size_initialized_vit_b_and_default_detail_routes(profile, tmp_path):

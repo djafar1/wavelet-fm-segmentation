@@ -1,0 +1,51 @@
+method: wavelet
+head: segdino_v2
+synthesis_family: transpose
+backbone: dinov3
+adapter: lora
+working_size: [448, 448]
+backbone_size: [224, 224]
+feature_layers: [2, 5, 8, 11]
+image_channels: 3
+detail_encoder: resnet18
+detail_size: [224, 224]
+detail_level: 3
+detail_execution: prefix
+fusion_dim: 256
+decoder_dim: 256
+decoder_grid_policy: backbone_relative
+lora:
+  rank: 8
+  alpha: 16
+  dropout: 0.0
+  blocks: null
+boundary_aux:
+  coefficient: 0.0
+distillation:
+  enabled: false
+task:
+  bce_weight: 1.0
+  dice_weight: 1.0
+  threshold: 0.5
+data:
+  input_convention: uint8
+  scale: 255
+  offset: 0
+  workers: 2
+training:
+  batch_size: 8
+  epochs: 200
+  seed: 0
+  precision: bf16
+  device: cuda
+  lr: 0.0003
+  component_lrs:
+    backbone: 0.0001
+  warmup_epochs: 5
+  validation_every: 5
+  weight_decay: 0.05
+  min_lr: 0.000001
+  grad_clip: 1.0
+  deterministic: true
+  cpu_threads: 2
+  selection_metric: dice_gt_positive

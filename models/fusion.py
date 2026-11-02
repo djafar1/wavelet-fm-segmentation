@@ -17,12 +17,29 @@ def spatial_valid(valid: torch.Tensor | None, size: tuple[int, int], batch: int,
     return F.adaptive_max_pool2d(valid[:, None].float(), size)[:, 0].bool()
 
 
+def _average_pool(x: torch.Tensor, size: tuple[int, int]) -> torch.Tensor:
+    """Adaptive-average bins without nondeterministic CUDA adaptive-pool backward."""
+    if tuple(x.shape[-2:]) == tuple(size):
+        return x
+    if all(source % target == 0 for source, target in zip(x.shape[-2:], size)):
+        stride = tuple(source // target for source, target in zip(x.shape[-2:], size))
+        return F.avg_pool2d(x, kernel_size=stride, stride=stride)
+    # Adaptive bins can overlap: [floor(i*n/m), ceil((i+1)*n/m)).
+    for axis, target in zip((-2, -1), size):
+        source = x.shape[axis]
+        if source != target:
+            bins = [(i * source // target, ((i + 1) * source + target - 1) // target) for i in range(target)]
+            x = torch.cat([x.narrow(axis, start, end - start).mean(axis, keepdim=True)
+                           for start, end in bins], dim=axis)
+    return x
+
+
 def _masked_resize(x: torch.Tensor, valid: torch.Tensor, size: tuple[int, int],
                    pool: bool = False) -> tuple[torch.Tensor, torch.Tensor]:
     weights = valid[:, None].to(x.dtype)
     if pool:
-        numerator = F.adaptive_avg_pool2d(x * weights, size)
-        denominator = F.adaptive_avg_pool2d(weights, size)
+        numerator = _average_pool(x * weights, size)
+        denominator = _average_pool(weights, size)
     else:
         numerator = F.interpolate(x * weights, size=size, mode="bilinear", align_corners=False)
         denominator = F.interpolate(weights, size=size, mode="bilinear", align_corners=False)
@@ -44,13 +61,19 @@ def position_2d(height: int, width: int, channels: int, device: torch.device,
 
 class FeatureFusion(nn.Module):
     def __init__(self, kind: str, lf_channels: int, hf_channels: int, width: int = 256,
-                 heads: int = 4, max_hf_grid: tuple[int, int] = (28, 28)):
+                 heads: int = 4, max_hf_grid: tuple[int, int] = (28, 28),
+                 hf_gain: float = 1.0, gate_bias: float = -2.0):
         super().__init__()
         if kind not in ("add", "concat", "gated_cross_attention"):
             raise ValueError(f"Unknown fusion {kind!r}")
         if width < 1 or heads < 1 or width % heads or min(max_hf_grid) < 1:
             raise ValueError("Fusion width/heads and maximum HF grid are incompatible")
+        if isinstance(hf_gain, bool) or not isinstance(hf_gain, (int, float)) or not math.isfinite(hf_gain) or hf_gain < 0:
+            raise ValueError("hf_gain must be a nonnegative finite number")
+        if isinstance(gate_bias, bool) or not isinstance(gate_bias, (int, float)) or not math.isfinite(gate_bias):
+            raise ValueError("gate_bias must be a finite number")
         self.kind, self.width, self.max_hf_grid = kind, width, tuple(max_hf_grid)
+        self.hf_gain, self.gate_bias = float(hf_gain), float(gate_bias)
         self.lf_projection = nn.Conv2d(lf_channels, width, 1)
         self.hf_projection = nn.Conv2d(hf_channels, width, 1)
         self.last_token_grids = None
@@ -60,7 +83,7 @@ class FeatureFusion(nn.Module):
             self.lf_norm, self.hf_norm = nn.LayerNorm(width), nn.LayerNorm(width)
             self.attention = nn.MultiheadAttention(width, heads, batch_first=True, dropout=0.0)
             self.gate = nn.Linear(2 * width, width)
-            nn.init.constant_(self.gate.bias, -2.0)
+            nn.init.constant_(self.gate.bias, self.gate_bias)
 
     def forward(self, lf: torch.Tensor, hf: torch.Tensor,
                 valid_lf: torch.Tensor | None = None,
@@ -75,6 +98,9 @@ class FeatureFusion(nn.Module):
         if self.kind != "gated_cross_attention":
             high, _ = _masked_resize(high, mask_h, (height, width))
             self.last_token_grids = {"lf": [height, width], "hf": list(hf.shape[-2:])}
+            # Concat scales its HF block before mixing; add preserves the LF residual.
+            if self.hf_gain != 1.0:
+                high = self.hf_gain * high
             fused = low + high if self.kind == "add" else self.concat_projection(torch.cat((low, high), 1))
             return fused * mask_l[:, None]
         bounded = tuple(min(s, maximum) for s, maximum in zip(high.shape[-2:], self.max_hf_grid))
@@ -95,5 +121,8 @@ class FeatureFusion(nn.Module):
                                      key_padding_mask=~safe_keys, need_weights=False)
         attended = attended * has_keys[:, None, None]
         gate = self.gate(torch.cat((low_tokens, attended), -1)).sigmoid()
-        fused = low_tokens + gate * attended
+        contribution = gate * attended
+        if self.hf_gain != 1.0:
+            contribution = self.hf_gain * contribution
+        fused = low_tokens + contribution
         return fused.transpose(1, 2).reshape(batch, self.width, height, width) * mask_l[:, None]

@@ -267,6 +267,8 @@ class ManifestDataset(Dataset):
         training: bool = False,
         augmentation_seed: int | None = None,
         input_convention: str | None = None,
+        teacher_cache_manifest: str | Path | None = None,
+        teacher_cache_binding: dict | None = None,
     ):
         self.root, self.manifest = Path(root).expanduser().resolve(), Path(manifest).expanduser().resolve()
         self.split, self.working_size, self.task = split, working_size, task
@@ -330,6 +332,12 @@ class ManifestDataset(Dataset):
                 raise ValueError(f"Image/mask dimensions differ for {row['sample_id']}")
             summaries.append(summary)
         self.metadata["input_range"] = merge_input_summaries(summaries)
+        self.teacher_cache = None
+        if teacher_cache_manifest is not None:
+            from teacher_cache import TeacherFeatureCache
+            self.teacher_cache = TeacherFeatureCache(teacher_cache_manifest, teacher_cache_binding, self)
+        elif teacher_cache_binding is not None:
+            raise ValueError("Teacher cache binding requires its admitted manifest")
 
     def _load(self, row: dict) -> tuple[torch.Tensor, torch.Tensor, dict]:
         image, summary = load_image(row["image_path"], self.image_channels, self.normalization,
@@ -347,11 +355,13 @@ class ManifestDataset(Dataset):
             generator = torch.Generator().manual_seed(self.augmentation_seed + self.epoch * len(self) + index)
         sample = prepare_sample(image, mask, self.working_size, ignore_index=self.task.get("ignore_index", -1), training=self.training, augment=self.augment, generator=generator)
         sample.update({"sample_id": row["sample_id"], "original_mask": mask})
+        if self.teacher_cache is not None:
+            sample.update(self.teacher_cache.get(row["sample_id"], sample))
         return sample
 
 
 def collate_samples(samples: list[dict]) -> dict:
-    return {
+    result = {
         "sample_id": [sample["sample_id"] for sample in samples],
         "image": torch.stack([sample["image"] for sample in samples]),
         "mask": torch.stack([sample["mask"] for sample in samples]),
@@ -359,3 +369,10 @@ def collate_samples(samples: list[dict]) -> dict:
         "geometry": [sample["geometry"] for sample in samples],
         "original_masks": [sample["original_mask"] for sample in samples],
     }
+    cached = ["teacher_feature" in sample or "teacher_valid" in sample for sample in samples]
+    if any(cached):
+        if not all(cached) or any(not {"teacher_feature", "teacher_valid"}.issubset(sample) for sample in samples):
+            raise ValueError("A distillation batch requires paired teacher targets for every sample")
+        for name in ("teacher_feature", "teacher_valid"):
+            result[name] = torch.stack([sample[name] for sample in samples])
+    return result

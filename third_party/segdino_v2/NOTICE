@@ -1,0 +1,11 @@
+SegDINO-v2
+https://github.com/script-Yang/segdino_v2
+
+The unmodified dpt.py file is from upstream commit
+0965c799757924f25d5f870c177b5cb655258552.
+Git blob: ccae6ad0569902c5d6b4f84b54fcd369c9777e0a.
+Copyright and authorship remain with the upstream contributors.
+Licensed under Apache License, Version 2.0; see LICENSE.
+
+The projection-boundary integration is implemented separately in
+models/segdino_v2.py; upstream training policies and dataset paths are not used.

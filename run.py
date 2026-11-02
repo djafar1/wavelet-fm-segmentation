@@ -15,6 +15,14 @@ def parser():
         sub.add_argument("--paths", help="External YAML with local paths and overrides")
         for name in ("method", "backbone", "adapter", "detail-encoder", "fusion", "checkpoint", "device"):
             sub.add_argument(f"--{name}")
+        sub.add_argument("--fusion-placement", choices=("coarse", "fine"))
+        sub.add_argument("--detail-execution", choices=("full", "prefix"))
+        sub.add_argument("--detail-level", type=int)
+        sub.add_argument("--wavelet-lf", choices=("ll", "rgb"))
+        sub.add_argument("--refinement", choices=("none", "local", "add", "concat", "hf_query", "lf_query"))
+        sub.add_argument("--refinement-gain", type=float)
+        sub.add_argument("--hf-gain", type=float)
+        sub.add_argument("--gate-bias", type=float)
         sub.add_argument("--seed", type=int)
         sub.add_argument("--output", help="External run directory")
         if command == "train":
@@ -43,7 +51,13 @@ def main(argv=None):
         if args.command in {"train", "benchmark", "validate"}:
             config = load_config(args.config, args.paths)
             overrides = {name: getattr(args, name) for name in (
-                "method", "backbone", "adapter", "detail_encoder", "fusion", "checkpoint") if getattr(args, name) is not None}
+                "method", "backbone", "adapter", "detail_encoder", "fusion", "checkpoint",
+                "fusion_placement", "hf_gain", "gate_bias", "detail_execution", "detail_level",
+                "wavelet_lf") if getattr(args, name) is not None}
+            refinement = {name: value for name, value in (("kind", args.refinement), ("gain", args.refinement_gain))
+                          if value is not None}
+            if refinement:
+                overrides["refinement"] = refinement
             training = {name: getattr(args, name) for name in ("seed", "device") if getattr(args, name) is not None}
             if training:
                 overrides["training"] = training

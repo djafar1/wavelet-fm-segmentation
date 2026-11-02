@@ -1,0 +1,3 @@
+base: segdino_hf_projector_common.yaml
+hf_readout: shared
+reduction_stage: early

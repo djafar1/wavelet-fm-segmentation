@@ -1,0 +1,41 @@
+# Fixed new-study recipe. Supply only verified checkpoint/data/output paths externally.
+head: segdino_v2
+synthesis_family: pixelshuffle
+method: wavelet
+backbone: dinov3
+adapter: lora
+image_channels: 3
+working_size: [448, 448]
+backbone_size: [224, 224]
+feature_layers: [2, 5, 8, 11]
+decoder_dim: 256
+fusion_dim: 256
+detail_encoder: resnet18
+detail_execution: prefix
+detail_level: 3
+detail_size: [224, 224]
+boundary_aux:
+  coefficient: 0.0
+  pos_weight: null
+  target_convention: null
+distillation:
+  enabled: false
+training:
+  batch_size: 8
+  epochs: 200
+  precision: bf16
+  lr: 0.0003
+  component_lrs:
+    backbone: 0.0001
+  weight_decay: 0.05
+  warmup_epochs: 5
+  validation_every: 5
+  min_lr: 0.000001
+  grad_clip: 1.0
+  cpu_threads: 2
+  selection_metric: dice_gt_positive
+data:
+  input_convention: uint8
+  scale: 255
+  offset: 0
+  workers: 2
