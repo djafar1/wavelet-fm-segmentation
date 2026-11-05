@@ -1,0 +1,8 @@
+base: mostafa_direct_hf_common.yaml
+architecture_id: A_rgb448
+normalization_policy: rgb01_dino_once_v1
+hf_input_policy: rgb01_dino_once_v1
+method: baseline
+backbone_size: [448, 448]
+study_version: mostafa_direct_hf_ag_frozen_v1
+adapter: none

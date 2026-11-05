@@ -245,6 +245,9 @@ def _validate_direct_hf_ag(config):
     arms = ("A_rgb448", "B_rgb224", "C_ll_only", "D_early_raw9",
             "E_early_energy3", "F_late_raw9", "G_late_energy3")
     aid = config.get("architecture_id")
+    frozen = config.get("study_version") == "mostafa_direct_hf_ag_frozen_v1"
+    if config.get("adapter") != ("none" if frozen else "lora"):
+        raise ValueError("A-G adaptation must match its explicit study version")
     if aid not in arms or type(config["training"]["seed"]) is not int or config["training"]["seed"] != 0:
         raise ValueError("Direct HF A-G requires one declared arm and seed0")
     rgb = aid[0] in "AB"
@@ -264,6 +267,8 @@ def _validate_direct_hf_ag(config):
     reference.update(study_version="mostafa_ab_v1", architecture_id="rgb448",
                      backbone_size=[448, 448], method="baseline", synthesis_family="none",
                      normalization_policy="rgb01_dino_once_v1", hf_input_policy="mostafa_01_v1")
+    if frozen:
+        reference["adapter"] = "lora"  # Validate the unchanged external training recipe.
     validate_config(reference)
     if config["training"]["device"] != "cuda":
         raise ValueError("Scientific A-G settings require native CUDA/BF16")
@@ -274,7 +279,7 @@ def validate_config(config):
     defaults = read_yaml(Path(__file__).parent / "configs/base.yaml")
     merge_config(defaults, config)
     study = config.get("study_version", "legacy")
-    if study == "mostafa_direct_hf_ag_v1":
+    if study in {"mostafa_direct_hf_ag_v1", "mostafa_direct_hf_ag_frozen_v1"}:
         _validate_direct_hf_ag(config)
         return config
     if study == "fgrf28_multiscale_v1":

@@ -11,6 +11,7 @@ from .segdino_v2 import SegDINOv2Head
 
 
 STUDY_VERSION = "mostafa_direct_hf_ag_v1"
+FROZEN_STUDY_VERSION = "mostafa_direct_hf_ag_frozen_v1"
 ARCHITECTURES = ("A_rgb448", "B_rgb224", "C_ll_only", "D_early_raw9",
                  "E_early_energy3", "F_late_raw9", "G_late_energy3")
 
@@ -46,8 +47,9 @@ class MostafaDirectHFSegmenter(nn.Module):
         super().__init__()
         from config import validate_config
         validate_config(config)
-        if config.get("study_version") != STUDY_VERSION or config.get("architecture_id") not in ARCHITECTURES:
+        if config.get("study_version") not in {STUDY_VERSION, FROZEN_STUDY_VERSION} or config.get("architecture_id") not in ARCHITECTURES:
             raise ValueError("Expected the explicit seven-arm direct HF study")
+        self.study_version = config["study_version"]
         self.architecture_id = config["architecture_id"]
         self.arm = self.architecture_id[0]
         self.method = config["method"]
@@ -162,7 +164,7 @@ class MostafaDirectHFSegmenter(nn.Module):
         return self.component_parameter_counts()
 
     def metadata(self):
-        return dict(study_version=STUDY_VERSION, architecture_id=self.architecture_id,
+        return dict(study_version=self.study_version, architecture_id=self.architecture_id,
                     normalization_policy=self.normalization_policy, hf_input_policy=self.hf_input_policy,
                     method=self.method, head="segdino_v2", synthesis_family="none",
                     backbone=self.backbone.metadata(), decoder=self.decoder.metadata(),

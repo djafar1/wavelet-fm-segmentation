@@ -254,7 +254,7 @@ def read_checkpoint(path, model, config=None, state=None):
     # explicit model metadata must both identify the new forward topology;
     # matching tensor names alone cannot establish checkpoint compatibility.
     current_metadata = model.metadata()
-    if any(x.get("study_version") == "mostafa_direct_hf_ag_v1" for x in
+    if any(x.get("study_version") in {"mostafa_direct_hf_ag_v1", "mostafa_direct_hf_ag_frozen_v1"} for x in
            (current_metadata, state["model_metadata"], state["config"])):
         for key in ("study_version", "architecture_id", "normalization_policy", "hf_input_policy"):
             if current_metadata.get(key) is None or any(

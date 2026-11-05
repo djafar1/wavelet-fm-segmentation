@@ -61,3 +61,12 @@ node_modules/
 *.synctex.gz
 *.db
 *.db-journal
+
+# Final closeout: never publish trained state or credentials
+*.bin
+*.pkl
+*.pickle
+*.adapter
+*.optimizer
+AGENTS.md
+.env*

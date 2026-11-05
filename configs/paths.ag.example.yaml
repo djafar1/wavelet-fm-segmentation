@@ -1,0 +1,9 @@
+checkpoint: /external/weights/dinov3_vitb16_pretrain_lvd1689m.pth
+data:
+  root: /external/kvasir
+  manifest: /external/kvasir/manifest.csv
+  input_convention: uint8
+  scale: 255
+  offset: 0
+output:
+  root: /external/runs/new-run

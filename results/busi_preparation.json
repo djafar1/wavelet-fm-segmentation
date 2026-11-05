@@ -1,0 +1,4636 @@
+[
+  {
+    "sample_id": "busi-0000",
+    "split": "train",
+    "original_filename": "benign (1).png",
+    "category": "benign",
+    "image_file_sha256": "6941fb64feb59a1654e5d4406d38154f1c894aaa4b8060062ab16ee0e2d9d4cb"
+  },
+  {
+    "sample_id": "busi-0002",
+    "split": "train",
+    "original_filename": "benign (100).png",
+    "category": "benign",
+    "image_file_sha256": "22fe3fc5bc7366214a53f9e7468c1a297ed49055a889b1848e5b898c17546ed5"
+  },
+  {
+    "sample_id": "busi-0003",
+    "split": "validation",
+    "original_filename": "benign (101).png",
+    "category": "benign",
+    "image_file_sha256": "737ea97bbe347b92271b4d77b9a95c6534bdb057e569c25e249161db8b442612"
+  },
+  {
+    "sample_id": "busi-0004",
+    "split": "validation",
+    "original_filename": "benign (102).png",
+    "category": "benign",
+    "image_file_sha256": "f90bf5c1123179a7c2544e07727f9fe6829af143dc1479274d19918e5e25f8bb"
+  },
+  {
+    "sample_id": "busi-0005",
+    "split": "validation",
+    "original_filename": "benign (103).png",
+    "category": "benign",
+    "image_file_sha256": "f13ec0208399eb2c56dcdc08fc2fb5e1c803fe2cfd0e3cc3ef094178774a32df"
+  },
+  {
+    "sample_id": "busi-0006",
+    "split": "validation",
+    "original_filename": "benign (104).png",
+    "category": "benign",
+    "image_file_sha256": "d72c822c09cf7d3b42ab277fb920c3b5a962f8c6ddce4657ff13cde22ef8f142"
+  },
+  {
+    "sample_id": "busi-0007",
+    "split": "train",
+    "original_filename": "benign (105).png",
+    "category": "benign",
+    "image_file_sha256": "d04506fd5b1d50cf1f3e447edc4b76c4fe4be961636a3dbc4edeb2e9ea80f8f7"
+  },
+  {
+    "sample_id": "busi-0008",
+    "split": "train",
+    "original_filename": "benign (106).png",
+    "category": "benign",
+    "image_file_sha256": "a5f40c2ff6311c66bac1e9f51a9a8ef7f366aa9de87f525c38db54409a872e1f"
+  },
+  {
+    "sample_id": "busi-0009",
+    "split": "train",
+    "original_filename": "benign (107).png",
+    "category": "benign",
+    "image_file_sha256": "2fee8486caeebc6d0ec9677289b388b2a423cabcb2fb03aee1b56c0a03fb5a7b"
+  },
+  {
+    "sample_id": "busi-0010",
+    "split": "train",
+    "original_filename": "benign (108).png",
+    "category": "benign",
+    "image_file_sha256": "31e9c6cb182f60f58ebed596fa0ae62eac067967f94ebfa17282560b2ca07858"
+  },
+  {
+    "sample_id": "busi-0011",
+    "split": "train",
+    "original_filename": "benign (109).png",
+    "category": "benign",
+    "image_file_sha256": "74aa8cad60ec76274b479b12734cd6fc680e00e691a8e994d80c1662986aaf1e"
+  },
+  {
+    "sample_id": "busi-0012",
+    "split": "train",
+    "original_filename": "benign (11).png",
+    "category": "benign",
+    "image_file_sha256": "8d6e322fdac273a60a0076b39c10f0207c8a6127d1a92e1de651a0f27a186dbb"
+  },
+  {
+    "sample_id": "busi-0013",
+    "split": "train",
+    "original_filename": "benign (110).png",
+    "category": "benign",
+    "image_file_sha256": "56474a287b1b72ddf28f0e406322bfe3a5054a5c8bf04d550207517f0a5c5f9b"
+  },
+  {
+    "sample_id": "busi-0015",
+    "split": "train",
+    "original_filename": "benign (112).png",
+    "category": "benign",
+    "image_file_sha256": "7e868991dc5cd422e223f114566a861012f645f1fc92a50a1a99943882a0f9b0"
+  },
+  {
+    "sample_id": "busi-0016",
+    "split": "train",
+    "original_filename": "benign (113).png",
+    "category": "benign",
+    "image_file_sha256": "937bb9cca674f76fad2c43c7e98c295b89129973eddf5818904e282504c0a821"
+  },
+  {
+    "sample_id": "busi-0017",
+    "split": "train",
+    "original_filename": "benign (114).png",
+    "category": "benign",
+    "image_file_sha256": "cc57fe654f8f6ac92448cf9bdff6a76d65469d457b1d522b16d4f9e319efa543"
+  },
+  {
+    "sample_id": "busi-0018",
+    "split": "train",
+    "original_filename": "benign (115).png",
+    "category": "benign",
+    "image_file_sha256": "9548a6512bb031531df08084d0ece90ee3b093777ca4c6d4dc26c607a0aa60e0"
+  },
+  {
+    "sample_id": "busi-0019",
+    "split": "train",
+    "original_filename": "benign (116).png",
+    "category": "benign",
+    "image_file_sha256": "d28dc6d3cf375ca9ca249fe94ea2c0d93a894188a2bb234f4c492fd9ad6a51b7"
+  },
+  {
+    "sample_id": "busi-0020",
+    "split": "train",
+    "original_filename": "benign (117).png",
+    "category": "benign",
+    "image_file_sha256": "9b8c4c9991def7b5b2b2fa87c25551bc6b46945a67d38dfa719741657f94dd41"
+  },
+  {
+    "sample_id": "busi-0022",
+    "split": "validation",
+    "original_filename": "benign (119).png",
+    "category": "benign",
+    "image_file_sha256": "596ffa70be703d31252eebe8cf7b498c623bc8f123fd81ac60eb65357c2c6f32"
+  },
+  {
+    "sample_id": "busi-0023",
+    "split": "train",
+    "original_filename": "benign (12).png",
+    "category": "benign",
+    "image_file_sha256": "041a9c1b018e310b8df5cd769bba8cb8097120a979d9a01b8cddd7dc9d8e085f"
+  },
+  {
+    "sample_id": "busi-0025",
+    "split": "train",
+    "original_filename": "benign (121).png",
+    "category": "benign",
+    "image_file_sha256": "ed0b25ae371f04286bd55383a13e068528ffeccc1f79d6918699f98fac008568"
+  },
+  {
+    "sample_id": "busi-0026",
+    "split": "validation",
+    "original_filename": "benign (122).png",
+    "category": "benign",
+    "image_file_sha256": "89ca6da7a73dc48199911dcfe01bbbc11f50a70d5a4adb38e172824da79f6606"
+  },
+  {
+    "sample_id": "busi-0027",
+    "split": "train",
+    "original_filename": "benign (123).png",
+    "category": "benign",
+    "image_file_sha256": "82c83d224054aaf69beeab2822e55868362b65fc460338fa4fe0317ced6d68c7"
+  },
+  {
+    "sample_id": "busi-0028",
+    "split": "train",
+    "original_filename": "benign (124).png",
+    "category": "benign",
+    "image_file_sha256": "e9195e0ae252af6ced4edee7a63793fbcec644240c5c241798e28d8ee4a7f9e2"
+  },
+  {
+    "sample_id": "busi-0029",
+    "split": "train",
+    "original_filename": "benign (125).png",
+    "category": "benign",
+    "image_file_sha256": "56c8dbbcbda427dbf2c093354e26cd1d02ba9c4d30ba2661035b3d56e883c1b7"
+  },
+  {
+    "sample_id": "busi-0030",
+    "split": "train",
+    "original_filename": "benign (126).png",
+    "category": "benign",
+    "image_file_sha256": "f45071de5f39054e60bd4f1c1ef1f52beeae3eb8e05308e3ae33cd69b902506b"
+  },
+  {
+    "sample_id": "busi-0031",
+    "split": "validation",
+    "original_filename": "benign (127).png",
+    "category": "benign",
+    "image_file_sha256": "cc8d32e98de3b05e1ddffaf0fe8f794a0c7e901b5c9027a749b3a62e8cdafda7"
+  },
+  {
+    "sample_id": "busi-0033",
+    "split": "train",
+    "original_filename": "benign (129).png",
+    "category": "benign",
+    "image_file_sha256": "4fc66ba07aa894513037cfaeea4a37e9f7a9df7caafbefe7e8fc0a7f641fd27f"
+  },
+  {
+    "sample_id": "busi-0034",
+    "split": "train",
+    "original_filename": "benign (13).png",
+    "category": "benign",
+    "image_file_sha256": "f2ab656c0f92d05477373e8d8ba96e7448c8ec58a59b5161b22eff94422402f9"
+  },
+  {
+    "sample_id": "busi-0035",
+    "split": "train",
+    "original_filename": "benign (130).png",
+    "category": "benign",
+    "image_file_sha256": "c0d3fa5eaa1f336263738a906efa7ab3b1565527ffcd099ee8ed0d022b47dce3"
+  },
+  {
+    "sample_id": "busi-0036",
+    "split": "train",
+    "original_filename": "benign (131).png",
+    "category": "benign",
+    "image_file_sha256": "c16e81221c74f5c64dbb5829351ac19007722d5ebfdcce0985176df0b5711e10"
+  },
+  {
+    "sample_id": "busi-0037",
+    "split": "train",
+    "original_filename": "benign (132).png",
+    "category": "benign",
+    "image_file_sha256": "72a1dc8250c52a7495a34914339f908e8aac459929845fe0dbb81764797b68ea"
+  },
+  {
+    "sample_id": "busi-0038",
+    "split": "train",
+    "original_filename": "benign (133).png",
+    "category": "benign",
+    "image_file_sha256": "c54cffcd042f47c126c16b19f27f493495f1fa1d0af3e6aa3b204ab3bca888d0"
+  },
+  {
+    "sample_id": "busi-0039",
+    "split": "train",
+    "original_filename": "benign (134).png",
+    "category": "benign",
+    "image_file_sha256": "ba2859bef4293375f2d3aa2cdb48aecf43fdfe82c3f38f3be53e969f58715e6d"
+  },
+  {
+    "sample_id": "busi-0040",
+    "split": "validation",
+    "original_filename": "benign (135).png",
+    "category": "benign",
+    "image_file_sha256": "860f351b2ac3309c6aba40f59b193de6a77becbe83d7eca03f8aa05d7736c6f5"
+  },
+  {
+    "sample_id": "busi-0041",
+    "split": "train",
+    "original_filename": "benign (136).png",
+    "category": "benign",
+    "image_file_sha256": "42b2460b22887db6a5a6894901fcf5012e8d211f3734054900efb8488de8e58f"
+  },
+  {
+    "sample_id": "busi-0042",
+    "split": "train",
+    "original_filename": "benign (137).png",
+    "category": "benign",
+    "image_file_sha256": "bf86a2910756add7da53a9a3980a5f6da9cd8d874758a029f70310d0c71da065"
+  },
+  {
+    "sample_id": "busi-0044",
+    "split": "train",
+    "original_filename": "benign (139).png",
+    "category": "benign",
+    "image_file_sha256": "803743706bac2257b6fd2d11e29e890376061a30a9afd162982e4c011de483e0"
+  },
+  {
+    "sample_id": "busi-0045",
+    "split": "train",
+    "original_filename": "benign (14).png",
+    "category": "benign",
+    "image_file_sha256": "4bffaa8b1c1d6c6ca926ede76039a59832e5ca7a84e68030f1543eea77c5ab9b"
+  },
+  {
+    "sample_id": "busi-0046",
+    "split": "train",
+    "original_filename": "benign (140).png",
+    "category": "benign",
+    "image_file_sha256": "13895018f758ebcfb68d09e0ebd544f659695391de01d8719c6bfd0e3fff7b0b"
+  },
+  {
+    "sample_id": "busi-0047",
+    "split": "train",
+    "original_filename": "benign (141).png",
+    "category": "benign",
+    "image_file_sha256": "a40e48777acdb1be349dc06dcb769e91cb7561f056e12f4dda87fe9bf453d642"
+  },
+  {
+    "sample_id": "busi-0048",
+    "split": "train",
+    "original_filename": "benign (142).png",
+    "category": "benign",
+    "image_file_sha256": "78ee76b961259085960567c5206a7e419e710689b554517f43211d442905840a"
+  },
+  {
+    "sample_id": "busi-0049",
+    "split": "train",
+    "original_filename": "benign (143).png",
+    "category": "benign",
+    "image_file_sha256": "3329c11f9a9595def4fd65e90f4225914244da5920805c05e8bace600532c8b4"
+  },
+  {
+    "sample_id": "busi-0050",
+    "split": "train",
+    "original_filename": "benign (144).png",
+    "category": "benign",
+    "image_file_sha256": "7ac2dc2af3cfb3ac296efe410f6b84ace77189032756fc39a8fa6aafd8d7da87"
+  },
+  {
+    "sample_id": "busi-0051",
+    "split": "train",
+    "original_filename": "benign (145).png",
+    "category": "benign",
+    "image_file_sha256": "969a043413cf6f6fbcba04fcce43541070394be89c50c3ea99c16a7ec298955f"
+  },
+  {
+    "sample_id": "busi-0052",
+    "split": "train",
+    "original_filename": "benign (146).png",
+    "category": "benign",
+    "image_file_sha256": "ee4a805ba8c10388c156dca5651b217417c0baa56e1049d1ede6173ea3064ba1"
+  },
+  {
+    "sample_id": "busi-0053",
+    "split": "train",
+    "original_filename": "benign (147).png",
+    "category": "benign",
+    "image_file_sha256": "22119b4e7972ba89cffa4b723b4d4a85f366e634e5240fe9073e149daf249725"
+  },
+  {
+    "sample_id": "busi-0054",
+    "split": "validation",
+    "original_filename": "benign (148).png",
+    "category": "benign",
+    "image_file_sha256": "33421cacc2b63d2b5798ca46e16a0eea159cf159118c38635bd0d0f7f944473f"
+  },
+  {
+    "sample_id": "busi-0055",
+    "split": "train",
+    "original_filename": "benign (149).png",
+    "category": "benign",
+    "image_file_sha256": "c80b7c2b74f1cdb63e7a6ab850f02c02f509d142a7a018883712d614630cab8c"
+  },
+  {
+    "sample_id": "busi-0056",
+    "split": "train",
+    "original_filename": "benign (15).png",
+    "category": "benign",
+    "image_file_sha256": "c1206fd374b375459789b92a2437f3c3a0621e648a6ff14a2b630f7686a768a4"
+  },
+  {
+    "sample_id": "busi-0057",
+    "split": "train",
+    "original_filename": "benign (150).png",
+    "category": "benign",
+    "image_file_sha256": "c73693cc2f8165ae01ee4514f606fff117a87869fdd55ad16a39755ebcfeab31"
+  },
+  {
+    "sample_id": "busi-0058",
+    "split": "train",
+    "original_filename": "benign (151).png",
+    "category": "benign",
+    "image_file_sha256": "ceb97414cd7d67104aff172a6d3ca75f8887bd2ede5c81cbd7adb240867d57c0"
+  },
+  {
+    "sample_id": "busi-0059",
+    "split": "train",
+    "original_filename": "benign (152).png",
+    "category": "benign",
+    "image_file_sha256": "a070e6e888de75703a4e96d7a63de3542e84d5520d1384a7ca2614c8d5c7d7a5"
+  },
+  {
+    "sample_id": "busi-0060",
+    "split": "train",
+    "original_filename": "benign (153).png",
+    "category": "benign",
+    "image_file_sha256": "e84fd45fc20e6c9c6d170c3e689569ac75658d25eb383ce5f2190538746a392c"
+  },
+  {
+    "sample_id": "busi-0061",
+    "split": "train",
+    "original_filename": "benign (154).png",
+    "category": "benign",
+    "image_file_sha256": "206894470781caca9927d079290486311411a090ab7254c52802ed9b1b22da61"
+  },
+  {
+    "sample_id": "busi-0062",
+    "split": "train",
+    "original_filename": "benign (155).png",
+    "category": "benign",
+    "image_file_sha256": "62ac545b5a4c934df24baaa2416535e289fd9888ff87a427b5058533b39d0c1f"
+  },
+  {
+    "sample_id": "busi-0063",
+    "split": "train",
+    "original_filename": "benign (156).png",
+    "category": "benign",
+    "image_file_sha256": "a835cad5d0f2e47a9d64920abfa7c903e60adc1e1363d968b8b513f9851f427e"
+  },
+  {
+    "sample_id": "busi-0066",
+    "split": "train",
+    "original_filename": "benign (159).png",
+    "category": "benign",
+    "image_file_sha256": "b8502c86bad71698fadc05fe6bba011dd2012a7ce0333ce679f774ed144ba8de"
+  },
+  {
+    "sample_id": "busi-0067",
+    "split": "train",
+    "original_filename": "benign (16).png",
+    "category": "benign",
+    "image_file_sha256": "dfeb05e84bcd1f8df9613a8bb10eeaab50d174249b2f2bc6b7e6087afb20b461"
+  },
+  {
+    "sample_id": "busi-0068",
+    "split": "train",
+    "original_filename": "benign (160).png",
+    "category": "benign",
+    "image_file_sha256": "f77d513859330447007523741dba8be557537784248b85c554cdcaaf8bbf0eed"
+  },
+  {
+    "sample_id": "busi-0069",
+    "split": "train",
+    "original_filename": "benign (161).png",
+    "category": "benign",
+    "image_file_sha256": "de62e5d484e68bac14c742bbfb96fb93e7f46738ed9cb4b3e33a9bed864eb3cf"
+  },
+  {
+    "sample_id": "busi-0070",
+    "split": "train",
+    "original_filename": "benign (162).png",
+    "category": "benign",
+    "image_file_sha256": "438361ceae9e6dc5f24fe9388f782093a3f9ba9471f0bbefdb582b668c1c2aa4"
+  },
+  {
+    "sample_id": "busi-0072",
+    "split": "train",
+    "original_filename": "benign (164).png",
+    "category": "benign",
+    "image_file_sha256": "7e784dfdbf2e1d767d4c054e236a5fd4543ef8fbac9d9fcce526e174c0ce3731"
+  },
+  {
+    "sample_id": "busi-0073",
+    "split": "train",
+    "original_filename": "benign (165).png",
+    "category": "benign",
+    "image_file_sha256": "bb61460b40eb47a755ca36894a5a966741d7ab0f91d34fb80531dcd8c44c11fa"
+  },
+  {
+    "sample_id": "busi-0074",
+    "split": "train",
+    "original_filename": "benign (166).png",
+    "category": "benign",
+    "image_file_sha256": "30c74150d47c68add9638415d6bfd77b90d4f93c2ae503d14bfb4c01b04120e2"
+  },
+  {
+    "sample_id": "busi-0075",
+    "split": "train",
+    "original_filename": "benign (167).png",
+    "category": "benign",
+    "image_file_sha256": "22830f5a866824b7b3c209fee1fe0a8163130acfe0580990747214a2189d7a32"
+  },
+  {
+    "sample_id": "busi-0076",
+    "split": "train",
+    "original_filename": "benign (168).png",
+    "category": "benign",
+    "image_file_sha256": "b7897105cb22708f0b68cd57b84ecd39662a7aebc2bb8c3809b911235c4f157d"
+  },
+  {
+    "sample_id": "busi-0077",
+    "split": "train",
+    "original_filename": "benign (169).png",
+    "category": "benign",
+    "image_file_sha256": "26c91ac79e1843de9d3c4ca3f3298ab6146d13745360dfe02efa9d160e025f80"
+  },
+  {
+    "sample_id": "busi-0078",
+    "split": "train",
+    "original_filename": "benign (17).png",
+    "category": "benign",
+    "image_file_sha256": "33fc10832c6fd9717370829eb301d34e14b211a4831a009778e3615da8017f61"
+  },
+  {
+    "sample_id": "busi-0080",
+    "split": "train",
+    "original_filename": "benign (171).png",
+    "category": "benign",
+    "image_file_sha256": "795e53bfe6d89cc1a48e7166a09cd6f803b8d531ca3a2e6ef492977d4b15da9f"
+  },
+  {
+    "sample_id": "busi-0081",
+    "split": "train",
+    "original_filename": "benign (172).png",
+    "category": "benign",
+    "image_file_sha256": "14890c2c16b18ddd875c21dd1236424d5e3d49d94ec29a95cfc33643203b7da6"
+  },
+  {
+    "sample_id": "busi-0082",
+    "split": "train",
+    "original_filename": "benign (173).png",
+    "category": "benign",
+    "image_file_sha256": "c03f8eedc1ff110714b5ad719ff65e14570c442d0a00e06c34158a419d3c10da"
+  },
+  {
+    "sample_id": "busi-0083",
+    "split": "train",
+    "original_filename": "benign (174).png",
+    "category": "benign",
+    "image_file_sha256": "8f664df67786872b5cf32d518c8f73e85ea6a6dcaffff370f9fa27f8a6973953"
+  },
+  {
+    "sample_id": "busi-0084",
+    "split": "validation",
+    "original_filename": "benign (175).png",
+    "category": "benign",
+    "image_file_sha256": "879e1565c3f2783f24c9c1d3c05d1a21054148cc2f862afdebb1744d1747fb8d"
+  },
+  {
+    "sample_id": "busi-0085",
+    "split": "train",
+    "original_filename": "benign (176).png",
+    "category": "benign",
+    "image_file_sha256": "3eef76a4aa234186dd63604e3a8ca92111121d27c9db579a45abb0aed60d199d"
+  },
+  {
+    "sample_id": "busi-0087",
+    "split": "train",
+    "original_filename": "benign (178).png",
+    "category": "benign",
+    "image_file_sha256": "f781687b28fc471f24585ebbf8134a8074d5cd189e2bc01c49565e84651dfd72"
+  },
+  {
+    "sample_id": "busi-0088",
+    "split": "validation",
+    "original_filename": "benign (179).png",
+    "category": "benign",
+    "image_file_sha256": "5c1fc10c7aa4eb9053d250600c8f5f0d35a5a6c910142d1d7c26fd4b45fd3486"
+  },
+  {
+    "sample_id": "busi-0089",
+    "split": "train",
+    "original_filename": "benign (18).png",
+    "category": "benign",
+    "image_file_sha256": "dc8d007f2570c7536d7e96320f73f229138fe3486bbbf089ed99f01686b98359"
+  },
+  {
+    "sample_id": "busi-0090",
+    "split": "train",
+    "original_filename": "benign (180).png",
+    "category": "benign",
+    "image_file_sha256": "591c1ff218294c15bae4562eb1b0619c9678ec44ab927c4406063c45c5fc08cb"
+  },
+  {
+    "sample_id": "busi-0091",
+    "split": "train",
+    "original_filename": "benign (181).png",
+    "category": "benign",
+    "image_file_sha256": "7acdb0f671961a8bcf547bc53b46873983d1e39d2d15eff5a574ebfd8561664b"
+  },
+  {
+    "sample_id": "busi-0092",
+    "split": "train",
+    "original_filename": "benign (182).png",
+    "category": "benign",
+    "image_file_sha256": "129effd84629b55d83603cfe6f3033845d53e3bf60ec8e799f91ae692989e6b4"
+  },
+  {
+    "sample_id": "busi-0093",
+    "split": "train",
+    "original_filename": "benign (183).png",
+    "category": "benign",
+    "image_file_sha256": "41c33e7bb6fba618239c724a7038bf35cabf1f23c3e4a57cabad6abc3837c521"
+  },
+  {
+    "sample_id": "busi-0095",
+    "split": "train",
+    "original_filename": "benign (185).png",
+    "category": "benign",
+    "image_file_sha256": "29c64753670c061a412bcd5094d45a9a228147f1ff4016ec1249edacc677d78c"
+  },
+  {
+    "sample_id": "busi-0096",
+    "split": "train",
+    "original_filename": "benign (186).png",
+    "category": "benign",
+    "image_file_sha256": "8f644e1d3d6bbd2af20d4dd3c064fdcaf210c076ab9b38007366bb95ad9fcbef"
+  },
+  {
+    "sample_id": "busi-0097",
+    "split": "train",
+    "original_filename": "benign (187).png",
+    "category": "benign",
+    "image_file_sha256": "e351ec34e66050e746630f30d1b5d0659564823a8ee09609c446b8e25ea90671"
+  },
+  {
+    "sample_id": "busi-0099",
+    "split": "validation",
+    "original_filename": "benign (189).png",
+    "category": "benign",
+    "image_file_sha256": "c919ba75e908d72853f3f7d5591fcabbe6b9a8d23e81620c5dcb0c209ed73c23"
+  },
+  {
+    "sample_id": "busi-0100",
+    "split": "validation",
+    "original_filename": "benign (19).png",
+    "category": "benign",
+    "image_file_sha256": "e95dd34636d8536468edcab9af5554e072c82b1e1ab4a7a8e562285d84bc6f26"
+  },
+  {
+    "sample_id": "busi-0103",
+    "split": "train",
+    "original_filename": "benign (192).png",
+    "category": "benign",
+    "image_file_sha256": "19d246952289dc56caa26061d725b6cbf910f330c77abbae4bc296dda3abec5b"
+  },
+  {
+    "sample_id": "busi-0104",
+    "split": "train",
+    "original_filename": "benign (193).png",
+    "category": "benign",
+    "image_file_sha256": "0d31e6e78c35e8119037dad57d72d6f95f21b00743bb57a5173d1087cf1ffd0b"
+  },
+  {
+    "sample_id": "busi-0105",
+    "split": "train",
+    "original_filename": "benign (194).png",
+    "category": "benign",
+    "image_file_sha256": "3633f8a84541c8a419d360cdcc0911532bd95588259c3b03eacba38c5bf2ef4f"
+  },
+  {
+    "sample_id": "busi-0106",
+    "split": "train",
+    "original_filename": "benign (195).png",
+    "category": "benign",
+    "image_file_sha256": "52cde0050bf8f6b34c9f1f2d4fdc42fea05af5e8d6eef9a0ca95d3ca37b6a621"
+  },
+  {
+    "sample_id": "busi-0107",
+    "split": "validation",
+    "original_filename": "benign (196).png",
+    "category": "benign",
+    "image_file_sha256": "4b6124f2b2d3bbae0242fe04848a4077d5890d7cf4775c4704afabb88e18d40a"
+  },
+  {
+    "sample_id": "busi-0108",
+    "split": "validation",
+    "original_filename": "benign (197).png",
+    "category": "benign",
+    "image_file_sha256": "d32728bf4d14b5c3e05dd5e50a16c130b456907f48fd39fe3e6b135e1fffbec3"
+  },
+  {
+    "sample_id": "busi-0109",
+    "split": "train",
+    "original_filename": "benign (198).png",
+    "category": "benign",
+    "image_file_sha256": "de309e9f8de5f441373c2f6b97de437520dfd049997ec4fda8f51c71334243a8"
+  },
+  {
+    "sample_id": "busi-0110",
+    "split": "train",
+    "original_filename": "benign (199).png",
+    "category": "benign",
+    "image_file_sha256": "ed202702e777a103c421664219c8aaab5b1e7a5aae7c276f945e24e282735181"
+  },
+  {
+    "sample_id": "busi-0112",
+    "split": "train",
+    "original_filename": "benign (20).png",
+    "category": "benign",
+    "image_file_sha256": "f9e6bc3e2b3809d37fe305b0f66ab6c87d4bd3391b701de8bd4477bac4725182"
+  },
+  {
+    "sample_id": "busi-0113",
+    "split": "train",
+    "original_filename": "benign (200).png",
+    "category": "benign",
+    "image_file_sha256": "c25505f36003b7d3a4e34292e17aa8fe983002c1bb30dff25d94d4654279529c"
+  },
+  {
+    "sample_id": "busi-0114",
+    "split": "train",
+    "original_filename": "benign (201).png",
+    "category": "benign",
+    "image_file_sha256": "01be5a1162042f217622f0db48f232a1fba111cca99be20f882777a5276c0b9c"
+  },
+  {
+    "sample_id": "busi-0115",
+    "split": "train",
+    "original_filename": "benign (202).png",
+    "category": "benign",
+    "image_file_sha256": "717604959ac486c0b5d8905cf106af543745e15914b3c0ae4130486f4b5a1f5d"
+  },
+  {
+    "sample_id": "busi-0116",
+    "split": "train",
+    "original_filename": "benign (203).png",
+    "category": "benign",
+    "image_file_sha256": "aec586768ea67bed2cf166c117bdfb62ab488725f50bf93549f6de56afd0ef40"
+  },
+  {
+    "sample_id": "busi-0117",
+    "split": "validation",
+    "original_filename": "benign (204).png",
+    "category": "benign",
+    "image_file_sha256": "5dd18b70dc77e5c41d505b0ea0a8a9efcedae480339bffe06034ea7a8a83e1fb"
+  },
+  {
+    "sample_id": "busi-0118",
+    "split": "train",
+    "original_filename": "benign (205).png",
+    "category": "benign",
+    "image_file_sha256": "7f30c9d470d325f80e078acd6048e44c3b27c1533c207ee7b7ed083249ae382c"
+  },
+  {
+    "sample_id": "busi-0119",
+    "split": "train",
+    "original_filename": "benign (206).png",
+    "category": "benign",
+    "image_file_sha256": "4f2153c6428ff70676944bae5d6aba3c226e6e2e67e4b4824f534130a12d6f8b"
+  },
+  {
+    "sample_id": "busi-0120",
+    "split": "train",
+    "original_filename": "benign (207).png",
+    "category": "benign",
+    "image_file_sha256": "0091c65812a5cbcd24d202674e3984831e48254a4ecdf35e8a38f839db908450"
+  },
+  {
+    "sample_id": "busi-0121",
+    "split": "train",
+    "original_filename": "benign (208).png",
+    "category": "benign",
+    "image_file_sha256": "336c7a0f040c398dd895c50d22aa03589a1ea57f372650270596d1975c7e6374"
+  },
+  {
+    "sample_id": "busi-0122",
+    "split": "train",
+    "original_filename": "benign (209).png",
+    "category": "benign",
+    "image_file_sha256": "b98aae3643a1d80904c412187546ffded2479a2eacf16b90342c96f73bf88767"
+  },
+  {
+    "sample_id": "busi-0123",
+    "split": "train",
+    "original_filename": "benign (21).png",
+    "category": "benign",
+    "image_file_sha256": "be6390b454e962f43d71897ffe9afca6614f5254ff9376d83aed7bd1ff1f07de"
+  },
+  {
+    "sample_id": "busi-0124",
+    "split": "train",
+    "original_filename": "benign (210).png",
+    "category": "benign",
+    "image_file_sha256": "75f340362ecab3eafeecca39d7094f99dc105be711501deaa15183740c3cd405"
+  },
+  {
+    "sample_id": "busi-0125",
+    "split": "train",
+    "original_filename": "benign (211).png",
+    "category": "benign",
+    "image_file_sha256": "5e6e0c0c26c4b6fc67c12fc124301c729434d11d1c2fcf87500ef4bfc71a6e11"
+  },
+  {
+    "sample_id": "busi-0126",
+    "split": "validation",
+    "original_filename": "benign (212).png",
+    "category": "benign",
+    "image_file_sha256": "6e14d59baf23ed091eed06c78c8ae33113a59ceb378a037ff64ada2aa3ba8324"
+  },
+  {
+    "sample_id": "busi-0127",
+    "split": "train",
+    "original_filename": "benign (213).png",
+    "category": "benign",
+    "image_file_sha256": "997c9e5e4fa2e39c62dc73989a277eddfdb44830568ee8c8d4973aaff04027bc"
+  },
+  {
+    "sample_id": "busi-0128",
+    "split": "train",
+    "original_filename": "benign (214).png",
+    "category": "benign",
+    "image_file_sha256": "1ad1592688e9139347dbccb3d17ae5524cb3c791ae784d7ce11c9388a655ca37"
+  },
+  {
+    "sample_id": "busi-0129",
+    "split": "validation",
+    "original_filename": "benign (215).png",
+    "category": "benign",
+    "image_file_sha256": "80c6f3dab044132c98cae20d6368d1493d8b199a2b300e8bfa2f5093de0f1274"
+  },
+  {
+    "sample_id": "busi-0130",
+    "split": "train",
+    "original_filename": "benign (216).png",
+    "category": "benign",
+    "image_file_sha256": "0833eb24032e01597f6856e58108b8c851e7762cbdba7dbea8c0ce9160c98cf6"
+  },
+  {
+    "sample_id": "busi-0131",
+    "split": "validation",
+    "original_filename": "benign (217).png",
+    "category": "benign",
+    "image_file_sha256": "5d70fd0acd1c5353933eccc79ae43d4f1eb29f7a538b54a66810d36056f7a60c"
+  },
+  {
+    "sample_id": "busi-0132",
+    "split": "train",
+    "original_filename": "benign (218).png",
+    "category": "benign",
+    "image_file_sha256": "c64c1c567dcaa73c8315d7cafa1db7b428bc05a49196b00c4ed8203047c11d5d"
+  },
+  {
+    "sample_id": "busi-0133",
+    "split": "train",
+    "original_filename": "benign (219).png",
+    "category": "benign",
+    "image_file_sha256": "3c3201612e3ec450dc4f3238e6d4f3b3ae93e917154c858363cfa20b099a40e0"
+  },
+  {
+    "sample_id": "busi-0134",
+    "split": "train",
+    "original_filename": "benign (22).png",
+    "category": "benign",
+    "image_file_sha256": "82f1c094a8729ac23e235a1574359cdd547ded82978cbdfcff3ffaed2cab661b"
+  },
+  {
+    "sample_id": "busi-0135",
+    "split": "train",
+    "original_filename": "benign (220).png",
+    "category": "benign",
+    "image_file_sha256": "8f99a8a67888c33e9fbcf74f368aa0db4296348d237c8c9812a29d3139cd72da"
+  },
+  {
+    "sample_id": "busi-0137",
+    "split": "train",
+    "original_filename": "benign (222).png",
+    "category": "benign",
+    "image_file_sha256": "8284c2a1b7b3ea7bd5a2237d819b574f82311c608e82d88eb89e6db8524b39da"
+  },
+  {
+    "sample_id": "busi-0138",
+    "split": "train",
+    "original_filename": "benign (223).png",
+    "category": "benign",
+    "image_file_sha256": "59ca0cd851ecbaeef4493e5220dff0263ff79be457c0cb6fe45983068bb7d1f8"
+  },
+  {
+    "sample_id": "busi-0139",
+    "split": "validation",
+    "original_filename": "benign (224).png",
+    "category": "benign",
+    "image_file_sha256": "e2915006fd9598420a2f6230531df3594a8a0d994325c5e55a3d246bd18b597b"
+  },
+  {
+    "sample_id": "busi-0140",
+    "split": "validation",
+    "original_filename": "benign (225).png",
+    "category": "benign",
+    "image_file_sha256": "264c4813c1a7af5caed057a4c78ad6d565006208a8ad371727ab79302f3fe944"
+  },
+  {
+    "sample_id": "busi-0141",
+    "split": "train",
+    "original_filename": "benign (226).png",
+    "category": "benign",
+    "image_file_sha256": "91a4240ad88966bab5e60e6979d431bc725be6a8733ac862f7390f402f429517"
+  },
+  {
+    "sample_id": "busi-0142",
+    "split": "train",
+    "original_filename": "benign (227).png",
+    "category": "benign",
+    "image_file_sha256": "c4df4a42207b6d66745d869362da2c88d7f9f3372509480eb5b47dc4401ec948"
+  },
+  {
+    "sample_id": "busi-0143",
+    "split": "train",
+    "original_filename": "benign (228).png",
+    "category": "benign",
+    "image_file_sha256": "5d009d5dc31453b96f653530892844ce2e95685a66741e8eb0da84673734b7a9"
+  },
+  {
+    "sample_id": "busi-0144",
+    "split": "train",
+    "original_filename": "benign (229).png",
+    "category": "benign",
+    "image_file_sha256": "cc7fa4ed1750dc08da0b3f4ccba285f16c8fe6059e3ea76e562f11d47a5d2a9c"
+  },
+  {
+    "sample_id": "busi-0146",
+    "split": "train",
+    "original_filename": "benign (230).png",
+    "category": "benign",
+    "image_file_sha256": "d93bdd541fec39b5cb332cc2ded44a183200590f4f1d19269bd2fe1a714a8739"
+  },
+  {
+    "sample_id": "busi-0147",
+    "split": "train",
+    "original_filename": "benign (231).png",
+    "category": "benign",
+    "image_file_sha256": "f1c17403fd9a10976a632b2abb9935830624351db2f861a19b26ec61d3ea069d"
+  },
+  {
+    "sample_id": "busi-0149",
+    "split": "train",
+    "original_filename": "benign (233).png",
+    "category": "benign",
+    "image_file_sha256": "36da9e65c628e624da3c7b5158b9e1b0775e2e13e32ed2d1967aa869bd670cc3"
+  },
+  {
+    "sample_id": "busi-0150",
+    "split": "train",
+    "original_filename": "benign (234).png",
+    "category": "benign",
+    "image_file_sha256": "c6306149f51911ba8d323ed70464c27b6a196c5c1593adca48627386b9f82dc2"
+  },
+  {
+    "sample_id": "busi-0151",
+    "split": "train",
+    "original_filename": "benign (235).png",
+    "category": "benign",
+    "image_file_sha256": "7a1bb4b31e9152f623ecbe4b018486833a622170c9c7c49999f9f5e105be39e4"
+  },
+  {
+    "sample_id": "busi-0152",
+    "split": "train",
+    "original_filename": "benign (236).png",
+    "category": "benign",
+    "image_file_sha256": "18b24b15b4c4ec3738a165fc403ae3d6d0be637142674e2982e1d5438c900742"
+  },
+  {
+    "sample_id": "busi-0153",
+    "split": "validation",
+    "original_filename": "benign (237).png",
+    "category": "benign",
+    "image_file_sha256": "4f57cb1282f4f7d99fcfd0cf2c7e5ae01f4e1becd16800328db2493ca7825766"
+  },
+  {
+    "sample_id": "busi-0154",
+    "split": "train",
+    "original_filename": "benign (238).png",
+    "category": "benign",
+    "image_file_sha256": "3b8f7c09d17dfb27e39a83a672fcb10fae4963f2c3f03298ec9cf472d8648a5b"
+  },
+  {
+    "sample_id": "busi-0156",
+    "split": "train",
+    "original_filename": "benign (24).png",
+    "category": "benign",
+    "image_file_sha256": "88231e1a1ad35d2de215203a3d006a9eb067f250dcaf47af2e9a808c2818ca09"
+  },
+  {
+    "sample_id": "busi-0158",
+    "split": "train",
+    "original_filename": "benign (241).png",
+    "category": "benign",
+    "image_file_sha256": "f913be373b5b78e531b80b5b3c1c203a027ecf67475a8fa87a728b17206cad17"
+  },
+  {
+    "sample_id": "busi-0159",
+    "split": "train",
+    "original_filename": "benign (242).png",
+    "category": "benign",
+    "image_file_sha256": "48ffed9733a9cd19628abffb496817b2c05fe7742130848bfb66096ed9c6a0b3"
+  },
+  {
+    "sample_id": "busi-0160",
+    "split": "train",
+    "original_filename": "benign (243).png",
+    "category": "benign",
+    "image_file_sha256": "1a7490710c5324084bf6d5b477a5314f4e56e247d570df54d38c288eaf41af14"
+  },
+  {
+    "sample_id": "busi-0161",
+    "split": "train",
+    "original_filename": "benign (244).png",
+    "category": "benign",
+    "image_file_sha256": "220e7151a45c243c61c0e59345b6e4780c1ce82837fec2b4f9d1e1cf39a36fb2"
+  },
+  {
+    "sample_id": "busi-0162",
+    "split": "train",
+    "original_filename": "benign (245).png",
+    "category": "benign",
+    "image_file_sha256": "a716f5c6b8c4ff81a2fa86ccd793dd9bed4cc19c85227696733e94858d65d070"
+  },
+  {
+    "sample_id": "busi-0163",
+    "split": "train",
+    "original_filename": "benign (246).png",
+    "category": "benign",
+    "image_file_sha256": "907b78e4e08ae4f9788fa75d1163aaeacf42ac05061c11cf8058f99ee09ed4c0"
+  },
+  {
+    "sample_id": "busi-0164",
+    "split": "train",
+    "original_filename": "benign (247).png",
+    "category": "benign",
+    "image_file_sha256": "eb02eaeb509133a280db04b9b491a9c1439dc86bdb8648a7db06082fba592b6d"
+  },
+  {
+    "sample_id": "busi-0165",
+    "split": "train",
+    "original_filename": "benign (248).png",
+    "category": "benign",
+    "image_file_sha256": "43501be347ed54637ca0abdbdde4f7f47eb6050b8c5c717db73992bc8f96a64d"
+  },
+  {
+    "sample_id": "busi-0166",
+    "split": "train",
+    "original_filename": "benign (249).png",
+    "category": "benign",
+    "image_file_sha256": "76cb026823654c2b2b5f432411a1ffb2bfd3a16c5183c97f1ac2e63e4d097b36"
+  },
+  {
+    "sample_id": "busi-0167",
+    "split": "validation",
+    "original_filename": "benign (25).png",
+    "category": "benign",
+    "image_file_sha256": "603b97e8e840ad6ac4e56f79dc5abaaddb3a1edf4fc595bcd9ad31f425560d5a"
+  },
+  {
+    "sample_id": "busi-0168",
+    "split": "train",
+    "original_filename": "benign (250).png",
+    "category": "benign",
+    "image_file_sha256": "fbf2e9c8181b95b3f693b3c2292b97e04323076e27968f21787ea13a5424fa43"
+  },
+  {
+    "sample_id": "busi-0169",
+    "split": "train",
+    "original_filename": "benign (251).png",
+    "category": "benign",
+    "image_file_sha256": "bf3f859e7fc8e322a18d5e00ba4c107d43b41ed5ffd85d793e1a97628067da68"
+  },
+  {
+    "sample_id": "busi-0170",
+    "split": "validation",
+    "original_filename": "benign (252).png",
+    "category": "benign",
+    "image_file_sha256": "368166d2813e9e350ec7636cf8e4c146f729d7d8b2b94d76cbfc52f45287eeb3"
+  },
+  {
+    "sample_id": "busi-0171",
+    "split": "train",
+    "original_filename": "benign (253).png",
+    "category": "benign",
+    "image_file_sha256": "8756c58c4e23bbaf023127defd5264a101127322f1e4ccf27959a3b6bd4bd423"
+  },
+  {
+    "sample_id": "busi-0172",
+    "split": "train",
+    "original_filename": "benign (254).png",
+    "category": "benign",
+    "image_file_sha256": "8ec9b0facf53e42c038ad0a159bc56ce7e4279d962aa1514502e12f588b671c3"
+  },
+  {
+    "sample_id": "busi-0173",
+    "split": "train",
+    "original_filename": "benign (255).png",
+    "category": "benign",
+    "image_file_sha256": "df1e28cf9e2f579779fb3c1bd11421ef5524629d947eed4e8299f5993850ade6"
+  },
+  {
+    "sample_id": "busi-0174",
+    "split": "train",
+    "original_filename": "benign (256).png",
+    "category": "benign",
+    "image_file_sha256": "cc7662db553921b72d504532552a5be53991a4d7be7025a7810c160a7d9bbb22"
+  },
+  {
+    "sample_id": "busi-0175",
+    "split": "train",
+    "original_filename": "benign (257).png",
+    "category": "benign",
+    "image_file_sha256": "a2c0fffcf83fd7d2200a7377f3e634631dc9ad0fd25a6c188ec18a970ec5097c"
+  },
+  {
+    "sample_id": "busi-0177",
+    "split": "train",
+    "original_filename": "benign (259).png",
+    "category": "benign",
+    "image_file_sha256": "4a6f07aa72cef44fb46fd6fd40f1f5fba71ef50c672370accbb0546a6ff18f52"
+  },
+  {
+    "sample_id": "busi-0178",
+    "split": "train",
+    "original_filename": "benign (26).png",
+    "category": "benign",
+    "image_file_sha256": "75e7c68717c1c6301a9e5f2f1123900a5d3ac82339f35e74c7aab6f3ab9eeb16"
+  },
+  {
+    "sample_id": "busi-0179",
+    "split": "validation",
+    "original_filename": "benign (260).png",
+    "category": "benign",
+    "image_file_sha256": "40158d60c7beb75a064a98be29e44122bdc73663335a8e57cdd14442fa7f2a32"
+  },
+  {
+    "sample_id": "busi-0180",
+    "split": "validation",
+    "original_filename": "benign (261).png",
+    "category": "benign",
+    "image_file_sha256": "e274ae9e6d1c627fa035757c7cb1913d8fa07f023f5e5b153bdc9623c085050a"
+  },
+  {
+    "sample_id": "busi-0181",
+    "split": "train",
+    "original_filename": "benign (262).png",
+    "category": "benign",
+    "image_file_sha256": "86bbcafb71f7656e09f17bf740b932f59e0c141e3ab5573b8aa3610af166758c"
+  },
+  {
+    "sample_id": "busi-0182",
+    "split": "train",
+    "original_filename": "benign (263).png",
+    "category": "benign",
+    "image_file_sha256": "555175176d5d7178a38140b0dcc043aa50b20dcdca02d373e1edc9fd2c120648"
+  },
+  {
+    "sample_id": "busi-0185",
+    "split": "train",
+    "original_filename": "benign (266).png",
+    "category": "benign",
+    "image_file_sha256": "7373f85bcfe9a63fd74cca11ed56bf1e728b5731f616e60950c247e616381f53"
+  },
+  {
+    "sample_id": "busi-0186",
+    "split": "validation",
+    "original_filename": "benign (267).png",
+    "category": "benign",
+    "image_file_sha256": "5a1ad27e45baed020acd1f731e85261533067d987e172c51d2f682cf18839db1"
+  },
+  {
+    "sample_id": "busi-0187",
+    "split": "train",
+    "original_filename": "benign (268).png",
+    "category": "benign",
+    "image_file_sha256": "945b4365a5a931c89746ffbff1d26595ac92b30baf98eeacfb179247c7c91ca1"
+  },
+  {
+    "sample_id": "busi-0188",
+    "split": "train",
+    "original_filename": "benign (269).png",
+    "category": "benign",
+    "image_file_sha256": "a2d6370c5534d2608c41d69b3d1d8d92db38a2b9300b19754a2dcdca44081eef"
+  },
+  {
+    "sample_id": "busi-0190",
+    "split": "train",
+    "original_filename": "benign (270).png",
+    "category": "benign",
+    "image_file_sha256": "3d4b699c1f1ee0e8b31f481ea3f08db83408a77cc5e7c5e4837750431e3bc8f4"
+  },
+  {
+    "sample_id": "busi-0191",
+    "split": "train",
+    "original_filename": "benign (271).png",
+    "category": "benign",
+    "image_file_sha256": "7f2068e290e231bdf493335e65850b39bf0e92eb6259f1676e41e5d15ab9efd2"
+  },
+  {
+    "sample_id": "busi-0192",
+    "split": "train",
+    "original_filename": "benign (272).png",
+    "category": "benign",
+    "image_file_sha256": "f2420d0b256a73781c7f180320fe395341dd83f0e02e537a6bd99cd85e111a02"
+  },
+  {
+    "sample_id": "busi-0193",
+    "split": "validation",
+    "original_filename": "benign (273).png",
+    "category": "benign",
+    "image_file_sha256": "75e795f5464d476e5102e3c7066ffd407771f8b3c57aacceb0c53b2590af82de"
+  },
+  {
+    "sample_id": "busi-0195",
+    "split": "train",
+    "original_filename": "benign (275).png",
+    "category": "benign",
+    "image_file_sha256": "cddb1c8a86ddedf5cb3f439260377a2cb756ec665035a8ce0f10fdba74ee767d"
+  },
+  {
+    "sample_id": "busi-0196",
+    "split": "train",
+    "original_filename": "benign (276).png",
+    "category": "benign",
+    "image_file_sha256": "2f37cdeb2eef81e49bff4b4e657ca5d72bb08b26ba51dd2154d17946a31715ac"
+  },
+  {
+    "sample_id": "busi-0199",
+    "split": "train",
+    "original_filename": "benign (279).png",
+    "category": "benign",
+    "image_file_sha256": "8c528eb1845f17fa9d2a5ac654ffbe651b98f58b8637609afd7806c3f5bf44a9"
+  },
+  {
+    "sample_id": "busi-0200",
+    "split": "train",
+    "original_filename": "benign (28).png",
+    "category": "benign",
+    "image_file_sha256": "3e5b3885ba2902592a20256554ff8978ba68e39fa891ca0cb1797becb8fa5d60"
+  },
+  {
+    "sample_id": "busi-0201",
+    "split": "validation",
+    "original_filename": "benign (280).png",
+    "category": "benign",
+    "image_file_sha256": "2e14f20927376233b86f2dc9f8f0f2f230ec4f715e0121cebcb6d87265ec2d6f"
+  },
+  {
+    "sample_id": "busi-0202",
+    "split": "train",
+    "original_filename": "benign (281).png",
+    "category": "benign",
+    "image_file_sha256": "369abaa192638552e6ad07a5d8593963564fcfe731e2f8ae7d8bf6eb85dfa48a"
+  },
+  {
+    "sample_id": "busi-0203",
+    "split": "train",
+    "original_filename": "benign (282).png",
+    "category": "benign",
+    "image_file_sha256": "cb44e5e086cddac54ace20772604d80ef0057bc3fc92fe970793784431ec906c"
+  },
+  {
+    "sample_id": "busi-0204",
+    "split": "validation",
+    "original_filename": "benign (283).png",
+    "category": "benign",
+    "image_file_sha256": "110e487cd06a94c1a8079afcaea41e45cbe4b384cc0248bb0dff61d1993a2439"
+  },
+  {
+    "sample_id": "busi-0205",
+    "split": "train",
+    "original_filename": "benign (284).png",
+    "category": "benign",
+    "image_file_sha256": "8fbb1a6b2db7b719638bdc589599837a8ebb0342116ebe2f6ac22ab73a29d376"
+  },
+  {
+    "sample_id": "busi-0206",
+    "split": "validation",
+    "original_filename": "benign (285).png",
+    "category": "benign",
+    "image_file_sha256": "2e36e661b850fd4b51d85931e96130b61fc48b3afe65e52ed19815b0e7ae1e5d"
+  },
+  {
+    "sample_id": "busi-0207",
+    "split": "train",
+    "original_filename": "benign (286).png",
+    "category": "benign",
+    "image_file_sha256": "a93f531b9e6bd5478e6809ccec0cc65c9ce569ee7f0fc0137c67cc60dd728cb2"
+  },
+  {
+    "sample_id": "busi-0208",
+    "split": "train",
+    "original_filename": "benign (287).png",
+    "category": "benign",
+    "image_file_sha256": "45b73425c968dc271e80f8de719e588e947a2c20523ce9bd7600a6280a2dcdc6"
+  },
+  {
+    "sample_id": "busi-0209",
+    "split": "train",
+    "original_filename": "benign (288).png",
+    "category": "benign",
+    "image_file_sha256": "81706fbcd74b529859ba4caca0585bb69897e859e2e4f76df2acd0309a5b59bd"
+  },
+  {
+    "sample_id": "busi-0210",
+    "split": "validation",
+    "original_filename": "benign (289).png",
+    "category": "benign",
+    "image_file_sha256": "461ab9ee6ec3e0ff3f092aff49e030c872380051539c0b454e4720d57e04a4c5"
+  },
+  {
+    "sample_id": "busi-0211",
+    "split": "train",
+    "original_filename": "benign (29).png",
+    "category": "benign",
+    "image_file_sha256": "700522e0b2379b1f9a0a231c2d8b902d6ca2dab6c01c0e25ee57d736cb1bbf36"
+  },
+  {
+    "sample_id": "busi-0212",
+    "split": "train",
+    "original_filename": "benign (290).png",
+    "category": "benign",
+    "image_file_sha256": "f93a1cc1233b2fc1b440ca8ebb73eb00cd8f1576e0a7294ecb2a28ac1d4991e4"
+  },
+  {
+    "sample_id": "busi-0213",
+    "split": "train",
+    "original_filename": "benign (291).png",
+    "category": "benign",
+    "image_file_sha256": "59463bd011155ea43b72454636049acddb06a56d0bb1af283d35f9bd1a3e2e55"
+  },
+  {
+    "sample_id": "busi-0214",
+    "split": "train",
+    "original_filename": "benign (292).png",
+    "category": "benign",
+    "image_file_sha256": "d4369751037738e3a19d6bffb3cd461acaf73844fc2c1c145abca0871edb13ca"
+  },
+  {
+    "sample_id": "busi-0215",
+    "split": "train",
+    "original_filename": "benign (293).png",
+    "category": "benign",
+    "image_file_sha256": "76d63d169f9b38f6e50985861ec1c555ee802c33d5162285f778cf9519e32a33"
+  },
+  {
+    "sample_id": "busi-0216",
+    "split": "train",
+    "original_filename": "benign (294).png",
+    "category": "benign",
+    "image_file_sha256": "3c1fb2136a804c29efcb896a4ebe0a4862fb0c782eed7e95e745ca4a4475ad2e"
+  },
+  {
+    "sample_id": "busi-0217",
+    "split": "train",
+    "original_filename": "benign (295).png",
+    "category": "benign",
+    "image_file_sha256": "21e1db7a9ce55d1f1943f49e3a221a8b60bf4ce5125907ac58800c31481eadd8"
+  },
+  {
+    "sample_id": "busi-0218",
+    "split": "train",
+    "original_filename": "benign (296).png",
+    "category": "benign",
+    "image_file_sha256": "c8446be415bb0a5a23f4b35a6549c95bc139b5f883a92da165a6f73464a668f9"
+  },
+  {
+    "sample_id": "busi-0219",
+    "split": "train",
+    "original_filename": "benign (297).png",
+    "category": "benign",
+    "image_file_sha256": "9892c8ed06332329ad1057e9614bad7ff7c1ddfdac8e8be64515332df30acf32"
+  },
+  {
+    "sample_id": "busi-0220",
+    "split": "train",
+    "original_filename": "benign (298).png",
+    "category": "benign",
+    "image_file_sha256": "cce62138bf6396eaa28072662da3c08cf7f4d596b1b5eb8d43fcb94a618a9b90"
+  },
+  {
+    "sample_id": "busi-0222",
+    "split": "validation",
+    "original_filename": "benign (3).png",
+    "category": "benign",
+    "image_file_sha256": "35bc400991087c0582b34caa751794b14941a879f931db35844c8308f35d6ddc"
+  },
+  {
+    "sample_id": "busi-0223",
+    "split": "train",
+    "original_filename": "benign (30).png",
+    "category": "benign",
+    "image_file_sha256": "9695d016d83cb56dbf474a49897cc39d7af394bb95f7b887f4b13caa0d6dbdec"
+  },
+  {
+    "sample_id": "busi-0224",
+    "split": "train",
+    "original_filename": "benign (300).png",
+    "category": "benign",
+    "image_file_sha256": "3eb7301cb9cf04b1981eebf7e5237e08ff95a669a6693e5af8a1eed055b97aba"
+  },
+  {
+    "sample_id": "busi-0225",
+    "split": "train",
+    "original_filename": "benign (301).png",
+    "category": "benign",
+    "image_file_sha256": "b1dc0e084f46d3dbe12b291af117999c6d911d8104897632072e5cef12376fc2"
+  },
+  {
+    "sample_id": "busi-0226",
+    "split": "train",
+    "original_filename": "benign (302).png",
+    "category": "benign",
+    "image_file_sha256": "bb949df33137158415a5f3aeccf72c096aae65fc03f73357f5d862d4e58f9d6b"
+  },
+  {
+    "sample_id": "busi-0228",
+    "split": "train",
+    "original_filename": "benign (304).png",
+    "category": "benign",
+    "image_file_sha256": "e8751f97ae13b7b6f886851ff79d9ffcb1b114b82995c85a4ba8c50a15b5723a"
+  },
+  {
+    "sample_id": "busi-0229",
+    "split": "train",
+    "original_filename": "benign (305).png",
+    "category": "benign",
+    "image_file_sha256": "3b7ff96ed859b9b16d14a64618f6d1b68fe1fe862ea802e7db3e7eacfb3e116f"
+  },
+  {
+    "sample_id": "busi-0230",
+    "split": "validation",
+    "original_filename": "benign (306).png",
+    "category": "benign",
+    "image_file_sha256": "61a110ef067c4ec1c83b5a7f327cc360eee254bc50879e5b128a14163de7bbde"
+  },
+  {
+    "sample_id": "busi-0231",
+    "split": "validation",
+    "original_filename": "benign (307).png",
+    "category": "benign",
+    "image_file_sha256": "a6da28bb854b8af1b5c6a183507ad34ec623ee354dc93a02378fba3d0ca8765d"
+  },
+  {
+    "sample_id": "busi-0232",
+    "split": "validation",
+    "original_filename": "benign (308).png",
+    "category": "benign",
+    "image_file_sha256": "c63cf4815fe98f248e7b697e7e2a1f6d0a844fcd256e5b11a64dc67932c8cda0"
+  },
+  {
+    "sample_id": "busi-0233",
+    "split": "validation",
+    "original_filename": "benign (309).png",
+    "category": "benign",
+    "image_file_sha256": "65bee9cb0fdf4024b1f871d66a5c5339c6aa82a4041e0d9980a9198a5a590c47"
+  },
+  {
+    "sample_id": "busi-0235",
+    "split": "train",
+    "original_filename": "benign (310).png",
+    "category": "benign",
+    "image_file_sha256": "f9e4e2a1e41fb3c9bab30cc010a07c520ef8d2f194b346bc269c542c7f3c3af5"
+  },
+  {
+    "sample_id": "busi-0236",
+    "split": "train",
+    "original_filename": "benign (311).png",
+    "category": "benign",
+    "image_file_sha256": "4bb48dfd4aaf6e75053c9a807b79bdde8a78b81956103dcd4b161738540a0e84"
+  },
+  {
+    "sample_id": "busi-0237",
+    "split": "validation",
+    "original_filename": "benign (312).png",
+    "category": "benign",
+    "image_file_sha256": "fe2aa1e28f0b911697f0ecf8db42269c3854c6a2b1488fcd6e79ed5a6d3eb4d6"
+  },
+  {
+    "sample_id": "busi-0238",
+    "split": "train",
+    "original_filename": "benign (313).png",
+    "category": "benign",
+    "image_file_sha256": "6b6c181bfbbee96634daef658fc84321a93cbe5e36fb790417155ea2bd2c2c7f"
+  },
+  {
+    "sample_id": "busi-0239",
+    "split": "train",
+    "original_filename": "benign (314).png",
+    "category": "benign",
+    "image_file_sha256": "657448914cda934c1cefcacfcb7aa6d5548b5f96e87c3b2deecdfc74e66cb24b"
+  },
+  {
+    "sample_id": "busi-0240",
+    "split": "train",
+    "original_filename": "benign (315).png",
+    "category": "benign",
+    "image_file_sha256": "852e1f5d09cf253a2d51774361063468a3d54bfb0e1624c7fdc1cbc92e0886e5"
+  },
+  {
+    "sample_id": "busi-0241",
+    "split": "validation",
+    "original_filename": "benign (316).png",
+    "category": "benign",
+    "image_file_sha256": "5e53d6bf9af82484907c50ed82ec7ecdb95482f5019e496aa903d3d63208c8f5"
+  },
+  {
+    "sample_id": "busi-0242",
+    "split": "train",
+    "original_filename": "benign (317).png",
+    "category": "benign",
+    "image_file_sha256": "8d49427d94085d9eea0c5141eb9d2578359fd61a26931545bbcfaf0925d4ac4c"
+  },
+  {
+    "sample_id": "busi-0243",
+    "split": "train",
+    "original_filename": "benign (318).png",
+    "category": "benign",
+    "image_file_sha256": "cca98a33ad5823ea4607eacc26b02db6567734ee247bfd1fd3a2e54b78970782"
+  },
+  {
+    "sample_id": "busi-0244",
+    "split": "validation",
+    "original_filename": "benign (319).png",
+    "category": "benign",
+    "image_file_sha256": "044a3bce182a3b85bbe3e5300f4289286387edd54708d2929a7abf8cc05872d4"
+  },
+  {
+    "sample_id": "busi-0246",
+    "split": "train",
+    "original_filename": "benign (320).png",
+    "category": "benign",
+    "image_file_sha256": "4c619e6e7f4424dd8220dcd80cb8794bb0afc0dc2259d52f4487c447233ce4e2"
+  },
+  {
+    "sample_id": "busi-0247",
+    "split": "train",
+    "original_filename": "benign (321).png",
+    "category": "benign",
+    "image_file_sha256": "de6b8356dbcc0c2ed85ce698bb9160a782c6d7bf0826dd157f823b63e1662322"
+  },
+  {
+    "sample_id": "busi-0248",
+    "split": "validation",
+    "original_filename": "benign (322).png",
+    "category": "benign",
+    "image_file_sha256": "1fe5239477442d083e292e57e426e0ac973934157e43cb2e07d132681fab1015"
+  },
+  {
+    "sample_id": "busi-0250",
+    "split": "train",
+    "original_filename": "benign (324).png",
+    "category": "benign",
+    "image_file_sha256": "6c5b0751d8d1ae2f001b3faa63d8e39e0ab2d515d418cdc6ef20c61cc26f6c20"
+  },
+  {
+    "sample_id": "busi-0251",
+    "split": "validation",
+    "original_filename": "benign (325).png",
+    "category": "benign",
+    "image_file_sha256": "36852569c6642fad5c603c9fc640ab0d7524036e62ccbbe66bd9f9634776e67e"
+  },
+  {
+    "sample_id": "busi-0252",
+    "split": "train",
+    "original_filename": "benign (326).png",
+    "category": "benign",
+    "image_file_sha256": "dff47fcb718896af2cec3549af3eaf66ee24993c2f686ed67584308ea8aa34eb"
+  },
+  {
+    "sample_id": "busi-0253",
+    "split": "train",
+    "original_filename": "benign (327).png",
+    "category": "benign",
+    "image_file_sha256": "40b7b39167757f98415da69907e986a82d2f35734fe6ceeffc9d7f5a5e19831a"
+  },
+  {
+    "sample_id": "busi-0254",
+    "split": "train",
+    "original_filename": "benign (328).png",
+    "category": "benign",
+    "image_file_sha256": "1ce28267226743c3c30729a2f7099797dccaaadd8f4e47c7b6947aa3dfc87637"
+  },
+  {
+    "sample_id": "busi-0255",
+    "split": "train",
+    "original_filename": "benign (329).png",
+    "category": "benign",
+    "image_file_sha256": "bbb39e63e8609eae675cb9d760d363c2719cc5ef1ceb3d627b029edd8818102d"
+  },
+  {
+    "sample_id": "busi-0256",
+    "split": "train",
+    "original_filename": "benign (33).png",
+    "category": "benign",
+    "image_file_sha256": "2d8606f1e0938aad6d9da182583e56cd1a023a8b51fc608256d979aa85e9ceee"
+  },
+  {
+    "sample_id": "busi-0257",
+    "split": "train",
+    "original_filename": "benign (330).png",
+    "category": "benign",
+    "image_file_sha256": "9a8399c6583a38948f5e109216462ae6942d3b0e084f527b7a4b0e1b798f8e89"
+  },
+  {
+    "sample_id": "busi-0259",
+    "split": "validation",
+    "original_filename": "benign (332).png",
+    "category": "benign",
+    "image_file_sha256": "4e943c4e9c18c29b979598eac6d9521aeed39fc55a8f2d88880347059d45da53"
+  },
+  {
+    "sample_id": "busi-0260",
+    "split": "train",
+    "original_filename": "benign (333).png",
+    "category": "benign",
+    "image_file_sha256": "772d73e44d8def1d060c1795d92e23e850805b746954a5a7905e6d11f944964e"
+  },
+  {
+    "sample_id": "busi-0263",
+    "split": "train",
+    "original_filename": "benign (336).png",
+    "category": "benign",
+    "image_file_sha256": "d97a2d672836d3b37ffff4195b28d9a10da3979b376bf3629cc0241b03c51569"
+  },
+  {
+    "sample_id": "busi-0264",
+    "split": "train",
+    "original_filename": "benign (337).png",
+    "category": "benign",
+    "image_file_sha256": "9552e05a4a6d7db09bc7b59efecc1ddadbbd71ec0696fca28dcfa409d8ff7845"
+  },
+  {
+    "sample_id": "busi-0265",
+    "split": "train",
+    "original_filename": "benign (338).png",
+    "category": "benign",
+    "image_file_sha256": "fb4ae2bd50133b82f6852b37e3888306c8e511479bbb90f5fc70bc940a46d326"
+  },
+  {
+    "sample_id": "busi-0266",
+    "split": "train",
+    "original_filename": "benign (339).png",
+    "category": "benign",
+    "image_file_sha256": "76c70bde05788e123472be116d072d99646d0723758b2d68c2483ec5a819f905"
+  },
+  {
+    "sample_id": "busi-0267",
+    "split": "train",
+    "original_filename": "benign (34).png",
+    "category": "benign",
+    "image_file_sha256": "d9cfb184044b6b6701270de2676cb6454c70567667d819be207f2811b2953467"
+  },
+  {
+    "sample_id": "busi-0268",
+    "split": "train",
+    "original_filename": "benign (340).png",
+    "category": "benign",
+    "image_file_sha256": "2c105565cc30b72defbf0c166ca3065d3f52ae3181e10b7277090927857402b8"
+  },
+  {
+    "sample_id": "busi-0269",
+    "split": "train",
+    "original_filename": "benign (341).png",
+    "category": "benign",
+    "image_file_sha256": "169b07026407c161192d6eb29b8562fbeb73257c1fdb0f1a9c3410bc8a3814bb"
+  },
+  {
+    "sample_id": "busi-0270",
+    "split": "train",
+    "original_filename": "benign (342).png",
+    "category": "benign",
+    "image_file_sha256": "cfcbd4b4999b55d23e783fa986a143d6e00dda9c6474480e2a17a9eb87d8ea04"
+  },
+  {
+    "sample_id": "busi-0271",
+    "split": "train",
+    "original_filename": "benign (343).png",
+    "category": "benign",
+    "image_file_sha256": "6985f119baabac832b3e3ceb8111716c4590d93dfc692cd70416121e5b0010dc"
+  },
+  {
+    "sample_id": "busi-0272",
+    "split": "train",
+    "original_filename": "benign (344).png",
+    "category": "benign",
+    "image_file_sha256": "9f1fbf6e95bc6a4f3aebd3e220f6dd18048db63675335f9c95bf4a988ba419d9"
+  },
+  {
+    "sample_id": "busi-0273",
+    "split": "train",
+    "original_filename": "benign (345).png",
+    "category": "benign",
+    "image_file_sha256": "60c76cbcf75bd01422758a4368275cf63ede8e22b19bb1953e2e427ec28554f0"
+  },
+  {
+    "sample_id": "busi-0274",
+    "split": "train",
+    "original_filename": "benign (346).png",
+    "category": "benign",
+    "image_file_sha256": "44f9447a8c71fe6e5b1b6fb451ea59fef8765b8982b118ce58ab37f05389fa7e"
+  },
+  {
+    "sample_id": "busi-0275",
+    "split": "train",
+    "original_filename": "benign (347).png",
+    "category": "benign",
+    "image_file_sha256": "2d6ce7091b1e222d94f88a146c41b8c4b006c22386ecf27cb6e5e058c822614b"
+  },
+  {
+    "sample_id": "busi-0277",
+    "split": "train",
+    "original_filename": "benign (349).png",
+    "category": "benign",
+    "image_file_sha256": "68d3889cf233e7e5b27af254c8afce338403b7641fd8bfd2e5925ba6ba3d1574"
+  },
+  {
+    "sample_id": "busi-0278",
+    "split": "train",
+    "original_filename": "benign (35).png",
+    "category": "benign",
+    "image_file_sha256": "5a4e96a6049bebcd933ae3e2040b2f31c863e49e8699bdc7e5392e94b62c72d4"
+  },
+  {
+    "sample_id": "busi-0279",
+    "split": "validation",
+    "original_filename": "benign (350).png",
+    "category": "benign",
+    "image_file_sha256": "0285f59ddbe7288f70a030fd9c39840acdc67c0226913cbaacb195614c22aa19"
+  },
+  {
+    "sample_id": "busi-0280",
+    "split": "train",
+    "original_filename": "benign (351).png",
+    "category": "benign",
+    "image_file_sha256": "78b49e629341aa2380a9c2efdec91b57254200644648983a0ce4d906ab8aef05"
+  },
+  {
+    "sample_id": "busi-0282",
+    "split": "train",
+    "original_filename": "benign (353).png",
+    "category": "benign",
+    "image_file_sha256": "76e3943f4b2a67392b2dace34cad3a638cc14cb7d3d7d2aca8f60068c0c17adb"
+  },
+  {
+    "sample_id": "busi-0283",
+    "split": "train",
+    "original_filename": "benign (354).png",
+    "category": "benign",
+    "image_file_sha256": "c8e41c5181888bef2ccb69bd0142feb6e287d61bba9a3af33522479068b09640"
+  },
+  {
+    "sample_id": "busi-0284",
+    "split": "train",
+    "original_filename": "benign (355).png",
+    "category": "benign",
+    "image_file_sha256": "476ba9b0f22b5d71738722edb34e01e36916a9c8f66224bc39fd85e4ba134ab1"
+  },
+  {
+    "sample_id": "busi-0285",
+    "split": "train",
+    "original_filename": "benign (356).png",
+    "category": "benign",
+    "image_file_sha256": "ad4b7511454fe202b9a0dac269e0aab1f1bd9db60d5c92777d674c7c999bccdb"
+  },
+  {
+    "sample_id": "busi-0286",
+    "split": "validation",
+    "original_filename": "benign (357).png",
+    "category": "benign",
+    "image_file_sha256": "50e55a6354401525e89b12691d12afe7a4800f4fb9364db6e58b241a5970dc01"
+  },
+  {
+    "sample_id": "busi-0287",
+    "split": "train",
+    "original_filename": "benign (358).png",
+    "category": "benign",
+    "image_file_sha256": "215cb15c17c72580383ef644d551cca7c983a818514b656cf494c633a9f73c66"
+  },
+  {
+    "sample_id": "busi-0288",
+    "split": "train",
+    "original_filename": "benign (359).png",
+    "category": "benign",
+    "image_file_sha256": "1c6a9d5aa19ff1b34c871799038fe47cd33823c59a5f7edc54e3ee0777ff2e1b"
+  },
+  {
+    "sample_id": "busi-0289",
+    "split": "train",
+    "original_filename": "benign (36).png",
+    "category": "benign",
+    "image_file_sha256": "228b28b10464d6ccf02f35fad67b2b8b33e4f93d62f18b3424e466e3c64c3160"
+  },
+  {
+    "sample_id": "busi-0290",
+    "split": "train",
+    "original_filename": "benign (360).png",
+    "category": "benign",
+    "image_file_sha256": "566ad141bccc190faa3c6f340f36d0b2fdd02b40e98ca85c83b2b94c222c923f"
+  },
+  {
+    "sample_id": "busi-0292",
+    "split": "train",
+    "original_filename": "benign (362).png",
+    "category": "benign",
+    "image_file_sha256": "6920dcd00c8d0837b73ebe7143deb7a74ba935d7f5461178d4451ebc547c4474"
+  },
+  {
+    "sample_id": "busi-0293",
+    "split": "validation",
+    "original_filename": "benign (363).png",
+    "category": "benign",
+    "image_file_sha256": "302ff391e1b62c092a8cf30c8c2fe28d61875fd1b1741881ac58e9eb38c6d881"
+  },
+  {
+    "sample_id": "busi-0294",
+    "split": "train",
+    "original_filename": "benign (364).png",
+    "category": "benign",
+    "image_file_sha256": "e2ceb96e5999528b6bf728a6b11c71c80477ee1f3954ad380ea469e7dc8fada6"
+  },
+  {
+    "sample_id": "busi-0295",
+    "split": "train",
+    "original_filename": "benign (365).png",
+    "category": "benign",
+    "image_file_sha256": "7f1331ff2a413fd61939300bfc8927a0b9f11e45f01ffa0887ec4db53955051e"
+  },
+  {
+    "sample_id": "busi-0296",
+    "split": "train",
+    "original_filename": "benign (366).png",
+    "category": "benign",
+    "image_file_sha256": "a6d594fb57c1c7b6b0d4758ab36f4daf4d309334ac7fa810539007b80743f8df"
+  },
+  {
+    "sample_id": "busi-0297",
+    "split": "train",
+    "original_filename": "benign (367).png",
+    "category": "benign",
+    "image_file_sha256": "3eb94971b6a7cd69a31ea0a05762c124fc637014cd28c91b6e41050e6266f944"
+  },
+  {
+    "sample_id": "busi-0299",
+    "split": "train",
+    "original_filename": "benign (369).png",
+    "category": "benign",
+    "image_file_sha256": "d6a849e925f36103e4ddc4704fe1b57a4e4afb0faef325f0b5a23915d0a85bf4"
+  },
+  {
+    "sample_id": "busi-0300",
+    "split": "train",
+    "original_filename": "benign (37).png",
+    "category": "benign",
+    "image_file_sha256": "8190a752cd9390c13f2b7fe39b547c72a6e46936844dfd641b71b4c56e692641"
+  },
+  {
+    "sample_id": "busi-0302",
+    "split": "train",
+    "original_filename": "benign (371).png",
+    "category": "benign",
+    "image_file_sha256": "20d6d5e00e42385d518e4280a8ee2070f4abe97de83a7b81f2ad3f64a1744af7"
+  },
+  {
+    "sample_id": "busi-0303",
+    "split": "train",
+    "original_filename": "benign (372).png",
+    "category": "benign",
+    "image_file_sha256": "5b4013948c5bbaf5c6fe7cdd28614bf34c0ecb2d58ef17ae4cf871d66aaaf164"
+  },
+  {
+    "sample_id": "busi-0304",
+    "split": "validation",
+    "original_filename": "benign (373).png",
+    "category": "benign",
+    "image_file_sha256": "de9af36bbc1f506fe9e05800623937e8aa6a87e1706dbf714324b6650bec8d5f"
+  },
+  {
+    "sample_id": "busi-0305",
+    "split": "train",
+    "original_filename": "benign (374).png",
+    "category": "benign",
+    "image_file_sha256": "a109ab4e16b19b3209b4d7fe15f31b510b4df1e1e84e8bf160eafc62bc7c2e4d"
+  },
+  {
+    "sample_id": "busi-0306",
+    "split": "validation",
+    "original_filename": "benign (375).png",
+    "category": "benign",
+    "image_file_sha256": "51a548c3bc883f0a4b32aa936ec34132672776f7503d81772127caf96129274b"
+  },
+  {
+    "sample_id": "busi-0307",
+    "split": "train",
+    "original_filename": "benign (376).png",
+    "category": "benign",
+    "image_file_sha256": "f002e5faf15e4bbef624610351f04f031293a5e79233706a6969ddf90b94a8d3"
+  },
+  {
+    "sample_id": "busi-0308",
+    "split": "train",
+    "original_filename": "benign (377).png",
+    "category": "benign",
+    "image_file_sha256": "a0477d10f33f5063197affcc83054f3a7af309c2c7d5bc5050037f28a97070af"
+  },
+  {
+    "sample_id": "busi-0309",
+    "split": "train",
+    "original_filename": "benign (378).png",
+    "category": "benign",
+    "image_file_sha256": "2ff1c404f59fe3d9acc8ba13ecb47b5e302dd6b3ab2487df90858c161577a291"
+  },
+  {
+    "sample_id": "busi-0310",
+    "split": "train",
+    "original_filename": "benign (379).png",
+    "category": "benign",
+    "image_file_sha256": "397dbf745f26f1ecd023ca322d81890ff8e32f6b236ecc576f4c5564e204557d"
+  },
+  {
+    "sample_id": "busi-0311",
+    "split": "validation",
+    "original_filename": "benign (38).png",
+    "category": "benign",
+    "image_file_sha256": "7703a0d4ed5904b8cd10872b0812d5f3404393943659ad15f696cb93b21bd609"
+  },
+  {
+    "sample_id": "busi-0312",
+    "split": "train",
+    "original_filename": "benign (380).png",
+    "category": "benign",
+    "image_file_sha256": "689c689c4f69b0444f58590ea00e9801d56946773b1a5c597a1801c99aa49a8a"
+  },
+  {
+    "sample_id": "busi-0314",
+    "split": "validation",
+    "original_filename": "benign (382).png",
+    "category": "benign",
+    "image_file_sha256": "bf8c0d97caed6fcdf29faafe961fcfea6915dfcfd4737f7f543b26e97156b4ff"
+  },
+  {
+    "sample_id": "busi-0315",
+    "split": "train",
+    "original_filename": "benign (383).png",
+    "category": "benign",
+    "image_file_sha256": "e9cf17cc635e9113459533984d8a0802cdd62b3b8d74c99c50488ce04b8a29d5"
+  },
+  {
+    "sample_id": "busi-0316",
+    "split": "train",
+    "original_filename": "benign (384).png",
+    "category": "benign",
+    "image_file_sha256": "f54ffca17037a387762d6c4953faecd2f926fd3de92c67327b17770e685e2fb4"
+  },
+  {
+    "sample_id": "busi-0317",
+    "split": "train",
+    "original_filename": "benign (385).png",
+    "category": "benign",
+    "image_file_sha256": "a6daa7c2f994d3a03c2ae219f5e16fd91d786ec5ec05054db91f40847caef904"
+  },
+  {
+    "sample_id": "busi-0319",
+    "split": "train",
+    "original_filename": "benign (387).png",
+    "category": "benign",
+    "image_file_sha256": "d507742303fcb7a7be638bc9b3131843a26f53605427b48476d401ce4a330e68"
+  },
+  {
+    "sample_id": "busi-0320",
+    "split": "train",
+    "original_filename": "benign (388).png",
+    "category": "benign",
+    "image_file_sha256": "992baabcbf513408e58225298c0a74c12f6b47fe3a54dd1719e8e4668d4e4b63"
+  },
+  {
+    "sample_id": "busi-0321",
+    "split": "validation",
+    "original_filename": "benign (389).png",
+    "category": "benign",
+    "image_file_sha256": "0f70975a14320f146d8b5d34d50a68de82bca6b31111045a8e218b31b9be2d1c"
+  },
+  {
+    "sample_id": "busi-0322",
+    "split": "validation",
+    "original_filename": "benign (39).png",
+    "category": "benign",
+    "image_file_sha256": "d5bff6b8a43fbd526758dbbde2518e839e6a9d6df55e67248d2bcf2ffca19488"
+  },
+  {
+    "sample_id": "busi-0323",
+    "split": "train",
+    "original_filename": "benign (390).png",
+    "category": "benign",
+    "image_file_sha256": "d1595484766847b01547b50ffd7e9422a1abde7ea655170c36a917a137544f0a"
+  },
+  {
+    "sample_id": "busi-0325",
+    "split": "train",
+    "original_filename": "benign (392).png",
+    "category": "benign",
+    "image_file_sha256": "90057245e4fd7469bec79ffb45f0a7a0f4ed65d5e6e44f5c6ff7c56cdabf18a6"
+  },
+  {
+    "sample_id": "busi-0327",
+    "split": "train",
+    "original_filename": "benign (394).png",
+    "category": "benign",
+    "image_file_sha256": "43f209f6c6ffcd8b483699add386e79c5cb754c5577da921fbd58be46bafd9c9"
+  },
+  {
+    "sample_id": "busi-0328",
+    "split": "train",
+    "original_filename": "benign (395).png",
+    "category": "benign",
+    "image_file_sha256": "2881914d05d2fd1625ac0a692b2ae42b36e91a66b9626571df9d699c824875ed"
+  },
+  {
+    "sample_id": "busi-0329",
+    "split": "train",
+    "original_filename": "benign (396).png",
+    "category": "benign",
+    "image_file_sha256": "f5fe0cd2149c837d7e7f435e39172f2b51e99b5517724892cbdba6f36ec8a07f"
+  },
+  {
+    "sample_id": "busi-0330",
+    "split": "train",
+    "original_filename": "benign (397).png",
+    "category": "benign",
+    "image_file_sha256": "98fa84d06ce73e9e25201b41b546468c244c447aab86d414bcb35ce07b2631f7"
+  },
+  {
+    "sample_id": "busi-0331",
+    "split": "train",
+    "original_filename": "benign (398).png",
+    "category": "benign",
+    "image_file_sha256": "c5bba54b1d5341bbdcfc6ce923948ad58eb824d380f2e8e5f4d926f62cdfc293"
+  },
+  {
+    "sample_id": "busi-0333",
+    "split": "validation",
+    "original_filename": "benign (4).png",
+    "category": "benign",
+    "image_file_sha256": "6549a0053b9b3ae7efb75d0518494e86c49344469eac7ded25818214121046c9"
+  },
+  {
+    "sample_id": "busi-0334",
+    "split": "validation",
+    "original_filename": "benign (40).png",
+    "category": "benign",
+    "image_file_sha256": "8b1789cd82b486d69771b0247e18a96469a238a7ccc4c07df3d2df6ae6914c72"
+  },
+  {
+    "sample_id": "busi-0335",
+    "split": "train",
+    "original_filename": "benign (400).png",
+    "category": "benign",
+    "image_file_sha256": "f823478e594b3c67cbab51421daa19ac6f4ed48cd03c49594f187a51608c11c5"
+  },
+  {
+    "sample_id": "busi-0336",
+    "split": "train",
+    "original_filename": "benign (401).png",
+    "category": "benign",
+    "image_file_sha256": "99762fc182f8f866cd78ef435dc5f33b2a2a786abfc8e3522469895cd0c786ce"
+  },
+  {
+    "sample_id": "busi-0337",
+    "split": "train",
+    "original_filename": "benign (402).png",
+    "category": "benign",
+    "image_file_sha256": "096aef8c0abf39590f109a1877d330eaf90667a480fe4b09537db11d0348789f"
+  },
+  {
+    "sample_id": "busi-0338",
+    "split": "train",
+    "original_filename": "benign (403).png",
+    "category": "benign",
+    "image_file_sha256": "68283251e474e7a1f1091607c1340b4f5416f829413585025398105751a2a271"
+  },
+  {
+    "sample_id": "busi-0339",
+    "split": "validation",
+    "original_filename": "benign (404).png",
+    "category": "benign",
+    "image_file_sha256": "76f03088a978d67f8eeb784b05c26ed789696b972b6c5d0a51d9e0a8d7e382d5"
+  },
+  {
+    "sample_id": "busi-0340",
+    "split": "train",
+    "original_filename": "benign (405).png",
+    "category": "benign",
+    "image_file_sha256": "c38606211b3159edf808c241df2bf331990344ff099a1b8c8f7628d68ffa76bf"
+  },
+  {
+    "sample_id": "busi-0342",
+    "split": "validation",
+    "original_filename": "benign (407).png",
+    "category": "benign",
+    "image_file_sha256": "e991467dd8fd9e523b9f9f699ed85c8d07719cf30a5519719d0fe7942e626ee5"
+  },
+  {
+    "sample_id": "busi-0343",
+    "split": "train",
+    "original_filename": "benign (408).png",
+    "category": "benign",
+    "image_file_sha256": "a9338a2822d3c4b8e5532a4ff9500ba0eb7113d8e0fec587a81fc0baa86242be"
+  },
+  {
+    "sample_id": "busi-0347",
+    "split": "train",
+    "original_filename": "benign (411).png",
+    "category": "benign",
+    "image_file_sha256": "325329fb7bf84e096e239e1c737888184f6320d62a0608c74a74a568c6ff075b"
+  },
+  {
+    "sample_id": "busi-0348",
+    "split": "train",
+    "original_filename": "benign (412).png",
+    "category": "benign",
+    "image_file_sha256": "ee74ba57f1904d2c0f524b478c21138ecd91997eb42b84899cc7930990dca8a8"
+  },
+  {
+    "sample_id": "busi-0349",
+    "split": "train",
+    "original_filename": "benign (413).png",
+    "category": "benign",
+    "image_file_sha256": "5fb9c386ea73d58735978109fd483d9e6a44b4e402d36b3f6bd841c87fea5241"
+  },
+  {
+    "sample_id": "busi-0350",
+    "split": "train",
+    "original_filename": "benign (414).png",
+    "category": "benign",
+    "image_file_sha256": "1c24cef47d050b313594ecd581b10416eabf27bb4cb7b0a658d4403d07aa5dfd"
+  },
+  {
+    "sample_id": "busi-0351",
+    "split": "train",
+    "original_filename": "benign (415).png",
+    "category": "benign",
+    "image_file_sha256": "1dd953cd0eee558176d6380142344be061d0fee1cc4cdec408dbfecb7387dd9a"
+  },
+  {
+    "sample_id": "busi-0352",
+    "split": "train",
+    "original_filename": "benign (416).png",
+    "category": "benign",
+    "image_file_sha256": "83326fd0e4396336963d5d82dc8c3ebe7fb94d889bcdcc1111e8ca26b23f39ec"
+  },
+  {
+    "sample_id": "busi-0353",
+    "split": "validation",
+    "original_filename": "benign (417).png",
+    "category": "benign",
+    "image_file_sha256": "e536c6f9f3994d4a998391a988db27323630f46eac06198a7241116ccd017a00"
+  },
+  {
+    "sample_id": "busi-0354",
+    "split": "validation",
+    "original_filename": "benign (418).png",
+    "category": "benign",
+    "image_file_sha256": "7e91633815d220f0849a9e9481f702eb6df84e9c46352cb7d824716cfd8a2c64"
+  },
+  {
+    "sample_id": "busi-0355",
+    "split": "train",
+    "original_filename": "benign (419).png",
+    "category": "benign",
+    "image_file_sha256": "e4ef06ad47dc089d82cad507251fa80f254b9c9da57e8545c77b39389021446e"
+  },
+  {
+    "sample_id": "busi-0357",
+    "split": "train",
+    "original_filename": "benign (420).png",
+    "category": "benign",
+    "image_file_sha256": "9e81fbb001c2c571b873753132ac25f4cf08d878d5acbe8aec43acdcce54f262"
+  },
+  {
+    "sample_id": "busi-0359",
+    "split": "train",
+    "original_filename": "benign (422).png",
+    "category": "benign",
+    "image_file_sha256": "b1ab7fec394497c4b4738fd53fffcdfe892082c5832f65aa4b7e83e98c34f991"
+  },
+  {
+    "sample_id": "busi-0360",
+    "split": "train",
+    "original_filename": "benign (423).png",
+    "category": "benign",
+    "image_file_sha256": "505d5916abeff5c4ac2274b3d9947f84e38e3db612125933a13372329f16c155"
+  },
+  {
+    "sample_id": "busi-0361",
+    "split": "train",
+    "original_filename": "benign (424).png",
+    "category": "benign",
+    "image_file_sha256": "14bc40b1ef9312507333e899ee96427baeb804413e57302e7398727485cc518b"
+  },
+  {
+    "sample_id": "busi-0362",
+    "split": "train",
+    "original_filename": "benign (425).png",
+    "category": "benign",
+    "image_file_sha256": "2e779e53a6e3c9c4cb361186f6ae6d023b0a497f1b80b689c5c7542ee05839f6"
+  },
+  {
+    "sample_id": "busi-0363",
+    "split": "train",
+    "original_filename": "benign (426).png",
+    "category": "benign",
+    "image_file_sha256": "c763b05343c3e75cdd884895434dd5b244f11766888b1c281a0e88861e04ab60"
+  },
+  {
+    "sample_id": "busi-0364",
+    "split": "train",
+    "original_filename": "benign (427).png",
+    "category": "benign",
+    "image_file_sha256": "0e92cf80f3c60f7aa0cde367b99f1b63d94efac5726a62d432a4bf8cca7c39b2"
+  },
+  {
+    "sample_id": "busi-0365",
+    "split": "train",
+    "original_filename": "benign (428).png",
+    "category": "benign",
+    "image_file_sha256": "e0aa3329b8b034e32f51b19329c6a1958795f5ac28407766707348c07123861d"
+  },
+  {
+    "sample_id": "busi-0367",
+    "split": "train",
+    "original_filename": "benign (43).png",
+    "category": "benign",
+    "image_file_sha256": "39f6dfa89a464e9846424e460f9e40d55a527d4a2c7e80ad6ff06b01ccc0537b"
+  },
+  {
+    "sample_id": "busi-0368",
+    "split": "train",
+    "original_filename": "benign (430).png",
+    "category": "benign",
+    "image_file_sha256": "c7773d68acb77e3ca3aae987b7c3a068385e853fff340660c62682412dfba767"
+  },
+  {
+    "sample_id": "busi-0369",
+    "split": "train",
+    "original_filename": "benign (431).png",
+    "category": "benign",
+    "image_file_sha256": "ba86cd0725900e603208cd0e6cb3e66035b3994eea2eab1f87dd4fa1cfa5fb1b"
+  },
+  {
+    "sample_id": "busi-0370",
+    "split": "train",
+    "original_filename": "benign (432).png",
+    "category": "benign",
+    "image_file_sha256": "816783faef24fb5da566164d3de60d975e2a8984d4844a944921aefb7733044c"
+  },
+  {
+    "sample_id": "busi-0372",
+    "split": "train",
+    "original_filename": "benign (434).png",
+    "category": "benign",
+    "image_file_sha256": "71fbb5291f68d9f2170de1ca2ae80d9e9fc1e547c370d6458c80d0927ce6260f"
+  },
+  {
+    "sample_id": "busi-0373",
+    "split": "train",
+    "original_filename": "benign (435).png",
+    "category": "benign",
+    "image_file_sha256": "aabf45bdeb2838c9c51f94d646dbf68b53a65be0f200e190939c328ee99c0ba0"
+  },
+  {
+    "sample_id": "busi-0376",
+    "split": "train",
+    "original_filename": "benign (44).png",
+    "category": "benign",
+    "image_file_sha256": "e64a89ab7e24bef62a1bfa6065eb809e5685609b7d8ac74331e8b518610a18b4"
+  },
+  {
+    "sample_id": "busi-0377",
+    "split": "train",
+    "original_filename": "benign (45).png",
+    "category": "benign",
+    "image_file_sha256": "a04b6f87741aa31ff29e672917b7f2411a268c8988a1f79444d0bfef6cc03810"
+  },
+  {
+    "sample_id": "busi-0378",
+    "split": "train",
+    "original_filename": "benign (46).png",
+    "category": "benign",
+    "image_file_sha256": "dfd389eb67dc3a518900465e30dc4190ef7b5b78563f33ad7c14a23c83e692c4"
+  },
+  {
+    "sample_id": "busi-0380",
+    "split": "train",
+    "original_filename": "benign (48).png",
+    "category": "benign",
+    "image_file_sha256": "00f93c1326878398648988bfc7fb51a21089454a7f1ba681ef81d2e7e960d4ad"
+  },
+  {
+    "sample_id": "busi-0381",
+    "split": "train",
+    "original_filename": "benign (49).png",
+    "category": "benign",
+    "image_file_sha256": "aac9a872a687dd74760f647407193d571c1d218e0d0626cb198d56576ec7130f"
+  },
+  {
+    "sample_id": "busi-0382",
+    "split": "train",
+    "original_filename": "benign (5).png",
+    "category": "benign",
+    "image_file_sha256": "d39ae37d754d447a08a4a24fa7a4cd9b47004f4883ddeda47565e8604adbb4d4"
+  },
+  {
+    "sample_id": "busi-0383",
+    "split": "train",
+    "original_filename": "benign (50).png",
+    "category": "benign",
+    "image_file_sha256": "53b253c49c18492a2efc9d3c2a0def1ef29426d2f6424122d49187742e198515"
+  },
+  {
+    "sample_id": "busi-0384",
+    "split": "train",
+    "original_filename": "benign (51).png",
+    "category": "benign",
+    "image_file_sha256": "4f3bd86760a41d589f8a2261b71bc3f7e80156f50087a7bb0a6f65b242fbb43f"
+  },
+  {
+    "sample_id": "busi-0385",
+    "split": "validation",
+    "original_filename": "benign (52).png",
+    "category": "benign",
+    "image_file_sha256": "78a10afbdd20ddaa58226a9e610a587ef1c6068a8ab056aa12a39c8f327b3b92"
+  },
+  {
+    "sample_id": "busi-0386",
+    "split": "train",
+    "original_filename": "benign (53).png",
+    "category": "benign",
+    "image_file_sha256": "21fa0246406b1175022b949b49da77afe10ee9ec3a6acf12217a33bfbc6258bd"
+  },
+  {
+    "sample_id": "busi-0387",
+    "split": "train",
+    "original_filename": "benign (54).png",
+    "category": "benign",
+    "image_file_sha256": "a289d6b30f81101da264199849279df1a11f52d62c112746cbf4f85839617330"
+  },
+  {
+    "sample_id": "busi-0389",
+    "split": "train",
+    "original_filename": "benign (56).png",
+    "category": "benign",
+    "image_file_sha256": "b29ad34b95f06845940f121321747d795cc3263ef4cd215e0299724b1acc3c5a"
+  },
+  {
+    "sample_id": "busi-0390",
+    "split": "train",
+    "original_filename": "benign (57).png",
+    "category": "benign",
+    "image_file_sha256": "603c6954470c92e37bc0541dc62133fa9e1958e95c9716819152721814020119"
+  },
+  {
+    "sample_id": "busi-0391",
+    "split": "train",
+    "original_filename": "benign (58).png",
+    "category": "benign",
+    "image_file_sha256": "21b5269656facc342dced365401be7e0b8bb197567f23b19a2d8f73ea8750c7c"
+  },
+  {
+    "sample_id": "busi-0392",
+    "split": "train",
+    "original_filename": "benign (59).png",
+    "category": "benign",
+    "image_file_sha256": "6802f1058a8a31c5ad6de90ef68f21dd6d0e9c393c21de43c1ff2be17accfcfd"
+  },
+  {
+    "sample_id": "busi-0394",
+    "split": "validation",
+    "original_filename": "benign (60).png",
+    "category": "benign",
+    "image_file_sha256": "b8b5e288211394b3cd582d3285691c9adc84846076dfa23bc887b87a56e24a22"
+  },
+  {
+    "sample_id": "busi-0395",
+    "split": "train",
+    "original_filename": "benign (61).png",
+    "category": "benign",
+    "image_file_sha256": "8b88e01f70d1c5afde47cd51f8409f867dd5923bff31aa61df233814dce7ebd9"
+  },
+  {
+    "sample_id": "busi-0396",
+    "split": "train",
+    "original_filename": "benign (62).png",
+    "category": "benign",
+    "image_file_sha256": "53b23d3784962affa594bcc99b18ad71657a6eb4a4b8d7416639ad72bb5d65fe"
+  },
+  {
+    "sample_id": "busi-0397",
+    "split": "train",
+    "original_filename": "benign (63).png",
+    "category": "benign",
+    "image_file_sha256": "3801442a6285a557ddd76c30106f13e0f2e1ba642c4b5be56d320b9517ce389c"
+  },
+  {
+    "sample_id": "busi-0398",
+    "split": "train",
+    "original_filename": "benign (64).png",
+    "category": "benign",
+    "image_file_sha256": "217681d4c986f154afdc8b81a20dcf9d06ea2d2a8909fb1ff28ad1f9b44a0076"
+  },
+  {
+    "sample_id": "busi-0399",
+    "split": "train",
+    "original_filename": "benign (65).png",
+    "category": "benign",
+    "image_file_sha256": "31eda5a52a3f86b2e41b7734e9c7d998e6df54c7735f9e5d105ca1d3dce417ff"
+  },
+  {
+    "sample_id": "busi-0401",
+    "split": "train",
+    "original_filename": "benign (67).png",
+    "category": "benign",
+    "image_file_sha256": "fdb425bfa73e5eba74787aa672899c8d673c66db21d7e4d49fad8cfa665ea73a"
+  },
+  {
+    "sample_id": "busi-0402",
+    "split": "train",
+    "original_filename": "benign (68).png",
+    "category": "benign",
+    "image_file_sha256": "0a208d83809e691ce549b21b338f45ec003af47746c7630ed4278cc3b5e2ccde"
+  },
+  {
+    "sample_id": "busi-0404",
+    "split": "train",
+    "original_filename": "benign (7).png",
+    "category": "benign",
+    "image_file_sha256": "6e4d03e45af912d2db9a7f334fc845da6eb1008c943a9555d4880a5271c43a37"
+  },
+  {
+    "sample_id": "busi-0405",
+    "split": "train",
+    "original_filename": "benign (70).png",
+    "category": "benign",
+    "image_file_sha256": "f1f501feee59dd2b987efaa8b0b3f0b64627b88aaacae613a3aea9d7c1e54094"
+  },
+  {
+    "sample_id": "busi-0406",
+    "split": "validation",
+    "original_filename": "benign (71).png",
+    "category": "benign",
+    "image_file_sha256": "5c4f09413447cea78ff2e3e96f353d245f2e09cf9ce614a1a57f3c094182386a"
+  },
+  {
+    "sample_id": "busi-0408",
+    "split": "train",
+    "original_filename": "benign (73).png",
+    "category": "benign",
+    "image_file_sha256": "bfe5a0813ecc1184d6d589e2d5543b8dc06fecb2a9c20c85db681df80bc83ddf"
+  },
+  {
+    "sample_id": "busi-0409",
+    "split": "train",
+    "original_filename": "benign (74).png",
+    "category": "benign",
+    "image_file_sha256": "816d9f756217dd345d9b2062cb1e2a6b9f0bea30af72914b8751f0fea23fc1fb"
+  },
+  {
+    "sample_id": "busi-0410",
+    "split": "train",
+    "original_filename": "benign (75).png",
+    "category": "benign",
+    "image_file_sha256": "503515d92302a59f51810ed1f074f8913ccf85b19fae5da13d75eb95323f4484"
+  },
+  {
+    "sample_id": "busi-0411",
+    "split": "train",
+    "original_filename": "benign (76).png",
+    "category": "benign",
+    "image_file_sha256": "a94599ff07748cc9c4925fca9ab40b2015b9044510b7b20c5d84173837dd96bb"
+  },
+  {
+    "sample_id": "busi-0412",
+    "split": "train",
+    "original_filename": "benign (77).png",
+    "category": "benign",
+    "image_file_sha256": "420f89c9e50c0aba5f4a3a44050ffcc99e05f748cdaa1586b5f7ebee29cef5aa"
+  },
+  {
+    "sample_id": "busi-0413",
+    "split": "train",
+    "original_filename": "benign (78).png",
+    "category": "benign",
+    "image_file_sha256": "fb15e2304353c44448a53e881630fb67c8a58fe7339ca717874478af9fc05246"
+  },
+  {
+    "sample_id": "busi-0414",
+    "split": "train",
+    "original_filename": "benign (79).png",
+    "category": "benign",
+    "image_file_sha256": "218786a4093c7b35c4d5d6a63b5036a40298529e9320bfa4657678d33a64bb86"
+  },
+  {
+    "sample_id": "busi-0415",
+    "split": "train",
+    "original_filename": "benign (8).png",
+    "category": "benign",
+    "image_file_sha256": "084bbbb6e16ca8cc9e0f920d08f4ab7b858034753abaf1e8766db7456c3adabb"
+  },
+  {
+    "sample_id": "busi-0416",
+    "split": "train",
+    "original_filename": "benign (80).png",
+    "category": "benign",
+    "image_file_sha256": "49aec6747d23345c755e3eccc1c5b4e5599f6191a2a3b2fb018f0b6a3aa8f0a9"
+  },
+  {
+    "sample_id": "busi-0417",
+    "split": "train",
+    "original_filename": "benign (81).png",
+    "category": "benign",
+    "image_file_sha256": "6b25b8140320aa6e699a8f77a6766890735f84fa777bd8b88d8f23542927a862"
+  },
+  {
+    "sample_id": "busi-0418",
+    "split": "train",
+    "original_filename": "benign (82).png",
+    "category": "benign",
+    "image_file_sha256": "87e2084c616f11a38d943c6658b30b05470ef6053f88524ebf8a3ba31f9e2cd7"
+  },
+  {
+    "sample_id": "busi-0420",
+    "split": "validation",
+    "original_filename": "benign (84).png",
+    "category": "benign",
+    "image_file_sha256": "708f4d96d159a6003c3d22bb7143508c476c86dbda605165ee904d390b4344b1"
+  },
+  {
+    "sample_id": "busi-0421",
+    "split": "train",
+    "original_filename": "benign (85).png",
+    "category": "benign",
+    "image_file_sha256": "c73e911aa903c971d2b241f4d6ab4a8054107f458c09720610889ba9bc6c6be5"
+  },
+  {
+    "sample_id": "busi-0422",
+    "split": "train",
+    "original_filename": "benign (86).png",
+    "category": "benign",
+    "image_file_sha256": "05c28d5bd84691c3de036ddc10a70ffb5ad27f7421c763dd18ed96083ae3dd05"
+  },
+  {
+    "sample_id": "busi-0423",
+    "split": "validation",
+    "original_filename": "benign (87).png",
+    "category": "benign",
+    "image_file_sha256": "d9a35a37ab3c028da62fb67ada774934ef98f8e1efffe6e873bb40b9a5792070"
+  },
+  {
+    "sample_id": "busi-0424",
+    "split": "train",
+    "original_filename": "benign (88).png",
+    "category": "benign",
+    "image_file_sha256": "06197566937fdca1be49d99dfe5507fbb2c349d34a5dbd0597194e97a100d329"
+  },
+  {
+    "sample_id": "busi-0425",
+    "split": "train",
+    "original_filename": "benign (89).png",
+    "category": "benign",
+    "image_file_sha256": "70bd99d522139b6ddb0080491c75530afa2f96be6db113b6700b9510def26018"
+  },
+  {
+    "sample_id": "busi-0426",
+    "split": "train",
+    "original_filename": "benign (9).png",
+    "category": "benign",
+    "image_file_sha256": "78296c46e4c5a7bbb161114b958fd31ba26eb5cad3ea6261917bd7b421e564d2"
+  },
+  {
+    "sample_id": "busi-0428",
+    "split": "train",
+    "original_filename": "benign (91).png",
+    "category": "benign",
+    "image_file_sha256": "95a058133f8c10954543a1f4cd935bc536987a063dea086d5e71b84f92e01b88"
+  },
+  {
+    "sample_id": "busi-0429",
+    "split": "validation",
+    "original_filename": "benign (92).png",
+    "category": "benign",
+    "image_file_sha256": "f0f031b1989e22a9053ef7a4f4d69a651297595c6679c6f10b62fd08d630f3bb"
+  },
+  {
+    "sample_id": "busi-0431",
+    "split": "train",
+    "original_filename": "benign (94).png",
+    "category": "benign",
+    "image_file_sha256": "c26a1139e106f51268c47721970366c0fe018af533e1cc0d046454359ff28d24"
+  },
+  {
+    "sample_id": "busi-0432",
+    "split": "validation",
+    "original_filename": "benign (95).png",
+    "category": "benign",
+    "image_file_sha256": "e39fdcf94d275614a8817c26263ff8531089b8a7298c8b4fd27d27cfe5b54c32"
+  },
+  {
+    "sample_id": "busi-0433",
+    "split": "train",
+    "original_filename": "benign (96).png",
+    "category": "benign",
+    "image_file_sha256": "ca0b3f57fc3b29f0717e27011c5d1f6e725fa1e3534d9145696f1f0bd8eb4336"
+  },
+  {
+    "sample_id": "busi-0435",
+    "split": "train",
+    "original_filename": "benign (98).png",
+    "category": "benign",
+    "image_file_sha256": "4374c02e3e00ac000f23028f3210b2c52ce7cdc77827e867d3c504a517befcc4"
+  },
+  {
+    "sample_id": "busi-0436",
+    "split": "validation",
+    "original_filename": "benign (99).png",
+    "category": "benign",
+    "image_file_sha256": "3d10582205607a772428743f4f8057eead6307a895852cdc1d461f9c23f050e1"
+  },
+  {
+    "sample_id": "busi-0437",
+    "split": "validation",
+    "original_filename": "malignant (1).png",
+    "category": "malignant",
+    "image_file_sha256": "278fe7481bf190da2ffcfb27d52120b376f63cd660e33fe2b088900b1852e346"
+  },
+  {
+    "sample_id": "busi-0438",
+    "split": "train",
+    "original_filename": "malignant (10).png",
+    "category": "malignant",
+    "image_file_sha256": "a04fe0f90a9c6405499864fc7cd3f9caa8619858d8772b6f0087c39456eef37f"
+  },
+  {
+    "sample_id": "busi-0439",
+    "split": "train",
+    "original_filename": "malignant (100).png",
+    "category": "malignant",
+    "image_file_sha256": "64c3d90f45effae5d977734f865ab1aa6114936d986408180ecdd8591d3a5a93"
+  },
+  {
+    "sample_id": "busi-0440",
+    "split": "train",
+    "original_filename": "malignant (101).png",
+    "category": "malignant",
+    "image_file_sha256": "6a681818f2d32bbaa6cd4b22800e5e9f0c0997107d6535f884dc9214a63bea00"
+  },
+  {
+    "sample_id": "busi-0441",
+    "split": "train",
+    "original_filename": "malignant (102).png",
+    "category": "malignant",
+    "image_file_sha256": "c7ebee29585d21a58244b6aae42c2a9d3b0f6d0979aee3198cc418a455f70810"
+  },
+  {
+    "sample_id": "busi-0442",
+    "split": "train",
+    "original_filename": "malignant (103).png",
+    "category": "malignant",
+    "image_file_sha256": "5de425d80c0183a267459ffda06ee20d011555d502172ec472136ee0fcd28cf8"
+  },
+  {
+    "sample_id": "busi-0443",
+    "split": "train",
+    "original_filename": "malignant (104).png",
+    "category": "malignant",
+    "image_file_sha256": "e5926157fb81b4a678454d01547268a906a482a6ff727b68da1a36647e47e85d"
+  },
+  {
+    "sample_id": "busi-0444",
+    "split": "train",
+    "original_filename": "malignant (105).png",
+    "category": "malignant",
+    "image_file_sha256": "6f0a3eeac25c41173a2fb59876550f459a83ef1d6be05fa9f7b3bae993ada2b6"
+  },
+  {
+    "sample_id": "busi-0445",
+    "split": "validation",
+    "original_filename": "malignant (106).png",
+    "category": "malignant",
+    "image_file_sha256": "987a8f1ebfa1b3189050e5dfcbb406f52e44cba05a6fde02465d81764aab2002"
+  },
+  {
+    "sample_id": "busi-0446",
+    "split": "train",
+    "original_filename": "malignant (107).png",
+    "category": "malignant",
+    "image_file_sha256": "2d1d3a694e4f35ee9d3fe2d674c1d3cd14fde706e47185d7e99c1e868f3bed72"
+  },
+  {
+    "sample_id": "busi-0447",
+    "split": "train",
+    "original_filename": "malignant (108).png",
+    "category": "malignant",
+    "image_file_sha256": "2b1d403f37f3720a0331dc7e823c45aeaac2fd7a7d831cb87d0aaf14288caec7"
+  },
+  {
+    "sample_id": "busi-0448",
+    "split": "train",
+    "original_filename": "malignant (109).png",
+    "category": "malignant",
+    "image_file_sha256": "e121da3fdea6dd08983edb527eaf08897584dcf639c6130f44fca4b74237f001"
+  },
+  {
+    "sample_id": "busi-0449",
+    "split": "train",
+    "original_filename": "malignant (11).png",
+    "category": "malignant",
+    "image_file_sha256": "6ced814172ddb5ec4f89abdff4fcd4756c8d40d945d174bf9ad4d58a5e9d2d1c"
+  },
+  {
+    "sample_id": "busi-0450",
+    "split": "validation",
+    "original_filename": "malignant (110).png",
+    "category": "malignant",
+    "image_file_sha256": "6175a507babfe30a794eb43d1ff7e1503e49a746ea9c6aa3850e8440b1132249"
+  },
+  {
+    "sample_id": "busi-0451",
+    "split": "train",
+    "original_filename": "malignant (111).png",
+    "category": "malignant",
+    "image_file_sha256": "06971ff4096c206e480717a64f31776d86ca97b1660d9d637c05b6f865dd7a4c"
+  },
+  {
+    "sample_id": "busi-0452",
+    "split": "train",
+    "original_filename": "malignant (112).png",
+    "category": "malignant",
+    "image_file_sha256": "b9576557a8dc4bdac4f77edaa9269027572cd4faf82753f1668bf4c1f814f91c"
+  },
+  {
+    "sample_id": "busi-0453",
+    "split": "train",
+    "original_filename": "malignant (113).png",
+    "category": "malignant",
+    "image_file_sha256": "d834761844e1c96db8f646ce3a956d80855dc90ca52c1c27a480e5aeac7e8f58"
+  },
+  {
+    "sample_id": "busi-0454",
+    "split": "train",
+    "original_filename": "malignant (114).png",
+    "category": "malignant",
+    "image_file_sha256": "c9bf36190c0d2470e4bed05e2a17dc4d6e9920c7102d93add7af4da60fcf1f0e"
+  },
+  {
+    "sample_id": "busi-0455",
+    "split": "train",
+    "original_filename": "malignant (115).png",
+    "category": "malignant",
+    "image_file_sha256": "4fe36c7097c374349d572adcfc5582a8dd0fb249fb3e33860c1d1f3d7c8bdc5e"
+  },
+  {
+    "sample_id": "busi-0456",
+    "split": "train",
+    "original_filename": "malignant (116).png",
+    "category": "malignant",
+    "image_file_sha256": "eef0c695122f4210a33e1f96c89c94911581f1ec4cb5d225dbdb952036e19e39"
+  },
+  {
+    "sample_id": "busi-0457",
+    "split": "train",
+    "original_filename": "malignant (117).png",
+    "category": "malignant",
+    "image_file_sha256": "d27f610666ad9f1e0613b9eac770a63a492d490c9a459cd651a6e25088eeea7e"
+  },
+  {
+    "sample_id": "busi-0459",
+    "split": "train",
+    "original_filename": "malignant (119).png",
+    "category": "malignant",
+    "image_file_sha256": "2c02e8807fe2fa5a7e6181dc027e97356548ea4fbfd053454d6143c9d5b04f8d"
+  },
+  {
+    "sample_id": "busi-0460",
+    "split": "validation",
+    "original_filename": "malignant (12).png",
+    "category": "malignant",
+    "image_file_sha256": "40c0cbc29b22b71803b79d414056333cac6278de05846146d5004fed21c8ffdd"
+  },
+  {
+    "sample_id": "busi-0461",
+    "split": "train",
+    "original_filename": "malignant (120).png",
+    "category": "malignant",
+    "image_file_sha256": "a8f07359654ac200b3e55e4f4aa76a573f9b994dec156e084a24b20a87b7ae3b"
+  },
+  {
+    "sample_id": "busi-0462",
+    "split": "train",
+    "original_filename": "malignant (121).png",
+    "category": "malignant",
+    "image_file_sha256": "fe85d9e46bc70431ea4336f6d38920367442cd4ffdba4ba2373278d3f7bccfea"
+  },
+  {
+    "sample_id": "busi-0463",
+    "split": "train",
+    "original_filename": "malignant (122).png",
+    "category": "malignant",
+    "image_file_sha256": "877fd074ec0cebeb80e464faa1349123ebd6b88adfce38775d6a6aa6cd7a5964"
+  },
+  {
+    "sample_id": "busi-0464",
+    "split": "train",
+    "original_filename": "malignant (123).png",
+    "category": "malignant",
+    "image_file_sha256": "20ba9058e2efb6d3d64bd6b6d05f3f2864f38ffef7fad85e0230d000ed1285bc"
+  },
+  {
+    "sample_id": "busi-0466",
+    "split": "train",
+    "original_filename": "malignant (125).png",
+    "category": "malignant",
+    "image_file_sha256": "5bd17d7423744c03f8b1052ef22264c2bcaa0b94529964a7aa83ad427aa70387"
+  },
+  {
+    "sample_id": "busi-0467",
+    "split": "train",
+    "original_filename": "malignant (126).png",
+    "category": "malignant",
+    "image_file_sha256": "9fcdc04628658301fe4603f2c4756ed7cc29477f8318d5cbb1b116d0ee78a415"
+  },
+  {
+    "sample_id": "busi-0468",
+    "split": "train",
+    "original_filename": "malignant (127).png",
+    "category": "malignant",
+    "image_file_sha256": "9f06091cfa51cdb7a8a75e30fd19536d7eb2ad1c51c5bcca0307d88155bc3427"
+  },
+  {
+    "sample_id": "busi-0469",
+    "split": "train",
+    "original_filename": "malignant (128).png",
+    "category": "malignant",
+    "image_file_sha256": "b0eed393d49fde4b5981664c2956d6e6fd36f96c40c24d0e92bc7eb8ff77aeb7"
+  },
+  {
+    "sample_id": "busi-0470",
+    "split": "validation",
+    "original_filename": "malignant (129).png",
+    "category": "malignant",
+    "image_file_sha256": "eed48a7017a598036960e72033ad8326a2a6762b3cef168854e573bbd889d37d"
+  },
+  {
+    "sample_id": "busi-0471",
+    "split": "validation",
+    "original_filename": "malignant (13).png",
+    "category": "malignant",
+    "image_file_sha256": "991fdd0053f84a9e5e4651408aa830b0b5b77a0977454971a7f5c0506590f081"
+  },
+  {
+    "sample_id": "busi-0472",
+    "split": "train",
+    "original_filename": "malignant (130).png",
+    "category": "malignant",
+    "image_file_sha256": "65deee4ebbb83bd6c80a7a6f8e45063940979e597a20eb3eff568c9eaa009f75"
+  },
+  {
+    "sample_id": "busi-0474",
+    "split": "train",
+    "original_filename": "malignant (132).png",
+    "category": "malignant",
+    "image_file_sha256": "a293fbd054d49535aaa8af5e53926d2d23f7dccd0718451018a0e1d815731567"
+  },
+  {
+    "sample_id": "busi-0475",
+    "split": "train",
+    "original_filename": "malignant (133).png",
+    "category": "malignant",
+    "image_file_sha256": "8d5f099076dad704689aa4e3c5c18f8919c12a8720e5dca0c2bc7c08c4edb068"
+  },
+  {
+    "sample_id": "busi-0476",
+    "split": "train",
+    "original_filename": "malignant (134).png",
+    "category": "malignant",
+    "image_file_sha256": "5f5b79e7f88ef0444c8ee2364f797ddd3ce7d95a6fc53ddff22502532d0b2775"
+  },
+  {
+    "sample_id": "busi-0477",
+    "split": "train",
+    "original_filename": "malignant (135).png",
+    "category": "malignant",
+    "image_file_sha256": "0736a47eb124ee726a6424f58da56e630bea2b59a8f2617b9d9400c2961fdd86"
+  },
+  {
+    "sample_id": "busi-0478",
+    "split": "validation",
+    "original_filename": "malignant (136).png",
+    "category": "malignant",
+    "image_file_sha256": "5f74c98b0c3c53f86312a3ed2f1ca4d4786d9fab45cbdde60ab12b3f914c329a"
+  },
+  {
+    "sample_id": "busi-0479",
+    "split": "train",
+    "original_filename": "malignant (137).png",
+    "category": "malignant",
+    "image_file_sha256": "cca3943f89ecd10221a2b7f8fa77495682cf10c9badb4c31358d8d4b9485a613"
+  },
+  {
+    "sample_id": "busi-0480",
+    "split": "validation",
+    "original_filename": "malignant (138).png",
+    "category": "malignant",
+    "image_file_sha256": "ac1259176048f00e92ea1ce32b18f04a9a160dec22759a7ab7beccdd522775b0"
+  },
+  {
+    "sample_id": "busi-0481",
+    "split": "train",
+    "original_filename": "malignant (139).png",
+    "category": "malignant",
+    "image_file_sha256": "0b50beee4a0927e397ad4a1ea65095995dfd520dfe0dad30807dbb010b618003"
+  },
+  {
+    "sample_id": "busi-0482",
+    "split": "train",
+    "original_filename": "malignant (14).png",
+    "category": "malignant",
+    "image_file_sha256": "7b8c250ca711dea86fd6b789c877e38c6eccdef57809f7853db5f9c798deed88"
+  },
+  {
+    "sample_id": "busi-0483",
+    "split": "train",
+    "original_filename": "malignant (140).png",
+    "category": "malignant",
+    "image_file_sha256": "59c173eb84deb59d5c3f6cc4f9655fcd699cd02eaf4da48bb4201bc5c178a718"
+  },
+  {
+    "sample_id": "busi-0485",
+    "split": "train",
+    "original_filename": "malignant (142).png",
+    "category": "malignant",
+    "image_file_sha256": "17cc941a9c00560cfed06413ecbd04ea56561e6994128ce188f1b63ec6dd58d1"
+  },
+  {
+    "sample_id": "busi-0486",
+    "split": "validation",
+    "original_filename": "malignant (143).png",
+    "category": "malignant",
+    "image_file_sha256": "01c552a05fcfc202b31da13aa8bf58aefc56eca1d94ec8ede245646e4ca01922"
+  },
+  {
+    "sample_id": "busi-0487",
+    "split": "train",
+    "original_filename": "malignant (144).png",
+    "category": "malignant",
+    "image_file_sha256": "f1e5b846f163d6707d2b8fb3f837aeca0914cbb5410f8b43f56d210748efb6ed"
+  },
+  {
+    "sample_id": "busi-0489",
+    "split": "train",
+    "original_filename": "malignant (146).png",
+    "category": "malignant",
+    "image_file_sha256": "ee257ebb7727445332be548b38123c2219607e25d8ae84baf604892a0e4eb4c6"
+  },
+  {
+    "sample_id": "busi-0491",
+    "split": "train",
+    "original_filename": "malignant (148).png",
+    "category": "malignant",
+    "image_file_sha256": "92e6b57d74173719646d1b0cec950db906725508a6026bbe6bf2694f0046c413"
+  },
+  {
+    "sample_id": "busi-0493",
+    "split": "train",
+    "original_filename": "malignant (15).png",
+    "category": "malignant",
+    "image_file_sha256": "d396fd284162eb14590ec83abf1a32e68bc9b8f784e3d1052e41eff8644f43af"
+  },
+  {
+    "sample_id": "busi-0494",
+    "split": "train",
+    "original_filename": "malignant (150).png",
+    "category": "malignant",
+    "image_file_sha256": "df61a30e0bafc538078473e99366d8fe625d500a850c59d8c9693be10fe0cb7b"
+  },
+  {
+    "sample_id": "busi-0495",
+    "split": "train",
+    "original_filename": "malignant (151).png",
+    "category": "malignant",
+    "image_file_sha256": "d3b1a74683753e934ed5613968371008323bb40cdcddc7e3dadf13a4f33a5a13"
+  },
+  {
+    "sample_id": "busi-0496",
+    "split": "validation",
+    "original_filename": "malignant (152).png",
+    "category": "malignant",
+    "image_file_sha256": "bafc2e577c06c3e86cbc220e9a4d01832a79abedc6c0d13c1e2a836e60cd5395"
+  },
+  {
+    "sample_id": "busi-0498",
+    "split": "train",
+    "original_filename": "malignant (154).png",
+    "category": "malignant",
+    "image_file_sha256": "e6151c254d956133e18a52ee9000578a18b8080570893fb2008524e95a420585"
+  },
+  {
+    "sample_id": "busi-0499",
+    "split": "train",
+    "original_filename": "malignant (155).png",
+    "category": "malignant",
+    "image_file_sha256": "75442df41aec7c7a2aecdab885117ba44370b729446dbfd425c1c96e19bcafd3"
+  },
+  {
+    "sample_id": "busi-0500",
+    "split": "train",
+    "original_filename": "malignant (156).png",
+    "category": "malignant",
+    "image_file_sha256": "3e0884bb4e3ce6df0825018b756aff7f77631f0852bfc48076cf2c614fae6dac"
+  },
+  {
+    "sample_id": "busi-0501",
+    "split": "validation",
+    "original_filename": "malignant (157).png",
+    "category": "malignant",
+    "image_file_sha256": "57ceeeddfa2d07890e24f1cba9689886d2c2dcd46798a251f46342f7a856df6b"
+  },
+  {
+    "sample_id": "busi-0502",
+    "split": "train",
+    "original_filename": "malignant (158).png",
+    "category": "malignant",
+    "image_file_sha256": "28e34bb7b4d0ea9fe0833e4ba62e212145158edc0c07c6f764dd8b024252477f"
+  },
+  {
+    "sample_id": "busi-0503",
+    "split": "train",
+    "original_filename": "malignant (159).png",
+    "category": "malignant",
+    "image_file_sha256": "76eb2464b721d4aa50149a9aa26e2efe4fb991de6fa0c6cdb5e97b2fad2be32b"
+  },
+  {
+    "sample_id": "busi-0504",
+    "split": "train",
+    "original_filename": "malignant (16).png",
+    "category": "malignant",
+    "image_file_sha256": "daadc9f5904895a217f1474daade2c4522d62d3de45683d460c07a0c5fb6015c"
+  },
+  {
+    "sample_id": "busi-0505",
+    "split": "train",
+    "original_filename": "malignant (160).png",
+    "category": "malignant",
+    "image_file_sha256": "f383418c42eec495e1bcb0ebfbf20d210742bc3321ee7536b6a692b2c78fbe02"
+  },
+  {
+    "sample_id": "busi-0506",
+    "split": "validation",
+    "original_filename": "malignant (161).png",
+    "category": "malignant",
+    "image_file_sha256": "468cfabd042a7414628b836862a2eef23d7898927a960c4c2b11a08349fc2a00"
+  },
+  {
+    "sample_id": "busi-0507",
+    "split": "train",
+    "original_filename": "malignant (162).png",
+    "category": "malignant",
+    "image_file_sha256": "a2bd01ebba4504c260666fb8d9e0ee6f4bc184849079cb7901ebf4f82757555f"
+  },
+  {
+    "sample_id": "busi-0508",
+    "split": "train",
+    "original_filename": "malignant (163).png",
+    "category": "malignant",
+    "image_file_sha256": "7e9308afaaad1b6fa59e5ea45c7383e63a191a5ea3e30507691e4451c3f19f5a"
+  },
+  {
+    "sample_id": "busi-0509",
+    "split": "train",
+    "original_filename": "malignant (164).png",
+    "category": "malignant",
+    "image_file_sha256": "07bd2c0b8d577b29ba347c960adade79c08d7e485f28485d96cae7766eaf818d"
+  },
+  {
+    "sample_id": "busi-0510",
+    "split": "train",
+    "original_filename": "malignant (165).png",
+    "category": "malignant",
+    "image_file_sha256": "305860eef1c4a9b3388d71a06394ce037514644b4bd6d3996ecc05cc50676e8b"
+  },
+  {
+    "sample_id": "busi-0511",
+    "split": "train",
+    "original_filename": "malignant (166).png",
+    "category": "malignant",
+    "image_file_sha256": "30b210eb474a7c87ceab9db0d0d9a8ac256321a97397e04d3eae9b936b63b9ce"
+  },
+  {
+    "sample_id": "busi-0512",
+    "split": "train",
+    "original_filename": "malignant (167).png",
+    "category": "malignant",
+    "image_file_sha256": "f1422e9c69d54de8e07ac7aca853752ca8bcbdce2c99952edc485f0f57e48ac8"
+  },
+  {
+    "sample_id": "busi-0513",
+    "split": "train",
+    "original_filename": "malignant (168).png",
+    "category": "malignant",
+    "image_file_sha256": "578fa7cf105ccf55e8e88b2acffa6a7643b1507d751b7747d9799e3483994eda"
+  },
+  {
+    "sample_id": "busi-0514",
+    "split": "train",
+    "original_filename": "malignant (169).png",
+    "category": "malignant",
+    "image_file_sha256": "a99017f23def8a1c165fad14ee7ad8b3e7229cfa90bafbb920dbb632b8959e16"
+  },
+  {
+    "sample_id": "busi-0515",
+    "split": "train",
+    "original_filename": "malignant (17).png",
+    "category": "malignant",
+    "image_file_sha256": "110d7fdab47a7db6cc42b3c30165c364dbc966c18856d8a8e382376fe6317344"
+  },
+  {
+    "sample_id": "busi-0516",
+    "split": "train",
+    "original_filename": "malignant (170).png",
+    "category": "malignant",
+    "image_file_sha256": "1f805a71792975ee5b6cda5b2430f10ff68ebd043b5eb7c5fb26e245a88bfe61"
+  },
+  {
+    "sample_id": "busi-0517",
+    "split": "train",
+    "original_filename": "malignant (171).png",
+    "category": "malignant",
+    "image_file_sha256": "da024eded8e3c42291a0852093e8906b5e563462caa4b509cf19d7a5f018cd46"
+  },
+  {
+    "sample_id": "busi-0518",
+    "split": "train",
+    "original_filename": "malignant (172).png",
+    "category": "malignant",
+    "image_file_sha256": "5763dc2b0fce113783379f428b8ef9246531b5d21c17bd2eed18b3d33bcb2e46"
+  },
+  {
+    "sample_id": "busi-0519",
+    "split": "train",
+    "original_filename": "malignant (173).png",
+    "category": "malignant",
+    "image_file_sha256": "b200b93a5c2b0f8d8ddc92e7a6b04c951dc19f31466930c81bb9cd2ee31b8bc1"
+  },
+  {
+    "sample_id": "busi-0520",
+    "split": "train",
+    "original_filename": "malignant (174).png",
+    "category": "malignant",
+    "image_file_sha256": "122b9acf074c5a63bd6e308603a928f6b70cee4fe4e3a6f233748a2a194ee430"
+  },
+  {
+    "sample_id": "busi-0521",
+    "split": "train",
+    "original_filename": "malignant (175).png",
+    "category": "malignant",
+    "image_file_sha256": "6bcd72fca18bed21fad3dd9e5cd1ee43d2925ac6c27eeb87cb6767a44e2c6a92"
+  },
+  {
+    "sample_id": "busi-0522",
+    "split": "train",
+    "original_filename": "malignant (176).png",
+    "category": "malignant",
+    "image_file_sha256": "b81a3afc5fc7aee582320ebad1ea54821ca931b09e8d69024e2c68ed4dae8c96"
+  },
+  {
+    "sample_id": "busi-0523",
+    "split": "train",
+    "original_filename": "malignant (177).png",
+    "category": "malignant",
+    "image_file_sha256": "660adf9aa4aa111e17ca962181f7e564846b79e3e7754b69f5eab18f8b212492"
+  },
+  {
+    "sample_id": "busi-0524",
+    "split": "train",
+    "original_filename": "malignant (178).png",
+    "category": "malignant",
+    "image_file_sha256": "44193b44ac03fd36b5404b9ca930ab03e27503057aed696ca989ba4e7010a12a"
+  },
+  {
+    "sample_id": "busi-0525",
+    "split": "train",
+    "original_filename": "malignant (179).png",
+    "category": "malignant",
+    "image_file_sha256": "1710726133e5ecdd310e6cd9acf9c59bb4bbd1d0aa7cbd5e2f4275be9bcb7abd"
+  },
+  {
+    "sample_id": "busi-0527",
+    "split": "train",
+    "original_filename": "malignant (180).png",
+    "category": "malignant",
+    "image_file_sha256": "ef24faceea9b1fafb31ac96fd247c2c0ad477a64cb9db9959cb3d3fa656530c0"
+  },
+  {
+    "sample_id": "busi-0528",
+    "split": "train",
+    "original_filename": "malignant (181).png",
+    "category": "malignant",
+    "image_file_sha256": "b1dcad00489d3a6f4ac5e15e4477fecd9522db008aa4300ce2e976c39abae5fb"
+  },
+  {
+    "sample_id": "busi-0529",
+    "split": "train",
+    "original_filename": "malignant (182).png",
+    "category": "malignant",
+    "image_file_sha256": "ca3a29c0a0d8817e45e5f7115ba87eef8a10628483b3149a81c875a8da2b01d6"
+  },
+  {
+    "sample_id": "busi-0531",
+    "split": "train",
+    "original_filename": "malignant (184).png",
+    "category": "malignant",
+    "image_file_sha256": "e29c9087c87795b71333e736bcc36005fe379cb6fc48acf62d7b2d920888896e"
+  },
+  {
+    "sample_id": "busi-0532",
+    "split": "train",
+    "original_filename": "malignant (185).png",
+    "category": "malignant",
+    "image_file_sha256": "a2459abd152ea8d441b657869eb65565709802cc6477a452992061e29c5fefea"
+  },
+  {
+    "sample_id": "busi-0533",
+    "split": "train",
+    "original_filename": "malignant (186).png",
+    "category": "malignant",
+    "image_file_sha256": "6501cf00b00d16adc8622cfb025c9cdbd8766326469687e29efc16ad875dae2a"
+  },
+  {
+    "sample_id": "busi-0534",
+    "split": "train",
+    "original_filename": "malignant (187).png",
+    "category": "malignant",
+    "image_file_sha256": "24566b56ba64b4cd346438d4c5992bf26a4e706835ce1d60663f1e2aba8f1bad"
+  },
+  {
+    "sample_id": "busi-0535",
+    "split": "train",
+    "original_filename": "malignant (188).png",
+    "category": "malignant",
+    "image_file_sha256": "40dddacb07c72c04e0b086d35bcbf5b526a18c9fc6e8bfe375d3760f986b9cf0"
+  },
+  {
+    "sample_id": "busi-0536",
+    "split": "train",
+    "original_filename": "malignant (189).png",
+    "category": "malignant",
+    "image_file_sha256": "3e76182d9925357bd47bbd1c55d326ec411be1b924f9e21605a5c1b3b0116aee"
+  },
+  {
+    "sample_id": "busi-0537",
+    "split": "train",
+    "original_filename": "malignant (19).png",
+    "category": "malignant",
+    "image_file_sha256": "1ad7d7636fe172c626ccf939dd3f8a82586c977e799e90402fdf5bfcabbe673d"
+  },
+  {
+    "sample_id": "busi-0538",
+    "split": "validation",
+    "original_filename": "malignant (190).png",
+    "category": "malignant",
+    "image_file_sha256": "5b1975d50560db2eb101dcf7fce8619c9fd4c2602f3d3652c8f460c086bfa0a4"
+  },
+  {
+    "sample_id": "busi-0540",
+    "split": "train",
+    "original_filename": "malignant (192).png",
+    "category": "malignant",
+    "image_file_sha256": "c215971016646d9b521770d5dcb209fca2afa654fd9d41122b0a17d4d94a946c"
+  },
+  {
+    "sample_id": "busi-0541",
+    "split": "train",
+    "original_filename": "malignant (193).png",
+    "category": "malignant",
+    "image_file_sha256": "efda233af7afaf0ad4264dc78b4de94cc074ac86fb661a5eb19898834b9d33a8"
+  },
+  {
+    "sample_id": "busi-0543",
+    "split": "train",
+    "original_filename": "malignant (195).png",
+    "category": "malignant",
+    "image_file_sha256": "d91da657d129d5205cf152e7c7195c45af8d198a0c97d2f1bf8348df4df08160"
+  },
+  {
+    "sample_id": "busi-0545",
+    "split": "train",
+    "original_filename": "malignant (197).png",
+    "category": "malignant",
+    "image_file_sha256": "93ad8b7c48f8d9c27ecdd840784ede932585872d94bafc550007bf5f27e12a07"
+  },
+  {
+    "sample_id": "busi-0546",
+    "split": "train",
+    "original_filename": "malignant (198).png",
+    "category": "malignant",
+    "image_file_sha256": "31b6fe0c9909b8491c117a0f2f58160df0d6b2980e15b3a44a8e5f095935bfa2"
+  },
+  {
+    "sample_id": "busi-0547",
+    "split": "train",
+    "original_filename": "malignant (199).png",
+    "category": "malignant",
+    "image_file_sha256": "3fb4612257fe0a35bc4fc13e23051b28f7cfa122a808ff87deca7f946fd4205d"
+  },
+  {
+    "sample_id": "busi-0549",
+    "split": "train",
+    "original_filename": "malignant (20).png",
+    "category": "malignant",
+    "image_file_sha256": "fc6c0f08eaee7bb8167497c92742b055bf961b3b6b4cb78979158f9b7a9879b3"
+  },
+  {
+    "sample_id": "busi-0550",
+    "split": "validation",
+    "original_filename": "malignant (200).png",
+    "category": "malignant",
+    "image_file_sha256": "fde271d16a1477ad865b120bdf850c949a10996ccaa0bb0d472a269e88820d53"
+  },
+  {
+    "sample_id": "busi-0551",
+    "split": "validation",
+    "original_filename": "malignant (201).png",
+    "category": "malignant",
+    "image_file_sha256": "5bd120bcd65b51a37c6c416990a0a7f93a2110267482e1969b7b6b019638db52"
+  },
+  {
+    "sample_id": "busi-0552",
+    "split": "train",
+    "original_filename": "malignant (202).png",
+    "category": "malignant",
+    "image_file_sha256": "5c9feb09e84e612352a08889067ca1605e5b8e52b1d7137fc67646211cc56c87"
+  },
+  {
+    "sample_id": "busi-0553",
+    "split": "train",
+    "original_filename": "malignant (203).png",
+    "category": "malignant",
+    "image_file_sha256": "91c94dfd63d3f244200c10805b2c339eb66fded2c15bec8255d5bf539ed68485"
+  },
+  {
+    "sample_id": "busi-0554",
+    "split": "train",
+    "original_filename": "malignant (204).png",
+    "category": "malignant",
+    "image_file_sha256": "3ef5fd522f754be8eaac43832d34b80b883124b83917b0d7b7d03664ec3a1122"
+  },
+  {
+    "sample_id": "busi-0555",
+    "split": "train",
+    "original_filename": "malignant (205).png",
+    "category": "malignant",
+    "image_file_sha256": "241ccf5dbc5b80951dcce81450ff8f3d030c33ceb801155432ac4b4d3a5d12aa"
+  },
+  {
+    "sample_id": "busi-0556",
+    "split": "validation",
+    "original_filename": "malignant (206).png",
+    "category": "malignant",
+    "image_file_sha256": "827c34874e81aec87bf58b6c53a85db26666eea2c319c82cb4cd2bf593faf7ae"
+  },
+  {
+    "sample_id": "busi-0558",
+    "split": "validation",
+    "original_filename": "malignant (208).png",
+    "category": "malignant",
+    "image_file_sha256": "572b04b24730bfbd30efddf90a454009759356b3024f3fb3621cb1f6e2b80693"
+  },
+  {
+    "sample_id": "busi-0559",
+    "split": "train",
+    "original_filename": "malignant (209).png",
+    "category": "malignant",
+    "image_file_sha256": "d271b1ff5f3240582ba50ed316a0b2faaf520eb1120c954c5625e0d4f2736769"
+  },
+  {
+    "sample_id": "busi-0560",
+    "split": "train",
+    "original_filename": "malignant (21).png",
+    "category": "malignant",
+    "image_file_sha256": "98065d9890691ea398cde3c4e3798d370fc6efdb2ffecfa5e692e1c293305845"
+  },
+  {
+    "sample_id": "busi-0561",
+    "split": "train",
+    "original_filename": "malignant (210).png",
+    "category": "malignant",
+    "image_file_sha256": "fcee6253c4d9d04a893f46ba8a5107027d94e6ee0b27c5569904df22995fd0c7"
+  },
+  {
+    "sample_id": "busi-0562",
+    "split": "train",
+    "original_filename": "malignant (22).png",
+    "category": "malignant",
+    "image_file_sha256": "4dead9ee872c6663cb63a5cb19866738888b8bec32de4a8be833bcc805c51ef0"
+  },
+  {
+    "sample_id": "busi-0563",
+    "split": "train",
+    "original_filename": "malignant (23).png",
+    "category": "malignant",
+    "image_file_sha256": "10e7a1832c5132fd62841a730910cab21915c75c6f3a01efecdb5f9bf597b751"
+  },
+  {
+    "sample_id": "busi-0564",
+    "split": "train",
+    "original_filename": "malignant (24).png",
+    "category": "malignant",
+    "image_file_sha256": "730f5351f7b59ecc07ebe90fca330fe65aef6ec5aaa56a1de1544fbfff564aea"
+  },
+  {
+    "sample_id": "busi-0565",
+    "split": "train",
+    "original_filename": "malignant (25).png",
+    "category": "malignant",
+    "image_file_sha256": "878f70344eaf2bb7c1a577969615fe26b1f951a2bd578868774e5836a632cb42"
+  },
+  {
+    "sample_id": "busi-0567",
+    "split": "train",
+    "original_filename": "malignant (27).png",
+    "category": "malignant",
+    "image_file_sha256": "396fd4ebaa391d03c2c0bc0074d27bec98c50afc0d5d756e841066a14b6f8110"
+  },
+  {
+    "sample_id": "busi-0569",
+    "split": "train",
+    "original_filename": "malignant (29).png",
+    "category": "malignant",
+    "image_file_sha256": "4bcb7f282753891124ac86bd9e0da1098523b858edb325e05360441671b7d0d1"
+  },
+  {
+    "sample_id": "busi-0572",
+    "split": "train",
+    "original_filename": "malignant (31).png",
+    "category": "malignant",
+    "image_file_sha256": "7dec7a0355187bcc135a955ad1837173a9b0073b11efcf4377d7732dcb37d191"
+  },
+  {
+    "sample_id": "busi-0574",
+    "split": "train",
+    "original_filename": "malignant (33).png",
+    "category": "malignant",
+    "image_file_sha256": "9541c42d356adf07cde187b7a487ba45671fcbaba37eb735db2eba5d911c9430"
+  },
+  {
+    "sample_id": "busi-0575",
+    "split": "train",
+    "original_filename": "malignant (34).png",
+    "category": "malignant",
+    "image_file_sha256": "94d33f13e28d13f75d03c55a93eb77b27ee132acc7321223b87da97c3b888fdd"
+  },
+  {
+    "sample_id": "busi-0576",
+    "split": "train",
+    "original_filename": "malignant (35).png",
+    "category": "malignant",
+    "image_file_sha256": "ad3cee55cf00ef13e00e11f5f8d0b07528aa53f862f146f45fdf388b099bcc25"
+  },
+  {
+    "sample_id": "busi-0577",
+    "split": "train",
+    "original_filename": "malignant (36).png",
+    "category": "malignant",
+    "image_file_sha256": "2902fa9f9c5d5053d56778578b83be46b765e4445940ed5bd8b7d3c2047e31b8"
+  },
+  {
+    "sample_id": "busi-0578",
+    "split": "train",
+    "original_filename": "malignant (37).png",
+    "category": "malignant",
+    "image_file_sha256": "115b1c795217ffb7ef1df54c9a7814573bdd8f12f94be9183d5df480db326c96"
+  },
+  {
+    "sample_id": "busi-0579",
+    "split": "train",
+    "original_filename": "malignant (38).png",
+    "category": "malignant",
+    "image_file_sha256": "125b86683b3e81694acad39dda7807d077bf4cd9e3f8b6abeeb3c81b154676a2"
+  },
+  {
+    "sample_id": "busi-0580",
+    "split": "train",
+    "original_filename": "malignant (39).png",
+    "category": "malignant",
+    "image_file_sha256": "baa0e30a3d75d6f4f67b13190fb79057e92bc9db9076fd759bf94ee334d2a278"
+  },
+  {
+    "sample_id": "busi-0581",
+    "split": "train",
+    "original_filename": "malignant (4).png",
+    "category": "malignant",
+    "image_file_sha256": "8f10d11fd42985bb789693908b2eed3515538f8eeb4b109eab34377d49ff5c91"
+  },
+  {
+    "sample_id": "busi-0582",
+    "split": "train",
+    "original_filename": "malignant (40).png",
+    "category": "malignant",
+    "image_file_sha256": "e06b3c394a18d173190d7eddbf248104f35a821bd0a8320a055f288cd163c17d"
+  },
+  {
+    "sample_id": "busi-0584",
+    "split": "train",
+    "original_filename": "malignant (42).png",
+    "category": "malignant",
+    "image_file_sha256": "def92549b2928af133ed41c7685b6b44f862ea9377bf08413e272770299b8e37"
+  },
+  {
+    "sample_id": "busi-0585",
+    "split": "train",
+    "original_filename": "malignant (43).png",
+    "category": "malignant",
+    "image_file_sha256": "7725b8e587c0203f397cfef98cd3c9c927d29c432a6e42ee4cd8e63afc216589"
+  },
+  {
+    "sample_id": "busi-0586",
+    "split": "train",
+    "original_filename": "malignant (44).png",
+    "category": "malignant",
+    "image_file_sha256": "d62a1ff69dbf3c65bde11cb2c67b3d4b613b301e54d33b7e2d72531d4d1b37d4"
+  },
+  {
+    "sample_id": "busi-0587",
+    "split": "train",
+    "original_filename": "malignant (45).png",
+    "category": "malignant",
+    "image_file_sha256": "03ea54bcd6661d30d173afe5b46bff1aa42ff46d05b2af541b45e36b71d3353f"
+  },
+  {
+    "sample_id": "busi-0588",
+    "split": "train",
+    "original_filename": "malignant (46).png",
+    "category": "malignant",
+    "image_file_sha256": "68e6b6996b0c3565eff8237655e9005f2419a8ce55b1aef4d6488d1cc3f0f502"
+  },
+  {
+    "sample_id": "busi-0589",
+    "split": "validation",
+    "original_filename": "malignant (47).png",
+    "category": "malignant",
+    "image_file_sha256": "97832a21743c554e5f88d72bd81112ea5274fff79901e420dc8ca8192ebc420b"
+  },
+  {
+    "sample_id": "busi-0591",
+    "split": "validation",
+    "original_filename": "malignant (49).png",
+    "category": "malignant",
+    "image_file_sha256": "d9f630ab59e7d18ca9e84aa0e3b32005618a50f7e516122edfdbd40926486815"
+  },
+  {
+    "sample_id": "busi-0592",
+    "split": "train",
+    "original_filename": "malignant (5).png",
+    "category": "malignant",
+    "image_file_sha256": "cf9efce60a9639e9f6482f0dd722baaf88df5625597a4607e23b0b949c5743c7"
+  },
+  {
+    "sample_id": "busi-0594",
+    "split": "train",
+    "original_filename": "malignant (51).png",
+    "category": "malignant",
+    "image_file_sha256": "5d9cbd2afcd281e8bc96bfca3576c41b2b7f2af2d73e4a14777a98e419fb81df"
+  },
+  {
+    "sample_id": "busi-0595",
+    "split": "train",
+    "original_filename": "malignant (52).png",
+    "category": "malignant",
+    "image_file_sha256": "f2453652f0f3e2fadf9740cc7cc24c61f982411540aa5843d2bd05af2b674636"
+  },
+  {
+    "sample_id": "busi-0597",
+    "split": "validation",
+    "original_filename": "malignant (54).png",
+    "category": "malignant",
+    "image_file_sha256": "abb6768ec7e8b010fe03fba16e7653985b80d5026c8876290ebfd136625b5b96"
+  },
+  {
+    "sample_id": "busi-0598",
+    "split": "train",
+    "original_filename": "malignant (55).png",
+    "category": "malignant",
+    "image_file_sha256": "db1a918ff4b43cd05f583c2d2bd0e857ab2effc566d0608b7ad9151b9176a270"
+  },
+  {
+    "sample_id": "busi-0600",
+    "split": "train",
+    "original_filename": "malignant (57).png",
+    "category": "malignant",
+    "image_file_sha256": "acb29fd9f3ae2c71166d833bb6229b452fe04cbf9d24d01bb2a1d278530cc37e"
+  },
+  {
+    "sample_id": "busi-0601",
+    "split": "train",
+    "original_filename": "malignant (58).png",
+    "category": "malignant",
+    "image_file_sha256": "d61c69a8e923e1952736f964614923d6d57be864d45233735efde8745337db36"
+  },
+  {
+    "sample_id": "busi-0602",
+    "split": "train",
+    "original_filename": "malignant (59).png",
+    "category": "malignant",
+    "image_file_sha256": "9199b3a650d45fe2c6ff35d020252284c9730a65dbdcdd5d24284fc2ab0092f6"
+  },
+  {
+    "sample_id": "busi-0603",
+    "split": "train",
+    "original_filename": "malignant (6).png",
+    "category": "malignant",
+    "image_file_sha256": "bce09e99b9cae59be46ef61af2ec9a820f19bb6cc13276324bdc57e8d2a83acf"
+  },
+  {
+    "sample_id": "busi-0604",
+    "split": "validation",
+    "original_filename": "malignant (60).png",
+    "category": "malignant",
+    "image_file_sha256": "2fe3ceda3950402b2da16ece796b4724833cda33ae9cd93c037847943f576d99"
+  },
+  {
+    "sample_id": "busi-0605",
+    "split": "train",
+    "original_filename": "malignant (61).png",
+    "category": "malignant",
+    "image_file_sha256": "d87baa617edffea977ad131ae5db172cfe2eab99bce288308886c67bcd16392c"
+  },
+  {
+    "sample_id": "busi-0606",
+    "split": "train",
+    "original_filename": "malignant (62).png",
+    "category": "malignant",
+    "image_file_sha256": "c9574c79e8c802e949773f498620641b219c5675aea2e5ef84089153cbee04b9"
+  },
+  {
+    "sample_id": "busi-0607",
+    "split": "train",
+    "original_filename": "malignant (63).png",
+    "category": "malignant",
+    "image_file_sha256": "c11e6794b8784af44e92548ee1a98b49b3937b432c8bb6fd023686bc071f3c5c"
+  },
+  {
+    "sample_id": "busi-0608",
+    "split": "train",
+    "original_filename": "malignant (64).png",
+    "category": "malignant",
+    "image_file_sha256": "167b4072d873f2f25063c5a0c7e4082c30c6effc09c88a02d947b0b0ece48e30"
+  },
+  {
+    "sample_id": "busi-0611",
+    "split": "train",
+    "original_filename": "malignant (67).png",
+    "category": "malignant",
+    "image_file_sha256": "240fff7936ed99eb6cdf99be196ff71f1da0a9f1ca57b1a7928a1fa48468772d"
+  },
+  {
+    "sample_id": "busi-0612",
+    "split": "validation",
+    "original_filename": "malignant (68).png",
+    "category": "malignant",
+    "image_file_sha256": "feb64003680cdfe886f930668a46583226599300c43b80c841b0914ed0735a26"
+  },
+  {
+    "sample_id": "busi-0613",
+    "split": "train",
+    "original_filename": "malignant (69).png",
+    "category": "malignant",
+    "image_file_sha256": "dd8cc5bb65bb0a5d7b757b9a4944b66f69e6cf30d5a87a6277adbce490d125b3"
+  },
+  {
+    "sample_id": "busi-0614",
+    "split": "train",
+    "original_filename": "malignant (7).png",
+    "category": "malignant",
+    "image_file_sha256": "b57fccb15b4ab072369e74c622d0de4c6f012d3b52f2b33eb432d25f6ccba9a8"
+  },
+  {
+    "sample_id": "busi-0616",
+    "split": "validation",
+    "original_filename": "malignant (71).png",
+    "category": "malignant",
+    "image_file_sha256": "c538ec101118df6a1896cf4cb01c3cfbb115a56108f522ff795a9590e2e8dc59"
+  },
+  {
+    "sample_id": "busi-0617",
+    "split": "train",
+    "original_filename": "malignant (72).png",
+    "category": "malignant",
+    "image_file_sha256": "dc29205494f43ad313f4d08262e43938a92f0b96b1af29f1894ab5bdb9b3ed29"
+  },
+  {
+    "sample_id": "busi-0618",
+    "split": "train",
+    "original_filename": "malignant (73).png",
+    "category": "malignant",
+    "image_file_sha256": "efbd872593d7150a360050e28d36d83637f2cd5ddd201972378d5f33d2b2027d"
+  },
+  {
+    "sample_id": "busi-0619",
+    "split": "train",
+    "original_filename": "malignant (74).png",
+    "category": "malignant",
+    "image_file_sha256": "81fe0c759aa7a5b5a5ff64913a9e7ab4f2d61b932a53ff02a1b3eec48189a969"
+  },
+  {
+    "sample_id": "busi-0620",
+    "split": "train",
+    "original_filename": "malignant (75).png",
+    "category": "malignant",
+    "image_file_sha256": "4024a800e9610f7ce3674c9c32a3a01689e29fde1166e952d8addab8d1306e49"
+  },
+  {
+    "sample_id": "busi-0621",
+    "split": "train",
+    "original_filename": "malignant (76).png",
+    "category": "malignant",
+    "image_file_sha256": "d156ea6ebdb624c8f8fe7d4be4473c97e40de3d41bfbfcb076d55e026e7ab329"
+  },
+  {
+    "sample_id": "busi-0622",
+    "split": "train",
+    "original_filename": "malignant (77).png",
+    "category": "malignant",
+    "image_file_sha256": "113b0120e8302030b8f514ed9c6253c5f964796d01d7664193763b88ce7f0e78"
+  },
+  {
+    "sample_id": "busi-0623",
+    "split": "validation",
+    "original_filename": "malignant (78).png",
+    "category": "malignant",
+    "image_file_sha256": "58d3207d8075334fac764d454062e223917b49c8a71ef6c1dd5845a5f6a5c866"
+  },
+  {
+    "sample_id": "busi-0624",
+    "split": "train",
+    "original_filename": "malignant (79).png",
+    "category": "malignant",
+    "image_file_sha256": "4282221fb8918e3f7d3c1e3ab23e3a42d51cd9debbfc75b5488c82412d74a95d"
+  },
+  {
+    "sample_id": "busi-0625",
+    "split": "validation",
+    "original_filename": "malignant (8).png",
+    "category": "malignant",
+    "image_file_sha256": "fa64fc30860900f3ed1d1a9f56214f0ffd14c04e6fd4f127574ebb19275bfd4c"
+  },
+  {
+    "sample_id": "busi-0626",
+    "split": "train",
+    "original_filename": "malignant (80).png",
+    "category": "malignant",
+    "image_file_sha256": "f06036bed901078963ee4d02d36bd7ae40d7a606193faae3d20cef7b1522355e"
+  },
+  {
+    "sample_id": "busi-0628",
+    "split": "validation",
+    "original_filename": "malignant (82).png",
+    "category": "malignant",
+    "image_file_sha256": "529b43793a6459a0ac42118d28830d2648274ad4a25f2c3b384be914ecd9a30d"
+  },
+  {
+    "sample_id": "busi-0629",
+    "split": "train",
+    "original_filename": "malignant (83).png",
+    "category": "malignant",
+    "image_file_sha256": "6d0cda11b8aac7eb439eab00fa9dd2049e30ef827bb419eb91a03f33992d95c2"
+  },
+  {
+    "sample_id": "busi-0631",
+    "split": "validation",
+    "original_filename": "malignant (85).png",
+    "category": "malignant",
+    "image_file_sha256": "5b4fcfc7b685e3fdf2bb49343eeee4029106d07c52c5fe5033a84d1309114ecf"
+  },
+  {
+    "sample_id": "busi-0632",
+    "split": "train",
+    "original_filename": "malignant (86).png",
+    "category": "malignant",
+    "image_file_sha256": "b8a38d4cad02e4b128ee86e6c56928d2a5a720d2a6fc18e5ce50d076c01d7054"
+  },
+  {
+    "sample_id": "busi-0633",
+    "split": "validation",
+    "original_filename": "malignant (87).png",
+    "category": "malignant",
+    "image_file_sha256": "00ff8e1909292a80a7c20a7ba71e0a6041f9ce378453587a3d57488ea404b061"
+  },
+  {
+    "sample_id": "busi-0634",
+    "split": "validation",
+    "original_filename": "malignant (88).png",
+    "category": "malignant",
+    "image_file_sha256": "ffb97f0f184fe03faa26187d92181ce94cc4a17087ad6a33bcf6b913f3c97653"
+  },
+  {
+    "sample_id": "busi-0636",
+    "split": "train",
+    "original_filename": "malignant (9).png",
+    "category": "malignant",
+    "image_file_sha256": "09a8e1d1e00decf4b425009593a923b241bdf4e7a3f103551366f18992da9421"
+  },
+  {
+    "sample_id": "busi-0637",
+    "split": "validation",
+    "original_filename": "malignant (90).png",
+    "category": "malignant",
+    "image_file_sha256": "a40eb1f443cb47470f7f35f001198046ec3180873af3d11fb1ebcce867a43355"
+  },
+  {
+    "sample_id": "busi-0638",
+    "split": "train",
+    "original_filename": "malignant (91).png",
+    "category": "malignant",
+    "image_file_sha256": "d8bf349626d2950d60bd31235d425a105d0e4b762a8a202ab1161512142e0b16"
+  },
+  {
+    "sample_id": "busi-0639",
+    "split": "validation",
+    "original_filename": "malignant (92).png",
+    "category": "malignant",
+    "image_file_sha256": "84b6e081e43c331a6c7e0bcfdbeec1e36ae3344faa4fce5929ee84bf29f13b6b"
+  },
+  {
+    "sample_id": "busi-0640",
+    "split": "train",
+    "original_filename": "malignant (93).png",
+    "category": "malignant",
+    "image_file_sha256": "8f2b84be94b453f53a2cd075b90c1dc2bf432eda8ad09a77a5eb0cb160cbda8d"
+  },
+  {
+    "sample_id": "busi-0641",
+    "split": "validation",
+    "original_filename": "malignant (94).png",
+    "category": "malignant",
+    "image_file_sha256": "b8b50a73d5ddb1f6e20733e5702259a5f3c8c25bbf4fa4784718093fccdfe2e3"
+  },
+  {
+    "sample_id": "busi-0642",
+    "split": "train",
+    "original_filename": "malignant (95).png",
+    "category": "malignant",
+    "image_file_sha256": "26e2a96fd31e8fdd7f589f75502165f0aa744a7aee561e6d8ad8e125d46b2676"
+  },
+  {
+    "sample_id": "busi-0643",
+    "split": "train",
+    "original_filename": "malignant (96).png",
+    "category": "malignant",
+    "image_file_sha256": "f067cf003ae6ba561e43107677eaa42c39176609d7736da66ddbbdd76288e9b5"
+  },
+  {
+    "sample_id": "busi-0645",
+    "split": "train",
+    "original_filename": "malignant (98).png",
+    "category": "malignant",
+    "image_file_sha256": "01140df0b2c491e75afef02c4e6febcfe5b2e76e5a377726bbf5bff817f8c146"
+  },
+  {
+    "sample_id": "busi-0646",
+    "split": "train",
+    "original_filename": "malignant (99).png",
+    "category": "malignant",
+    "image_file_sha256": "bf2afb614a92e60bfe2b05ce7a45615c09b6dff77d26aa789d45742d824b9302"
+  },
+  {
+    "sample_id": "busi-0647",
+    "split": "train",
+    "original_filename": "normal (1).png",
+    "category": "normal",
+    "image_file_sha256": "c8cc6e01c9eb68d928de15270b4de4d9523268cfc1feed9d241689d36e1cc5d9"
+  },
+  {
+    "sample_id": "busi-0648",
+    "split": "validation",
+    "original_filename": "normal (10).png",
+    "category": "normal",
+    "image_file_sha256": "42cb3033dc4c320625e15294b25a3582afb41c29cb335e7c4c422502d7d0308c"
+  },
+  {
+    "sample_id": "busi-0650",
+    "split": "validation",
+    "original_filename": "normal (101).png",
+    "category": "normal",
+    "image_file_sha256": "b13c5af17362e1906811eec96c5912daf3010640a1bce8adb22e091336e0197a"
+  },
+  {
+    "sample_id": "busi-0652",
+    "split": "train",
+    "original_filename": "normal (103).png",
+    "category": "normal",
+    "image_file_sha256": "088d97f345e1212c1fe1ed89906bb4e066a9ac14d4c420fbec3e51a29659d547"
+  },
+  {
+    "sample_id": "busi-0653",
+    "split": "train",
+    "original_filename": "normal (104).png",
+    "category": "normal",
+    "image_file_sha256": "fcba6c40e16dc4a2efe7492323960ade7e4a94b300add04f79da1445c9d9254a"
+  },
+  {
+    "sample_id": "busi-0654",
+    "split": "train",
+    "original_filename": "normal (105).png",
+    "category": "normal",
+    "image_file_sha256": "b85ff36ad9f97c3e873ed81e0cb959ba7a7e30d568e92cf1dc41993075768f4e"
+  },
+  {
+    "sample_id": "busi-0655",
+    "split": "train",
+    "original_filename": "normal (106).png",
+    "category": "normal",
+    "image_file_sha256": "dcda7d9753a83e2cf58c6a4106498a4e367bec2d5b5cc2145c9332dbaf406218"
+  },
+  {
+    "sample_id": "busi-0656",
+    "split": "validation",
+    "original_filename": "normal (107).png",
+    "category": "normal",
+    "image_file_sha256": "7d9c0d4799b13c6b93b22b811d26e93fb972bc6414c41cb642b176a528cb166c"
+  },
+  {
+    "sample_id": "busi-0657",
+    "split": "train",
+    "original_filename": "normal (108).png",
+    "category": "normal",
+    "image_file_sha256": "6fac1bd23b8f3cdac9885dfc58eae850a1ecad9e3f2804864223fc32bdad5db7"
+  },
+  {
+    "sample_id": "busi-0658",
+    "split": "validation",
+    "original_filename": "normal (109).png",
+    "category": "normal",
+    "image_file_sha256": "a26ec0ea2d77b9c3acabb8f5f5b860f8d75371bd322e979f0b92369bfb49b513"
+  },
+  {
+    "sample_id": "busi-0659",
+    "split": "validation",
+    "original_filename": "normal (11).png",
+    "category": "normal",
+    "image_file_sha256": "558398fa531ec402bf92355f883d0f787f3da24663ea2ffad966b47e8ee236a1"
+  },
+  {
+    "sample_id": "busi-0660",
+    "split": "train",
+    "original_filename": "normal (110).png",
+    "category": "normal",
+    "image_file_sha256": "cfa9326acb6f7fd936e39b4c954c7df47fd4433144876b00512b5b09ebd82991"
+  },
+  {
+    "sample_id": "busi-0661",
+    "split": "train",
+    "original_filename": "normal (111).png",
+    "category": "normal",
+    "image_file_sha256": "3eec935315c69ee079bf26ed1dddcf830ed08755793d388feb5ae0195133d225"
+  },
+  {
+    "sample_id": "busi-0662",
+    "split": "train",
+    "original_filename": "normal (112).png",
+    "category": "normal",
+    "image_file_sha256": "680bdb01bcd9b36694c329edddcf7dce1973d94cee8c1728bc2098a31611d1d4"
+  },
+  {
+    "sample_id": "busi-0663",
+    "split": "train",
+    "original_filename": "normal (113).png",
+    "category": "normal",
+    "image_file_sha256": "0aa5a47bb7655a126593c10b227688df2b9d937e1fe207d9d7afc3b91ed8c8ce"
+  },
+  {
+    "sample_id": "busi-0664",
+    "split": "train",
+    "original_filename": "normal (114).png",
+    "category": "normal",
+    "image_file_sha256": "eff3db6b16598ef35a0dbb9b1424e5b35f5a8dcc4ca101c542fdc41c3211bd32"
+  },
+  {
+    "sample_id": "busi-0665",
+    "split": "validation",
+    "original_filename": "normal (115).png",
+    "category": "normal",
+    "image_file_sha256": "0dc379e366ef6810f0a7ac45a690544323b274447a8afbc00b20f35d61aed9e4"
+  },
+  {
+    "sample_id": "busi-0667",
+    "split": "train",
+    "original_filename": "normal (117).png",
+    "category": "normal",
+    "image_file_sha256": "19613109df14644c74002896bc98b233d203f5df3b376437612daaaf7f828b53"
+  },
+  {
+    "sample_id": "busi-0668",
+    "split": "train",
+    "original_filename": "normal (118).png",
+    "category": "normal",
+    "image_file_sha256": "71ceea8ca1d21cdd8a8ba16b375fadbd19790f3abe924d8774cef46374805609"
+  },
+  {
+    "sample_id": "busi-0669",
+    "split": "train",
+    "original_filename": "normal (119).png",
+    "category": "normal",
+    "image_file_sha256": "1bfae64dceda5cc638bae09ea27c1c6fc61fa97abae496773e8444c015123b59"
+  },
+  {
+    "sample_id": "busi-0670",
+    "split": "validation",
+    "original_filename": "normal (12).png",
+    "category": "normal",
+    "image_file_sha256": "89b19d3bd28ec112da3d4ced2977e191b803800c40422eec2083221139e0f322"
+  },
+  {
+    "sample_id": "busi-0671",
+    "split": "train",
+    "original_filename": "normal (120).png",
+    "category": "normal",
+    "image_file_sha256": "074439216980448dfd18d278d7d65f9e391dc409807907890a49de7aa64434c7"
+  },
+  {
+    "sample_id": "busi-0672",
+    "split": "train",
+    "original_filename": "normal (121).png",
+    "category": "normal",
+    "image_file_sha256": "8afdda274421ba6af6f2871e001215db089caef84de4122a8decb0dcae4d617c"
+  },
+  {
+    "sample_id": "busi-0674",
+    "split": "train",
+    "original_filename": "normal (123).png",
+    "category": "normal",
+    "image_file_sha256": "0197d5896cf937890769dcbfef54f5a1c0b4e527072490202a36c865949a47c5"
+  },
+  {
+    "sample_id": "busi-0676",
+    "split": "train",
+    "original_filename": "normal (125).png",
+    "category": "normal",
+    "image_file_sha256": "f754f646db8276acd3d7a864af0ce504d3099c3ce91d837f113744558438506e"
+  },
+  {
+    "sample_id": "busi-0677",
+    "split": "train",
+    "original_filename": "normal (126).png",
+    "category": "normal",
+    "image_file_sha256": "343851ca062a66a977f157bf8f5cc3bfa691f2da1cc5036b05a3d818804644e2"
+  },
+  {
+    "sample_id": "busi-0678",
+    "split": "train",
+    "original_filename": "normal (127).png",
+    "category": "normal",
+    "image_file_sha256": "84af2e5c54e0e3184c27dbe4491a8027c16cef3dfef129d6ecdd16196f5843cb"
+  },
+  {
+    "sample_id": "busi-0679",
+    "split": "validation",
+    "original_filename": "normal (128).png",
+    "category": "normal",
+    "image_file_sha256": "4d6c41a3faa68310cb785114cd663ce42cbf3aaa058fa2d7b1331e279305abde"
+  },
+  {
+    "sample_id": "busi-0680",
+    "split": "train",
+    "original_filename": "normal (129).png",
+    "category": "normal",
+    "image_file_sha256": "48ca79fe3bab30d78b2168d2ecf4e23cc2d85f3dd988dac33afab470c6bc336d"
+  },
+  {
+    "sample_id": "busi-0682",
+    "split": "train",
+    "original_filename": "normal (130).png",
+    "category": "normal",
+    "image_file_sha256": "181e925ff30eda6aa52ba6b6af28445ed6410087fa0ef6c5eb0ee71f20036a5a"
+  },
+  {
+    "sample_id": "busi-0683",
+    "split": "train",
+    "original_filename": "normal (131).png",
+    "category": "normal",
+    "image_file_sha256": "43baad3124d88ef1837b0308fac41a874222fa66994c24747105c1bbc79cbfca"
+  },
+  {
+    "sample_id": "busi-0684",
+    "split": "train",
+    "original_filename": "normal (132).png",
+    "category": "normal",
+    "image_file_sha256": "c560b3653149988ff21e7ffd925df11fa3fb76a66c4ee75f14768bd9f4995eff"
+  },
+  {
+    "sample_id": "busi-0685",
+    "split": "train",
+    "original_filename": "normal (133).png",
+    "category": "normal",
+    "image_file_sha256": "225ae30e1573fa62f7b7a0291e7592b186bb0a3e6dc438ac7efa809c9a24b3b2"
+  },
+  {
+    "sample_id": "busi-0686",
+    "split": "train",
+    "original_filename": "normal (14).png",
+    "category": "normal",
+    "image_file_sha256": "c8f011b6422658506aa42a8ca039d72e5325afad118521662506e85e84a35138"
+  },
+  {
+    "sample_id": "busi-0687",
+    "split": "train",
+    "original_filename": "normal (15).png",
+    "category": "normal",
+    "image_file_sha256": "603eb36bc602f4d4f1d643358d81bd94f1937084588f331867f5f7e6073b02e2"
+  },
+  {
+    "sample_id": "busi-0688",
+    "split": "train",
+    "original_filename": "normal (16).png",
+    "category": "normal",
+    "image_file_sha256": "e48d08b0ae7ca8d3f5eb20aa35e9ef7d3e8a12759eaa6ad4f37669f681e38a80"
+  },
+  {
+    "sample_id": "busi-0689",
+    "split": "validation",
+    "original_filename": "normal (17).png",
+    "category": "normal",
+    "image_file_sha256": "395fffc3f8ef0cc6057edaad745f92037904ae36f23067e7553cc02031e8e8cf"
+  },
+  {
+    "sample_id": "busi-0690",
+    "split": "validation",
+    "original_filename": "normal (18).png",
+    "category": "normal",
+    "image_file_sha256": "5e5c3f378c3e6641df1b8a146a2e2723a180e5d2edc56024cc78217ef1ef5bec"
+  },
+  {
+    "sample_id": "busi-0691",
+    "split": "validation",
+    "original_filename": "normal (19).png",
+    "category": "normal",
+    "image_file_sha256": "682cc96dcb68f98d500fc1910b51a6c1cfb68aa195231460e2cf98d509c37d9f"
+  },
+  {
+    "sample_id": "busi-0693",
+    "split": "train",
+    "original_filename": "normal (20).png",
+    "category": "normal",
+    "image_file_sha256": "1e2cfbabea01d77e8575783c39cdfb20492fe43047b84469e882c6a1cdcf0096"
+  },
+  {
+    "sample_id": "busi-0694",
+    "split": "train",
+    "original_filename": "normal (21).png",
+    "category": "normal",
+    "image_file_sha256": "9698a7c2b9517804c6d885a5adf5d575b792d14a1e69ff39c9c33784b012b36e"
+  },
+  {
+    "sample_id": "busi-0695",
+    "split": "train",
+    "original_filename": "normal (22).png",
+    "category": "normal",
+    "image_file_sha256": "a6191a78fb7e44b1c0f59e692a92d06776be31c64e6ed3bbe2b7952590e56ca0"
+  },
+  {
+    "sample_id": "busi-0696",
+    "split": "train",
+    "original_filename": "normal (23).png",
+    "category": "normal",
+    "image_file_sha256": "2bcf9142ec4520f7ebc45ea9d8caa3f45a8f4eebbbf8a6ebed3f6eed6a45fcdd"
+  },
+  {
+    "sample_id": "busi-0699",
+    "split": "train",
+    "original_filename": "normal (26).png",
+    "category": "normal",
+    "image_file_sha256": "6a0415a99e910af259c7cd05a3ce23a40b61a92e625bf9306941b0c38ed48379"
+  },
+  {
+    "sample_id": "busi-0700",
+    "split": "train",
+    "original_filename": "normal (27).png",
+    "category": "normal",
+    "image_file_sha256": "3ff7db41af63f6b16d2224bff01530e6848f5d2f4ff622ace99e8c4c502b41dc"
+  },
+  {
+    "sample_id": "busi-0701",
+    "split": "train",
+    "original_filename": "normal (28).png",
+    "category": "normal",
+    "image_file_sha256": "701d2db3c7decf4bbfdcedd3353f6d74df12d223eca1a64fd4fce168bbcc6511"
+  },
+  {
+    "sample_id": "busi-0703",
+    "split": "train",
+    "original_filename": "normal (3).png",
+    "category": "normal",
+    "image_file_sha256": "cb2ef95bfa0baa2a0af1dcda41fb08099f2470917a9f6350bc346d6815294f19"
+  },
+  {
+    "sample_id": "busi-0705",
+    "split": "train",
+    "original_filename": "normal (31).png",
+    "category": "normal",
+    "image_file_sha256": "d6ec6f71f8b62fd3e0789c2006578df4879024d4634fa0a9c19dadc7c724dd73"
+  },
+  {
+    "sample_id": "busi-0706",
+    "split": "train",
+    "original_filename": "normal (32).png",
+    "category": "normal",
+    "image_file_sha256": "6312c360efdd3bbf799f20425e3c2d15acf98cf85f1bf6ecb91e5c528a1272db"
+  },
+  {
+    "sample_id": "busi-0707",
+    "split": "train",
+    "original_filename": "normal (33).png",
+    "category": "normal",
+    "image_file_sha256": "70cd51f442c92dcbf79b0b1bbf86306d37257cc8b38923d4da9b3db1940cc851"
+  },
+  {
+    "sample_id": "busi-0708",
+    "split": "train",
+    "original_filename": "normal (34).png",
+    "category": "normal",
+    "image_file_sha256": "0530f9cede902460221233c4b8629aa088ee45aa26073bf2914f02c8b609f184"
+  },
+  {
+    "sample_id": "busi-0709",
+    "split": "train",
+    "original_filename": "normal (35).png",
+    "category": "normal",
+    "image_file_sha256": "b14557f801ea8062210b721f56c3aed334aa6652c14fc6cfe189295a97cc3681"
+  },
+  {
+    "sample_id": "busi-0711",
+    "split": "train",
+    "original_filename": "normal (37).png",
+    "category": "normal",
+    "image_file_sha256": "21da751c62b3c76f313b597d548fb3e52500f96b021b68b5a08e9f7e1bdb343f"
+  },
+  {
+    "sample_id": "busi-0712",
+    "split": "train",
+    "original_filename": "normal (38).png",
+    "category": "normal",
+    "image_file_sha256": "3be7eb5cca4ff0b9672003fa334ba418e30c64ecf65b641b752f0cc8e7acb493"
+  },
+  {
+    "sample_id": "busi-0713",
+    "split": "train",
+    "original_filename": "normal (39).png",
+    "category": "normal",
+    "image_file_sha256": "d8b9b252c7f68a989473f03362087acbd4586d7c6ba5542dda0feef09849ad0f"
+  },
+  {
+    "sample_id": "busi-0714",
+    "split": "train",
+    "original_filename": "normal (4).png",
+    "category": "normal",
+    "image_file_sha256": "74053b33be770f19e6c1b036efbc2dbc8bfbac9b8d82f5228ecf7fa46007ab8b"
+  },
+  {
+    "sample_id": "busi-0715",
+    "split": "train",
+    "original_filename": "normal (40).png",
+    "category": "normal",
+    "image_file_sha256": "7136cdc414836ebe606ea2ca742f8e4e56b59aea763f406b8e13bfc7e436487c"
+  },
+  {
+    "sample_id": "busi-0716",
+    "split": "train",
+    "original_filename": "normal (41).png",
+    "category": "normal",
+    "image_file_sha256": "8d74a95b00f89cf6cedd32f2727674d0431270fcb96f261c2282b7aa7be75152"
+  },
+  {
+    "sample_id": "busi-0718",
+    "split": "train",
+    "original_filename": "normal (43).png",
+    "category": "normal",
+    "image_file_sha256": "00a04e716e2764d64181f897bef15210181cce2552ce3f67f24ed3897d05d26e"
+  },
+  {
+    "sample_id": "busi-0720",
+    "split": "train",
+    "original_filename": "normal (45).png",
+    "category": "normal",
+    "image_file_sha256": "1396511d0f74774e56a54959c341e7e3ac6275e88ddc1f8ae93737ab76bd13bb"
+  },
+  {
+    "sample_id": "busi-0721",
+    "split": "train",
+    "original_filename": "normal (46).png",
+    "category": "normal",
+    "image_file_sha256": "1f8c109bf0876d40be70efad07b9db99f9f3d82e2f50a8ae9b1481cc282baee5"
+  },
+  {
+    "sample_id": "busi-0722",
+    "split": "validation",
+    "original_filename": "normal (47).png",
+    "category": "normal",
+    "image_file_sha256": "ef09353d847d25f63188ae10103e71ea8ef0cb1ed2f8e9acb9e1b8d4cdab2318"
+  },
+  {
+    "sample_id": "busi-0723",
+    "split": "train",
+    "original_filename": "normal (48).png",
+    "category": "normal",
+    "image_file_sha256": "0ebe0bd786f6038b802f7e7703d94942f0da8cc86776e4db42e922c527763c07"
+  },
+  {
+    "sample_id": "busi-0725",
+    "split": "validation",
+    "original_filename": "normal (5).png",
+    "category": "normal",
+    "image_file_sha256": "e842a2f54b3c55acc33407ca374f39db2a6d262d9acadf08bda57c09fd3ec726"
+  },
+  {
+    "sample_id": "busi-0726",
+    "split": "train",
+    "original_filename": "normal (50).png",
+    "category": "normal",
+    "image_file_sha256": "39cf9cf1cbd57ab03001312cef47215516598bfddb96c57d6b6f2d884b19038a"
+  },
+  {
+    "sample_id": "busi-0727",
+    "split": "train",
+    "original_filename": "normal (51).png",
+    "category": "normal",
+    "image_file_sha256": "aa0b9b665642e2e6fb12a84e1dae3f408aa5fa4014eee92768f993a672d40abf"
+  },
+  {
+    "sample_id": "busi-0728",
+    "split": "train",
+    "original_filename": "normal (52).png",
+    "category": "normal",
+    "image_file_sha256": "1ee507ed22a1388a51cb0014c324e94079cd640f30fb0bc827297b35069ec1b0"
+  },
+  {
+    "sample_id": "busi-0729",
+    "split": "train",
+    "original_filename": "normal (53).png",
+    "category": "normal",
+    "image_file_sha256": "f540f5b41053a8e3aaf80c73b77a355986ac00ba5c444bd5c97380a28b2a2eeb"
+  },
+  {
+    "sample_id": "busi-0730",
+    "split": "train",
+    "original_filename": "normal (54).png",
+    "category": "normal",
+    "image_file_sha256": "b59278f67949a874dbb9fa298351347c84227423b81a7621b84c8747b80dbfe8"
+  },
+  {
+    "sample_id": "busi-0731",
+    "split": "train",
+    "original_filename": "normal (55).png",
+    "category": "normal",
+    "image_file_sha256": "ddef9eb443365dbaf299c1966712002f03e4625083b6b4de0fddfe9961950058"
+  },
+  {
+    "sample_id": "busi-0732",
+    "split": "train",
+    "original_filename": "normal (56).png",
+    "category": "normal",
+    "image_file_sha256": "a51e4542c148f9f8f197849bb7d073a2b952a264e8d719eab54045cc73cbff11"
+  },
+  {
+    "sample_id": "busi-0733",
+    "split": "train",
+    "original_filename": "normal (57).png",
+    "category": "normal",
+    "image_file_sha256": "4020e9481e031fc2412bcd3c7b1f9a5db9765071eac61ea134adc94bc3c88ea1"
+  },
+  {
+    "sample_id": "busi-0735",
+    "split": "train",
+    "original_filename": "normal (59).png",
+    "category": "normal",
+    "image_file_sha256": "9e6ca0df91bb6156bed43d097af0b645c78952be71b493b1553759c5471b3ab1"
+  },
+  {
+    "sample_id": "busi-0736",
+    "split": "train",
+    "original_filename": "normal (6).png",
+    "category": "normal",
+    "image_file_sha256": "e20bc8ebd68b08a34eb7843b319daaaaf74f54e7838a86284cb8297caef5ae62"
+  },
+  {
+    "sample_id": "busi-0737",
+    "split": "train",
+    "original_filename": "normal (60).png",
+    "category": "normal",
+    "image_file_sha256": "a4b00c29eb557052e2b0f24809416b0222f0e460bc9b76e0c6c55610d57b3e4b"
+  },
+  {
+    "sample_id": "busi-0738",
+    "split": "train",
+    "original_filename": "normal (61).png",
+    "category": "normal",
+    "image_file_sha256": "fc384b7d59b867210337ceec16d620940e0264d29bcd641efc77883058fe13a4"
+  },
+  {
+    "sample_id": "busi-0739",
+    "split": "train",
+    "original_filename": "normal (62).png",
+    "category": "normal",
+    "image_file_sha256": "cd05ed7c16574e7c96acee90a69b817ca372dae075b7f5a9122634764b507be7"
+  },
+  {
+    "sample_id": "busi-0740",
+    "split": "train",
+    "original_filename": "normal (63).png",
+    "category": "normal",
+    "image_file_sha256": "f4c9c84545ade6717efbcbf39fc43e0507b2ee928613935dccd6c52d88c2e550"
+  },
+  {
+    "sample_id": "busi-0741",
+    "split": "train",
+    "original_filename": "normal (64).png",
+    "category": "normal",
+    "image_file_sha256": "8f9518e399cdaef421ad4d2144367076db651a28a09f85feafd688a2c8290c27"
+  },
+  {
+    "sample_id": "busi-0742",
+    "split": "train",
+    "original_filename": "normal (65).png",
+    "category": "normal",
+    "image_file_sha256": "9e875c9c1aaadb02cbb891a3e928d72575bdae58348da6ffc07ca16276764fec"
+  },
+  {
+    "sample_id": "busi-0743",
+    "split": "train",
+    "original_filename": "normal (66).png",
+    "category": "normal",
+    "image_file_sha256": "47ea0101ca3ff586e194d3b3d85cc21f71824130d1636d2c9c34b93e2115c973"
+  },
+  {
+    "sample_id": "busi-0744",
+    "split": "train",
+    "original_filename": "normal (67).png",
+    "category": "normal",
+    "image_file_sha256": "6040803bab23872d6e257c67afdcacdbf06470165d15c3c8843e2e2e079f4bc3"
+  },
+  {
+    "sample_id": "busi-0745",
+    "split": "train",
+    "original_filename": "normal (68).png",
+    "category": "normal",
+    "image_file_sha256": "27020c9549f56ffe20ab35efc8d97eea9aecd06390dee965ed29e06e5484caba"
+  },
+  {
+    "sample_id": "busi-0747",
+    "split": "train",
+    "original_filename": "normal (7).png",
+    "category": "normal",
+    "image_file_sha256": "22b0332930ac78bf37cd64a09392859a8d66e3efbbc8f5067ece0257dd5453b7"
+  },
+  {
+    "sample_id": "busi-0748",
+    "split": "validation",
+    "original_filename": "normal (70).png",
+    "category": "normal",
+    "image_file_sha256": "3e16b23b6dd23b4ce5f0fbb39d2c34130dda7a4cc35827dea11b364935d3ef54"
+  },
+  {
+    "sample_id": "busi-0749",
+    "split": "train",
+    "original_filename": "normal (71).png",
+    "category": "normal",
+    "image_file_sha256": "083c6bfd221990e6271e558b1f277d4bae657971489dd459acf4db3dc826f46d"
+  },
+  {
+    "sample_id": "busi-0750",
+    "split": "train",
+    "original_filename": "normal (72).png",
+    "category": "normal",
+    "image_file_sha256": "6a740f8c046dbc282bcdb50fb2f47dc4212cfb816e46bee58c999a3619345842"
+  },
+  {
+    "sample_id": "busi-0751",
+    "split": "validation",
+    "original_filename": "normal (73).png",
+    "category": "normal",
+    "image_file_sha256": "6255d649557db9fa3b48efd40ab102d67296f494c010ad28308885497f1fa4b0"
+  },
+  {
+    "sample_id": "busi-0752",
+    "split": "train",
+    "original_filename": "normal (74).png",
+    "category": "normal",
+    "image_file_sha256": "c40e7e2b79471e77a41f3f89bd118668ec4fe29062be1d40d8c91c2764b51a3a"
+  },
+  {
+    "sample_id": "busi-0754",
+    "split": "train",
+    "original_filename": "normal (76).png",
+    "category": "normal",
+    "image_file_sha256": "a49453cde74c74e41f3c42d42e142f147e0f527be21c071a50bd3a28cfe2ac77"
+  },
+  {
+    "sample_id": "busi-0755",
+    "split": "train",
+    "original_filename": "normal (77).png",
+    "category": "normal",
+    "image_file_sha256": "81473d69fcd70751bf4d756c7e0f667503085110a34dba3309b5c222f0858670"
+  },
+  {
+    "sample_id": "busi-0757",
+    "split": "train",
+    "original_filename": "normal (79).png",
+    "category": "normal",
+    "image_file_sha256": "cd2cdab609491a2852e966b906280cd4978d478f0e3493382b74cff7b72a869a"
+  },
+  {
+    "sample_id": "busi-0758",
+    "split": "train",
+    "original_filename": "normal (8).png",
+    "category": "normal",
+    "image_file_sha256": "d6f85b60aa455d4d9527c107fcad4047ca6d54624cc8b3cb2840fd6d528c38fb"
+  },
+  {
+    "sample_id": "busi-0759",
+    "split": "train",
+    "original_filename": "normal (80).png",
+    "category": "normal",
+    "image_file_sha256": "5b9f080d695558a4a1212bbf3a6b6180843d00450ed1f601ea1e76da4215ef57"
+  },
+  {
+    "sample_id": "busi-0760",
+    "split": "train",
+    "original_filename": "normal (81).png",
+    "category": "normal",
+    "image_file_sha256": "b90b9d701af305d709a202e99ae7557d363b5612ba00bd3c106184ee78c97cfa"
+  },
+  {
+    "sample_id": "busi-0761",
+    "split": "train",
+    "original_filename": "normal (82).png",
+    "category": "normal",
+    "image_file_sha256": "ee27ab2495ee68f46536f72b88617f37e6c20491a64e66dc547469c2669f2225"
+  },
+  {
+    "sample_id": "busi-0762",
+    "split": "train",
+    "original_filename": "normal (83).png",
+    "category": "normal",
+    "image_file_sha256": "7bdc7c2592fdb10f0358b68ef2d1a82b9e4558f112cf13a2303750a15580ed72"
+  },
+  {
+    "sample_id": "busi-0764",
+    "split": "train",
+    "original_filename": "normal (85).png",
+    "category": "normal",
+    "image_file_sha256": "996582854940d98ffcd8bb65a1d3bd0c0184a3d6c27e1b909ed05c605c132561"
+  },
+  {
+    "sample_id": "busi-0765",
+    "split": "train",
+    "original_filename": "normal (86).png",
+    "category": "normal",
+    "image_file_sha256": "52350f905103525fd751ee87471d155a978923c972161100fd539fe0725f8261"
+  },
+  {
+    "sample_id": "busi-0766",
+    "split": "train",
+    "original_filename": "normal (87).png",
+    "category": "normal",
+    "image_file_sha256": "4e1046c1f5578d49fee5bd3cdb2187aeb9a6fc9cd5f09cca2010d42964ae0934"
+  },
+  {
+    "sample_id": "busi-0767",
+    "split": "train",
+    "original_filename": "normal (88).png",
+    "category": "normal",
+    "image_file_sha256": "6ebb3937fcad0344224f42baac9b8ccb186b6fcfa9ba4a7dd2e8ea9d2a19a689"
+  },
+  {
+    "sample_id": "busi-0768",
+    "split": "train",
+    "original_filename": "normal (89).png",
+    "category": "normal",
+    "image_file_sha256": "4cd7a2788ee82fef38887a9300cea7c839942861caaf301f2ad1da6c3ac4d2e3"
+  },
+  {
+    "sample_id": "busi-0769",
+    "split": "validation",
+    "original_filename": "normal (9).png",
+    "category": "normal",
+    "image_file_sha256": "871ae7ba6fc3a4499e682b6f14feddeb64571d857fb88f8355663d51417bc828"
+  },
+  {
+    "sample_id": "busi-0770",
+    "split": "train",
+    "original_filename": "normal (90).png",
+    "category": "normal",
+    "image_file_sha256": "47b43f546f20cd541265302096cdc0cab4514228625e177034a00e79f1c383b8"
+  },
+  {
+    "sample_id": "busi-0771",
+    "split": "train",
+    "original_filename": "normal (91).png",
+    "category": "normal",
+    "image_file_sha256": "cecb295a5c0d490db914354620e50a928f7e88a6cb3df6af2c261e50ad261746"
+  },
+  {
+    "sample_id": "busi-0772",
+    "split": "train",
+    "original_filename": "normal (92).png",
+    "category": "normal",
+    "image_file_sha256": "6c2b1785621002e9d87c9dae50f4856b2308ecfcf7e6e32a418f834689fc64da"
+  },
+  {
+    "sample_id": "busi-0773",
+    "split": "validation",
+    "original_filename": "normal (93).png",
+    "category": "normal",
+    "image_file_sha256": "2f8e603eb1975ae011aa5144afa25a18829446ca453173c8bbc67cd17632bb13"
+  },
+  {
+    "sample_id": "busi-0774",
+    "split": "validation",
+    "original_filename": "normal (94).png",
+    "category": "normal",
+    "image_file_sha256": "25d53da0393eb122b81e11150bf11823fe72a5221434028a7e545588b036bfec"
+  },
+  {
+    "sample_id": "busi-0775",
+    "split": "validation",
+    "original_filename": "normal (95).png",
+    "category": "normal",
+    "image_file_sha256": "0b2950d809e8c2c32064816b393d012b75dbbcd31fb048845f602434a669a512"
+  },
+  {
+    "sample_id": "busi-0776",
+    "split": "train",
+    "original_filename": "normal (96).png",
+    "category": "normal",
+    "image_file_sha256": "e18a03f3304b5c190bf9c1b1e261a9147074e246c9e599085acc702c3ca18004"
+  },
+  {
+    "sample_id": "busi-0777",
+    "split": "train",
+    "original_filename": "normal (97).png",
+    "category": "normal",
+    "image_file_sha256": "3bf0b55923b26e61c651789961eb1a15241a26293487e2f38640bff00b9de9a1"
+  },
+  {
+    "sample_id": "busi-0778",
+    "split": "train",
+    "original_filename": "normal (98).png",
+    "category": "normal",
+    "image_file_sha256": "fb9f3cc22807382ab0b6489ddd995973a35beed7951640ecab3f6aa3f5cfbfa6"
+  },
+  {
+    "sample_id": "busi-0779",
+    "split": "validation",
+    "original_filename": "normal (99).png",
+    "category": "normal",
+    "image_file_sha256": "ddce098377bee1c99073f851dd886eef7b1546ef9bceb76061ce24feac4cc0bb"
+  }
+]

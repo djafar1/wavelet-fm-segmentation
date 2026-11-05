@@ -4,7 +4,7 @@ from .segmenter import Segmenter
 
 def build_segmenter(config, backbone=None):
     """Keep historical models unchanged; select the explicit new head version."""
-    if config.get("study_version") == "mostafa_direct_hf_ag_v1":
+    if config.get("study_version") in {"mostafa_direct_hf_ag_v1", "mostafa_direct_hf_ag_frozen_v1"}:
         from .mostafa_direct_hf_ag import MostafaDirectHFSegmenter
         return MostafaDirectHFSegmenter(config, backbone)
     if config.get("study_version") == "fgrf28_multiscale_v1":
