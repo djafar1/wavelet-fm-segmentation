@@ -1,0 +1,6 @@
+base: wavelet_centered_common.yaml
+architecture_id: a_cnn_a_late
+detail_encoder: cnn_a
+synthesis_family: transpose
+hf_readout: separate
+reduction_stage: late_grouped

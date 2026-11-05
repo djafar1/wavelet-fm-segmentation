@@ -1,6 +1,6 @@
-base: mostafa_hf28_common.yaml
+base: wavelet_hf28_common.yaml
 study_version: fixed_bilinear_hf_seed0_v1
 architecture_id: fixed_bilinear_fgrf28
-fixed_hf_reference: mostafa_c_cnn_b28_direct
+fixed_hf_reference: fgrf_cnn_b28_direct
 detail_encoder: fixed_bilinear
 gate_bias: 0.0

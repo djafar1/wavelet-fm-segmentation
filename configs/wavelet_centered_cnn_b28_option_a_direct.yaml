@@ -1,0 +1,6 @@
+base: wavelet_centered_common.yaml
+architecture_id: cnn_b28_option_a_direct
+detail_encoder: cnn_b28
+synthesis_family: transpose
+hf_readout: direct
+reduction_stage: direct28

@@ -16,7 +16,7 @@ from models import build_segmenter
 from models.fixed_bilinear_hf import (FixedBilinearHFEncoder,
                                      build_fixed_hf_reference, canonical_hf_inputs,
                                      read_fixed_checkpoint)
-from models.mostafa_ab import image_band_inputs
+from models.wavelet_synthesis import image_band_inputs
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -50,14 +50,14 @@ class BackboneFixture(nn.Module):
 
 
 def fixed_config(route):
-    source = ("mostafa_ab_b_cnn_c_idwt.yaml" if route == "idwt14" else
-              "mostafa_hf28_cnn_b28_option_a_direct.yaml" if route == "fgrf28" else
-              "mostafa_hf28_cnn_c28_option_a_direct.yaml")
+    source = ("wavelet_synthesis_b_cnn_c_idwt.yaml" if route == "idwt14" else
+              "wavelet_hf28_cnn_b28_option_a_direct.yaml" if route == "fgrf28" else
+              "wavelet_hf28_cnn_c28_option_a_direct.yaml")
     config = load_config(ROOT / "configs" / source)
     config.update(study_version="fixed_bilinear_hf_seed0_v1",
                   architecture_id=f"fixed_bilinear_{route}", detail_encoder="fixed_bilinear",
                   fixed_hf_reference={"direct28": "cnn_c28_option_a_direct",
-                                      "fgrf28": "mostafa_c_cnn_b28_direct",
+                                      "fgrf28": "fgrf_cnn_b28_direct",
                                       "idwt14": "b_cnn_c_idwt"}[route],
                   gate_design=None, ungated_reference_architecture_id=None,
                   gate_bias=0.0 if route == "fgrf28" else -2.0)

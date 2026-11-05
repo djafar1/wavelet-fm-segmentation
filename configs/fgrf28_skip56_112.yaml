@@ -1,4 +1,4 @@
-base: mostafa_hf28_common.yaml
+base: wavelet_hf28_common.yaml
 study_version: fgrf28_multiscale_v1
 architecture_id: fgrf28_s56_s112
 detail_encoder: cnn_b28

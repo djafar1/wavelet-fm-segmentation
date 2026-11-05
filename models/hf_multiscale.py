@@ -18,7 +18,7 @@ def constructor_reference(config):
     result = deepcopy(config)
     result.update(study_version="fixed_bilinear_hf_seed0_v1",
                   architecture_id="fixed_bilinear_fgrf28", detail_encoder="fixed_bilinear",
-                  fixed_hf_reference="mostafa_c_cnn_b28_direct", gate_design=None,
+                  fixed_hf_reference="fgrf_cnn_b28_direct", gate_design=None,
                   ungated_reference_architecture_id=None, gate_bias=0.0)
     return result
 

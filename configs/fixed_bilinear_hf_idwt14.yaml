@@ -1,8 +1,8 @@
-base: mostafa_ab_common.yaml
+base: wavelet_synthesis_common.yaml
 study_version: fixed_bilinear_hf_seed0_v1
 architecture_id: fixed_bilinear_idwt14
 fixed_hf_reference: b_cnn_c_idwt
-normalization_policy: mostafa_allbands01_v1
+normalization_policy: canonical_allbands01_v1
 method: wavelet
 synthesis_family: idwt
 reduction_stage: early

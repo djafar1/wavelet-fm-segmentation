@@ -1,0 +1,6 @@
+base: direct_hf_common.yaml
+architecture_id: D_early_raw9
+normalization_policy: ll01_hf_signed_raw_v1
+hf_input_policy: ll01_hf_signed_raw_v1
+method: wavelet
+backbone_size: [224, 224]

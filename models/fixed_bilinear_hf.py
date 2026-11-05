@@ -8,14 +8,14 @@ from torch import nn
 from .dwt import haar_dwt
 from .feature_segmenter import initialization_stream
 from .fusion import spatial_valid
-from .mostafa_ab import MostafaABSegmenter
-from .mostafa_hf28 import MostafaHF28Segmenter
+from .wavelet_synthesis import WaveletSynthesisSegmenter
+from .wavelet_hf28 import WaveletHF28Segmenter
 
 
 STUDY_VERSION = "fixed_bilinear_hf_seed0_v1"
 REFERENCES = {
     "fixed_bilinear_direct28": "cnn_c28_option_a_direct",
-    "fixed_bilinear_fgrf28": "mostafa_c_cnn_b28_direct",
+    "fixed_bilinear_fgrf28": "fgrf_cnn_b28_direct",
     "fixed_bilinear_idwt14": "b_cnn_c_idwt",
 }
 
@@ -72,7 +72,7 @@ class FGRF28SynthesisLevel(nn.Module):
     """Original residual recipe, with the original isolated initialization streams."""
     def __init__(self, original, seed, index):
         super().__init__()
-        self.option, self.has_hf, self.wide_channels = "mostafa_c_residual", True, 1024
+        self.option, self.has_hf, self.wide_channels = "fgrf_residual", True, 1024
         self.combine = self.coefficient_readouts = None
         self.upsample, self.common_mix = original.upsample, original.common_mix
         with initialization_stream(seed, 401 + index):
@@ -114,8 +114,8 @@ def reference_config(config):
     aid = config.get("architecture_id")
     if (config.get("study_version") != STUDY_VERSION or aid not in REFERENCES
             or config.get("fixed_hf_reference") != REFERENCES[aid]
-            or config.get("hf_input_policy", "mostafa_01_v1") != "mostafa_01_v1"
-            or config.get("normalization_policy") != "mostafa_allbands01_v1"
+            or config.get("hf_input_policy", "canonical_hf01_v1") != "canonical_hf01_v1"
+            or config.get("normalization_policy") != "canonical_allbands01_v1"
             or type(config["training"]["seed"]) is not int or config["training"]["seed"] != 0):
         raise ValueError("Fixed HF requires its explicit seed0 canonical reference identity")
     result = deepcopy(config)
@@ -124,7 +124,7 @@ def reference_config(config):
     result.pop("ungated_reference_architecture_id", None)
     idwt = aid == "fixed_bilinear_idwt14"
     fgrf = aid == "fixed_bilinear_fgrf28"
-    result.update(study_version="mostafa_ab_v1" if idwt else "mostafa_hf28_v1",
+    result.update(study_version="wavelet_synthesis_v1" if idwt else "wavelet_hf28_v1",
                   architecture_id="b_cnn_c_idwt" if idwt else
                   "cnn_b28_option_a_direct" if fgrf else "cnn_c28_option_a_direct",
                   detail_encoder="cnn_c" if idwt else "cnn_b28" if fgrf else "cnn_c28",
@@ -134,14 +134,14 @@ def reference_config(config):
 
 def _initialize_reference(model, config, backbone):
     original = reference_config(config)
-    (MostafaABSegmenter if config["architecture_id"] == "fixed_bilinear_idwt14"
-     else MostafaHF28Segmenter).__init__(model, original, backbone)
+    (WaveletSynthesisSegmenter if config["architecture_id"] == "fixed_bilinear_idwt14"
+     else WaveletHF28Segmenter).__init__(model, original, backbone)
     if config["architecture_id"] == "fixed_bilinear_fgrf28":
         model.fusion = nn.ModuleList(FGRF28SynthesisLevel(level, model.seed, index)
                                     for index, level in enumerate(model.fusion))
 
 
-class FixedBilinearHFSegmenter(MostafaABSegmenter):
+class FixedBilinearHFSegmenter(WaveletSynthesisSegmenter):
     def __init__(self, config, backbone=None, *, _keep_reference_encoder=False):
         _initialize_reference(self, config, backbone)
         self.fixed_architecture_id = config["architecture_id"]
@@ -224,7 +224,7 @@ class FixedBilinearHFSegmenter(MostafaABSegmenter):
         result = super().metadata()
         result.update(study_version=STUDY_VERSION, architecture_id=self.fixed_architecture_id,
                       fixed_hf_reference=self.reference_architecture_id,
-                      hf_input_policy="mostafa_01_v1", hf_feature_grid=[self.detail_encoder.grid] * 2
+                      hf_input_policy="canonical_hf01_v1", hf_feature_grid=[self.detail_encoder.grid] * 2
                       if not self._keep_reference_encoder else ([14, 14] if self.option == "idwt" else [28, 28]),
                       fusion_option="FGRF_RESIDUAL" if self.fixed_architecture_id == "fixed_bilinear_fgrf28"
                       else "IDWT14" if self.option == "idwt" else "A_DIRECT28",

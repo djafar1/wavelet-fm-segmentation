@@ -2,7 +2,7 @@
 import torch
 
 from models.hf_multiscale import SpatialHFSkip
-from models.mostafa_hf28 import ResidualBandCNN28
+from models.wavelet_hf28 import ResidualBandCNN28
 
 
 def test_same_cnn_pass_preserves_final_and_distinct_stage_taps():

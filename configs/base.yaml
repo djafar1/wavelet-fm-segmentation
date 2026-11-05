@@ -1,8 +1,8 @@
 method: baseline
-study_version: legacy         # legacy | mostafa_ab_v1 (separate, normalization-bound study)
-architecture_id: null         # exact finite Mostafa route; null preserves historical models
-normalization_policy: legacy  # legacy | mostafa_allbands01_v1 | rgb01_dino_once_v1
-hf_input_policy: mostafa_01_v1 # canonical default; centered_raw_over4_v1 is explicit new-study only
+study_version: legacy         # legacy | wavelet_synthesis_v1 (separate, normalization-bound study)
+architecture_id: null         # exact finite Wavelet route; null preserves historical models
+normalization_policy: legacy  # legacy | canonical_allbands01_v1 | rgb01_dino_once_v1
+hf_input_policy: canonical_hf01_v1 # canonical default; centered_raw_over4_v1 is explicit new-study only
 fixed_hf_reference: null       # fixed_bilinear_hf_seed0_v1: exact original CNN reference
 gate_design: null              # explicit fixed-HF FGRF reference only
 ungated_reference_architecture_id: null

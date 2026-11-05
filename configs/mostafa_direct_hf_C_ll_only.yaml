@@ -1,6 +1,0 @@
-base: mostafa_direct_hf_common.yaml
-architecture_id: C_ll_only
-normalization_policy: ll01_hf_signed_raw_v1
-hf_input_policy: ll01_hf_signed_raw_v1
-method: ll_only
-backbone_size: [224, 224]

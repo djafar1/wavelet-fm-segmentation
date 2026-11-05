@@ -1,9 +1,0 @@
-base: mostafa_ab_common.yaml
-architecture_id: ll224_early
-normalization_policy: mostafa_allbands01_v1
-method: ll_only
-synthesis_family: transpose
-reduction_stage: early
-backbone_size: [224, 224]
-detail_encoder: none
-detail_size: null

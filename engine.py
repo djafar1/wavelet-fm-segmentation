@@ -254,7 +254,7 @@ def read_checkpoint(path, model, config=None, state=None):
     # explicit model metadata must both identify the new forward topology;
     # matching tensor names alone cannot establish checkpoint compatibility.
     current_metadata = model.metadata()
-    if any(x.get("study_version") in {"mostafa_direct_hf_ag_v1", "mostafa_direct_hf_ag_frozen_v1"} for x in
+    if any(x.get("study_version") in {"direct_hf_ag_v1", "direct_hf_ag_frozen_v1"} for x in
            (current_metadata, state["model_metadata"], state["config"])):
         for key in ("study_version", "architecture_id", "normalization_policy", "hf_input_policy"):
             if current_metadata.get(key) is None or any(
@@ -269,7 +269,7 @@ def read_checkpoint(path, model, config=None, state=None):
                 raise ValueError("Multiscale checkpoint identity mismatch: " + key)
         if state.get("runtime_source_sha256") != runtime_source_sha256():
             raise ValueError("Multiscale checkpoint requires exact runtime source")
-    centered = "mostafa_hf_centered_v1"
+    centered = "wavelet_hf_centered_v1"
     identities = (current_metadata, state["model_metadata"], state["config"])
     if any(value.get("study_version") == centered or value.get("hf_input_policy") == "centered_raw_over4_v1" for value in identities):
         if current_metadata.get("study_version") != centered:
@@ -280,10 +280,10 @@ def read_checkpoint(path, model, config=None, state=None):
                 raise ValueError(f"Centered HF checkpoint {name} differs from its explicit model")
         if state.get("format_version") != 3 or state.get("runtime_source_sha256") != runtime_source_sha256():
             raise ValueError("Centered HF checkpoints require the same runtime source identity")
-    if "mostafa_hf28_v1" in (current_metadata.get("study_version"),
+    if "wavelet_hf28_v1" in (current_metadata.get("study_version"),
                              state["model_metadata"].get("study_version"),
                              state["config"].get("study_version")):
-        if current_metadata.get("study_version") != "mostafa_hf28_v1":
+        if current_metadata.get("study_version") != "wavelet_hf28_v1":
             raise ValueError("HF28 checkpoints require the explicit HF28 model constructor")
         for name in ("study_version", "architecture_id", "normalization_policy"):
             expected_identity = current_metadata[name]

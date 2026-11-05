@@ -31,10 +31,10 @@ Copy [the path template](configs/paths.ag.example.yaml) outside the checkout, se
 A is full RGB448. G is LL224 with a three-channel HF-energy residual on the final logits. All four DINO taps and the SegDINO-v2 head are retained.
 
 ```bash
-python run.py validate --config configs/mostafa_direct_hf_G_late_energy3.yaml
-python run.py train --config configs/mostafa_direct_hf_A_rgb448.yaml --paths /external/kvasir.yaml --output /external/runs/kvasir-A-lora
-python run.py train --config configs/mostafa_direct_hf_G_late_energy3.yaml --paths /external/kvasir.yaml --output /external/runs/kvasir-G-lora
-python run.py train --config configs/mostafa_direct_hf_frozen_G_late_energy3.yaml --paths /external/kvasir.yaml --output /external/runs/kvasir-G-frozen
+python run.py validate --config configs/direct_hf_G_late_energy3.yaml
+python run.py train --config configs/direct_hf_A_rgb448.yaml --paths /external/kvasir.yaml --output /external/runs/kvasir-A-lora
+python run.py train --config configs/direct_hf_G_late_energy3.yaml --paths /external/kvasir.yaml --output /external/runs/kvasir-G-lora
+python run.py train --config configs/direct_hf_frozen_G_late_energy3.yaml --paths /external/kvasir.yaml --output /external/runs/kvasir-G-frozen
 python scripts/run_ag.py --mode frozen --paths /external/busi.yaml --output-root /external/runs/busi-frozen
 # The matrix command prints seven commands. Add --execute to train them.
 python run.py evaluate --run /external/runs/kvasir-G-frozen --checkpoint best --split validation
@@ -51,3 +51,5 @@ python scripts/regenerate_tables.py --output /external/regenerated-tables
 This stdlib-only command reads the 28 saved measurements in results/ag_measurements.json. It needs neither PyTorch, datasets, checkpoints nor a GPU. [Compact results](docs/RESULTS.md) distinguish full 200-epoch minutes from controlled B8 update milliseconds and B1 inference.
 
 Preserved research notes, exact historical configs/snapshots and failure evidence are in the separate private [work repository](https://github.com/djafar1/wavelet-fm-segmentation-work). This code repository is also private until its owner changes visibility. Third-party licenses and notices remain under third_party; see [attribution](docs/ATTRIBUTION.md).
+
+The final release uses method-based names. See [release naming and historical reproducibility](docs/REPRODUCIBILITY.md) for the relationship to the original audited training snapshots.

@@ -1,9 +1,0 @@
-base: mostafa_ab_common.yaml
-architecture_id: a_cnn_c_late
-normalization_policy: mostafa_allbands01_v1
-method: wavelet
-synthesis_family: transpose
-reduction_stage: late_grouped
-backbone_size: [224, 224]
-detail_encoder: cnn_c
-detail_size: [224, 224]

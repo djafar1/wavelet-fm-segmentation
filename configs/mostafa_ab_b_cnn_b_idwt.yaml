@@ -1,9 +1,0 @@
-base: mostafa_ab_common.yaml
-architecture_id: b_cnn_b_idwt
-normalization_policy: mostafa_allbands01_v1
-method: wavelet
-synthesis_family: idwt
-reduction_stage: early
-backbone_size: [224, 224]
-detail_encoder: cnn_b
-detail_size: [224, 224]

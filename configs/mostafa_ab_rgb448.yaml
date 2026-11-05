@@ -1,9 +1,0 @@
-base: mostafa_ab_common.yaml
-architecture_id: rgb448
-normalization_policy: rgb01_dino_once_v1
-method: baseline
-synthesis_family: none
-reduction_stage: early
-backbone_size: [448, 448]
-detail_encoder: none
-detail_size: null
